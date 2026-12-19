@@ -43,8 +43,11 @@ def portrait(name):
     license=val("LicenseShortName")
     url=val("LicenseUrl")
     author=val("Artist")
-    if license not in ["CC BY 4.0","CC BY-SA 4.0","CC BY 3.0","CC BY-SA 3.0"]: return
-    if not author or not url.startswith("https://creativecommons.org/licenses/") or val("Restrictions"): return
+    if license not in ["CC BY 4.0","CC BY-SA 4.0","CC BY 3.0","CC BY-SA 3.0","CC BY-SA 2.0","CC BY 2.0","CC BY-SA 2.5","CC BY 2.5"]: 
+        print("Rejected license",name,license); return
+    if url.startswith("http://creativecommons.org/"): url="https://"+url[7:]
+    if not author or not url.startswith("https://creativecommons.org/licenses/") or (val("Restrictions") and val("Restrictions").lower() not in ["personality rights","personality rights warning"]):
+        print("Rejected metadata",name,license,url,val("Restrictions")); return
     if info.get("mime") not in ["image/jpeg","image/png"]: return
     if urllib.parse.urlparse(info.get("thumburl","")).hostname!="upload.wikimedia.org": return
     if urllib.parse.urlparse(info.get("descriptionurl","")).hostname!="commons.wikimedia.org": return
@@ -55,6 +58,7 @@ for item in items[:20]:
     if re.search(r"tod|gestorben|krank|verhaft|gericht|skandal|missbrauch|trennung|ehe-aus|operation|blutvergiftung|unfall|vorwurf|trauma|krebs|gewalt|mer z|merz",title,re.I): continue
     matches=[n for n in names if re.search(r"(?<!\w)"+re.escape(n)+r"(?!\w)",title,re.I)]
     if len(matches)!=1: continue
+    print("Matching portrait",matches[0])
     name=matches[0]
     try:
         if name not in cache:
