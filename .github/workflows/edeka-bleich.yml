@@ -1,0 +1,24 @@
+name: EDEKA Bleich flyers
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/edeka-bleich.yml'
+      - 'scripts/update-edeka-bleich.py'
+  schedule:
+    - cron: '17 5,17 * * *'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python3 scripts/update-edeka-bleich.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edeka-bleich.json
+          git diff --cached --quiet || (git commit -m "Update EDEKA Bleich flyers" && git push)
