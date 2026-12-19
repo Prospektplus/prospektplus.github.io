@@ -18,7 +18,17 @@ for source, url in feeds.items():
             summary=html.unescape(re.sub(r"<[^>]*>"," ",item.findtext("description","")))
             summary=" ".join(summary.split()) if source!="Google News" else ""
             if len(summary)>160: summary=summary[:157].rsplit(" ",1)[0]+"…"
-            items.append(dict(title=title,url=link,date=date.isoformat(),source=item.findtext("source",source),summary=summary))
+            image=""
+            for node in list(item):
+                tag=node.tag.rsplit("}",1)[-1]
+                candidate=node.get("url","")
+                if tag in ("thumbnail","content","enclosure") and (tag=="thumbnail" or node.get("medium")=="image" or node.get("type","").startswith("image/")) and urlparse(candidate).scheme=="https":
+                    image=candidate
+                    break
+            if not image:
+                match=re.search(r'<img\b[^>]*\bsrc=["\'](https://[^"\']+)["\']',item.findtext("description",""),re.I)
+                if match: image=html.unescape(match.group(1))
+            items.append(dict(title=title,url=link,date=date.isoformat(),source=item.findtext("source",source),summary=summary,image=image))
             seen.add(title)
         print(source,"OK")
     except Exception as e: print(source,type(e).__name__,str(e))
