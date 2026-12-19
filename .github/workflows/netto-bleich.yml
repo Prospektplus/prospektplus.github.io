@@ -1,0 +1,15 @@
+name: Netto Bleich pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/test-netto-bleich.py
+      - .github/workflows/netto-bleich.yml
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+      - run: python scripts/test-netto-bleich.py
