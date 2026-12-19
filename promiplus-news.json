@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T22:10:08.038149+00:00",
+  "updated": "2026-12-19T22:11:01.697531+00:00",
   "items": [
     {
       "title": "Mutter Soraya, Nick Cannon, Marius Borg Høiby, Bert Wollersheim: Hier sind die Promi News von Viply",
@@ -23,7 +23,15 @@
       "title": "Céline Dion: Ein Hochzeitstag voller Erinnerungen",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTnljV0QzUFlqcUZoeFdSU1VENTRNX19saEZLcF8yS1ZHd3NtbFZjYnBJWDl5b1Bvc2NRanVhR3BTZS1JT0kxSFdpR2pBWlhReEtCWm5LMC1QRVBOTGh6NFBpLVE2NFRmazhKQzNZbmxjSmQ1Wi0wU3ZzdVFhUDd4YnBTSTZBRjJKb3pR?oc=5",
-      "date": "2026-12-19T13:18:00+00:00"
+      "date": "2026-12-19T13:18:00+00:00",
+      "photo": {
+        "person": "Céline Dion",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/C%C3%A9line_Dion_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9line_Dion_2012.jpg",
+        "author": "Georges Biard",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
     },
     {
       "title": "Dieter Bohlen: \"Auf den Punkt gebracht\" – seine Merz-Abrechnung sorgt für Beifall",
@@ -80,6 +88,12 @@
       "date": "2026-12-19T08:46:00+00:00"
     },
     {
+      "title": "Händchenhaltend vor Anpfiff: Thomas Müller turtelt mit neuer Liebe",
+      "source": "T-Online",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWU5JRU1qbjJFUTllNjU0T3M2RTUzMlNMYzJCSU50ZWJhcW84RFp6THV2di1EVUNmTVNrNXlibDhSSll4SHFUTV9YbjZWRkNxZHJVeHU0emxrRjZXLTdpWFNRRXp3R29MVGR3VUl4VnpYVnFzQmJaZEhfRlRBT2dOREp0S3N3Z0M2Z09lZ0lhRFVpdHQzT1plZF9iZXZoclJHeHpURzBfdUNESmYxd1ZRbVk1Zm4xYVg1eERFNjJEeDc?oc=5",
+      "date": "2026-12-19T08:39:36+00:00"
+    },
+    {
       "title": "Avenue of Stars wird am 31. Dezember Feuerwerksblick",
       "source": "AD HOC NEWS",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOOC1CNkRtMXJMTUc2R0xmWVFYM1VoUXdBZ0J6WC1HTTRIeXFpelZOSUs1dnIxbi14SE1BOFhBQjJtRnlTZVpJelA5ODlLNVZlUFJtT0lCWUNTY1l6WXRrcC1jQngzY1dNblZqUHBwNGt6MUUzTW1ubWIyMEpuQktyTmR2MXRjUDE4YkJfemFPdVlxUjk1OGxlQ1hOWDB6Y3h1aG5DcVA2aHQtSTQ?oc=5",
@@ -113,12 +127,6 @@
       "title": "Promi-News: Ofenkastanien statt Fleisch: So feiert Zarrella Weihnachten",
       "source": "News.de",
       "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPaUtObGdDTXY2WS1kYWRrbXBUYmFDRFBFSlpvVTNkbnlWUEpBRW11QTJGSUlab0pnSm5PM1Vrd01jUTlBaXAxS2RUVDZPUENXTFRKSS1UWmpPNm1LaGV6TXExQkRfRTRzd2xOMW9sWWJ0aENMOTRFSVI5Y01TNUE1cWVVT2VremtYeWdQeldBUVBvLW1oZkU5YUpYenY0YkFYUW9YZm03MVBMWFl0VUdYblVZZDVtTVMwS3A0b0I3Z1EtR1ZtUjVKdVVRZW5IVUl5VDF6bG9ESm1XcG1Pd3FMOXZuTGFFVHg0VXc?oc=5",
-      "date": "2026-12-19T06:03:02+00:00"
-    },
-    {
-      "title": "Das Glück: Ein Briefkasten für Glücksmomente",
-      "source": "News.de",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNcmlnY3hwRWs2LTBpNVNxNzJKYTVraGFCZWNWcEI2LVBfMlBaRU8wd1liQV9ZOVFUZ1R5MmZrQkRZcXVqdVhFaHFVNFlMOUMtY1czV0RDdDYzNkZEQkJOREVBYnc1RzJENUZzc3FtV2VnOE1zNEdjd2x0RmhhS3IxdGhNcE9iNUZmd1BZTzJxOWIxNUFTakltT2dqYkRVMmVKSl82aTRHOXRjTHFNUUhpZ2s4bWVsZzUwYVZlOS1DUUVwUVBTVGpTeHFFeUoxbDlDVG5tTkRleXk?oc=5",
       "date": "2026-12-19T06:03:02+00:00"
     }
   ]
