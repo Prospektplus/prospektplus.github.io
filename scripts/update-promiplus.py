@@ -1,7 +1,7 @@
 import json, re, html, datetime, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
-feeds = {"GALA":"https://www.gala.de/feed/","BUNTE":"https://www.bunte.de/rss.xml","Promiflash":"https://www.promiflash.de/rss.xml","Google News":"https://news.google.com/rss/search?q=Promi+News+when:2d&hl=de&gl=DE&ceid=DE:de"}
+feeds = {"OK! Magazin":"https://www.ok-magazin.de/rss.xml","GALA RSS":"https://www.gala.de/rss","BUNTE RSS":"https://www.bunte.de/rss","Promiflash RSS":"https://www.promiflash.de/feed/","Viply":"https://www.viply.de/feed/","GALA":"https://www.gala.de/feed/","BUNTE":"https://www.bunte.de/rss.xml","Promiflash":"https://www.promiflash.de/rss.xml","Google News":"https://news.google.com/rss/search?q=Promi+News+when:2d&hl=de&gl=DE&ceid=DE:de"}
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 from concurrent.futures import ThreadPoolExecutor
@@ -37,6 +37,7 @@ for source, url in feeds.items():
             title=html.unescape(item.findtext("title","")).strip()
             link=item.findtext("link","")
             if not title or title in seen or urlparse(link).scheme!="https": continue
+            if re.search(r"\b(SPD|CDU|CSU|AfD|Bundestag|Parteiticker)\b",title,re.I): continue
             date=parsedate_to_datetime(item.findtext("pubDate",""))
             if date.tzinfo is None: date=date.replace(tzinfo=datetime.timezone.utc)
             if date < datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(days=7): continue
