@@ -1,13 +1,16 @@
 from playwright.sync_api import sync_playwright
+import json
 with sync_playwright() as p:
     req=p.request.new_context()
-    base="https://www.penny.de/.resources/penny/webresources/js/"
-    for path in ["components/handout.JAkZqmMH.js","components/modal-handout.D9tsoSt3.js","chunks/handout.const.CKhmB8xG.js","chunks/marketData.BV03rpu8.js","components/market-finder-select.CMjpYYEg.js"]:
-        r=req.get(base+path)
-        print("SCRIPT",path,r.status,r.text()[:40000])
-    browser=p.chromium.launch()
-    page=browser.new_page(locale="de-DE")
-    page.goto("https://www.penny.de/markt/augsburg/430246/penny-baerenkeller-holzweg-45",wait_until="domcontentloaded")
-    page.wait_for_timeout(5000)
-    print("TILE",page.locator("a.market-tile__btn-handout").first.evaluate("(e)=>e.closest('.market-tile').outerHTML")[:20000])
-    browser.close()
+    r=req.get("https://www.penny.de/.rest/market",timeout=60000)
+    print("STATUS",r.status)
+    data=r.json()
+    def walk(x):
+        if isinstance(x,dict):
+            if any(k in x for k in ["flippingBookURL","nextWeekFlippingBookURL"]):
+                if any(str(v) in ["430246","430427","430318","830795"] for v in x.values()): print("MARKET",json.dumps(x,ensure_ascii=False))
+            for v in x.values(): walk(v)
+        elif isinstance(x,list):
+            for v in x: walk(v)
+    print("SHAPE",str(data)[:2500])
+    walk(data)
