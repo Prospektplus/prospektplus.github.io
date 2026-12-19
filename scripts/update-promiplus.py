@@ -3,7 +3,7 @@ from pathlib import Path
 from email.utils import parsedate_to_datetime
 items=[]
 seen=set()
-for query in ["Promi News when:3d","Stars Unterhaltung Deutschland when:3d"]:
+for query in ["Promi News when:3d (site:bunte.de OR site:gala.de OR site:promiflash.de)","Stars when:3d (site:viply.de OR site:ok-magazin.de OR site:abendzeitung-muenchen.de)","Prominente Schauspieler Sänger when:3d"]:
     url="https://news.google.com/rss/search?"+urllib.parse.urlencode({"q":query,"hl":"de","gl":"DE","ceid":"DE:de"})
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
     with urllib.request.urlopen(req,timeout=30) as res: root=ET.fromstring(res.read())
@@ -12,6 +12,7 @@ for query in ["Promi News when:3d","Stars Unterhaltung Deutschland when:3d"]:
         title=e.findtext("title","")
         source=e.findtext("source","")
         if urllib.parse.urlparse(link).hostname!="news.google.com" or not title or not source: continue
+        if re.search(r"SPD-Ticker|Nachrichten zur Partei|Avenue of Stars",title,re.I): continue
         if title.endswith(" - "+source): title=title[:-len(source)-3]
         key=title.casefold()
         if key in seen: continue
@@ -53,10 +54,12 @@ def portrait(name):
     if urllib.parse.urlparse(info.get("descriptionurl","")).hostname!="commons.wikimedia.org": print("Rejected page",name,info.get("descriptionurl")); return
     return {"person":name,"url":info["thumburl"],"page":info["descriptionurl"],"author":author,"license":license,"license_url":url}
 cache={}
-for item in items[:20]:
+for item in items[:45]:
     title=item["title"]
     if re.search(r"tod|gestorben|krank|verhaft|gericht|skandal|missbrauch|trennung|getrennte wege|ehe-aus|operation|blutvergiftung|unfall|vorwurf|trauma|krebs|gewalt|mer z|merz",title,re.I): continue
     matches=[n for n in names if re.search(r"(?<!\w)"+re.escape(n)+r"(?!\w)",title,re.I)]
+    if not matches:
+        matches=re.findall(r"(?<!\w)[A-ZÄÖÜ][a-zäöüéèß]+(?:[- ][A-ZÄÖÜ][a-zäöüéèß]+){1,2}(?!\w)",title)
     if len(matches)!=1: continue
     print("Matching portrait",matches[0])
     name=matches[0]
@@ -66,6 +69,8 @@ for item in items[:20]:
             time.sleep(0.5)
         if cache[name]: item["photo"]=cache[name]
     except Exception as exc: print("Portrait unavailable:",name,type(exc).__name__)
+items=sorted(items[:45],key=lambda x: ("photo" in x,x["date"]),reverse=True)[:20]
+items.sort(key=lambda x:x["date"],reverse=True)
 print("Licensed portraits:",sum("photo" in x for x in items[:20]))
 Path("promiplus-news.json").write_text(json.dumps({"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":items[:20]},ensure_ascii=False,indent=2),encoding="utf-8")
 print("Google News links:",min(20,len(items)))
