@@ -1,16 +1,21 @@
-from playwright.sync_api import sync_playwright
-import json
-with sync_playwright() as p:
-    req=p.request.new_context()
-    r=req.get("https://www.penny.de/.rest/market",timeout=60000)
-    print("STATUS",r.status)
-    data=r.json()
-    def walk(x):
-        if isinstance(x,dict):
-            if any(k in x for k in ["flippingBookURL","nextWeekFlippingBookURL"]):
-                if any(str(v) in ["430246","430427","430318","830795"] for v in x.values()): print("MARKET",json.dumps(x,ensure_ascii=False))
-            for v in x.values(): walk(v)
-        elif isinstance(x,list):
-            for v in x: walk(v)
-    print("SHAPE",str(data)[:2500])
-    walk(data)
+import json, datetime as dt, re
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from urllib.request import urlopen
+mapping=json.loads('{"86150":"830795","86153":"430246","86156":"430246","86199":"830795","86316":"830795","86356":"430246","86462":"430427","86666":"430318","86356-neusaess":"430246"}')
+today=dt.datetime.now(ZoneInfo("Europe/Berlin")).date()
+monday=today-dt.timedelta(days=today.weekday())
+with urlopen("https://www.penny.de/.rest/market",timeout=60) as r:
+    markets={m["wwIdent"]:m for m in json.load(r)}
+out={}
+for region,id in mapping.items():
+    m=markets[id]
+    rows={}
+    for offset,key in [(0,"flippingBookURL"),(7,"nextWeekFlippingBookURL")]:
+        url=m.get(key) or ""
+        if re.fullmatch(r"https://penny-publish\.blaetterkatalog\.de/frontend/getcatalog\.do\?catalogId=\d+",url):
+            rows[(monday+dt.timedelta(days=offset)).isoformat()]=url
+    if not rows: raise ValueError("No flyers for "+id)
+    out[region]=rows
+    print(region,m["marketName"],rows)
+Path("penny-regions.json").write_text(json.dumps(out,indent=2,sort_keys=True)+"\n")
