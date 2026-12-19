@@ -2,6 +2,31 @@ import json, re, html, datetime, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 feeds = {"GALA":"https://www.gala.de/feed/","BUNTE":"https://www.bunte.de/rss.xml","Promiflash":"https://www.promiflash.de/rss.xml","Google News":"https://news.google.com/rss/search?q=Promi+News+when:2d&hl=de&gl=DE&ceid=DE:de"}
+from html.parser import HTMLParser
+from urllib.parse import urljoin
+from concurrent.futures import ThreadPoolExecutor
+class Preview(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.image=""
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="meta" and (a.get("property") or a.get("name")) in ("og:image","og:image:secure_url","twitter:image"):
+            self.image=self.image or a.get("content","")
+def preview(item):
+    if item.get("image"): return item
+    try:
+        req=urllib.request.Request(item["url"],headers={"User-Agent":"ProspektPlus RSS reader/1.0"})
+        with urllib.request.urlopen(req,timeout=12) as res:
+            final=res.geturl()
+            if urlparse(final).hostname in ("news.google.com","consent.google.com"): return item
+            p=Preview()
+            p.feed(res.read(500000).decode("utf-8",errors="replace"))
+            if p.image:
+                image=urljoin(final,p.image)
+                if urlparse(image).scheme=="https": item["image"]=image
+    except Exception: pass
+    return item
 items = []
 seen = set()
 for source, url in feeds.items():
@@ -34,4 +59,7 @@ for source, url in feeds.items():
     except Exception as e: print(source,type(e).__name__,str(e))
 if not items: raise SystemExit("No usable feed items; previous data retained")
 items.sort(key=lambda i:datetime.datetime.fromisoformat(i["date"]),reverse=True)
+with ThreadPoolExecutor(max_workers=8) as pool:
+    items=list(pool.map(preview,items[:60]))
+print("Images available:",sum(bool(i.get("image")) for i in items))
 with open("promiplus-news.json","w",encoding="utf-8") as f: json.dump({"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":items[:60]},f,ensure_ascii=False,indent=2)
