@@ -1,0 +1,15 @@
+name: PENNY Bleich pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/test-penny-bleich.py
+      - .github/workflows/penny-bleich.yml
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+      - run: python scripts/test-penny-bleich.py
