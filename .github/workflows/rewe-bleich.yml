@@ -1,0 +1,15 @@
+name: REWE Bleich pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/test-rewe-bleich.py
+      - .github/workflows/rewe-bleich.yml
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+      - run: python scripts/test-rewe-bleich.py
