@@ -1,6 +1,10 @@
 name: Lidl Bleich pilot
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lidl-bleich.yml'
+      - 'scripts/update-lidl-bleich.py'
   schedule:
     - cron: '17 5,17 * * *'
 permissions:
@@ -10,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
       - run: python3 scripts/update-lidl-bleich.py
       - run: |
           git config user.name "github-actions[bot]"
