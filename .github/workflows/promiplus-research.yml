@@ -1,23 +1,10 @@
 name: PromiPlus editorial research
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - scripts/research-promiplus.py
-      - .github/workflows/promiplus-research.yml
-  schedule:
-    - cron: '0 6,14 * * *'
-      timezone: 'Europe/Berlin'
 permissions:
   contents: read
 jobs:
-  research:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 scripts/research-promiplus.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: editorial-research-links
-          path: promiplus-research.json
-          retention-days: 3
+      - run: echo 'Retired - Google News links only'
