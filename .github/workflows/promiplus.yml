@@ -1,0 +1,26 @@
+name: PromiPlus news
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/update-promiplus.py
+      - .github/workflows/promiplus.yml
+  schedule:
+    - cron: '23 */3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: promiplus-news
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update-promiplus.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add promiplus-news.json
+          git diff --cached --quiet || git commit -m "Refresh PromiPlus news"
+          git pull --rebase origin main
+          git push
