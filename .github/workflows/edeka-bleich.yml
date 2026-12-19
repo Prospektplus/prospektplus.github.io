@@ -5,8 +5,6 @@ on:
     paths:
       - '.github/workflows/edeka-bleich.yml'
       - 'scripts/update-edeka-bleich.py'
-  schedule:
-    - cron: '17 5,17 * * *'
 permissions:
   contents: write
 jobs:
