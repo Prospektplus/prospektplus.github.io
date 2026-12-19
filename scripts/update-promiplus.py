@@ -1,4 +1,4 @@
-import json, datetime, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import json, datetime, urllib.request, urllib.parse, xml.etree.ElementTree as ET, re, html, time
 from pathlib import Path
 from email.utils import parsedate_to_datetime
 items=[]
@@ -22,5 +22,46 @@ for query in ["Promi News when:3d","Stars Unterhaltung Deutschland when:3d"]:
         items.append({"title":title,"source":source,"url":link,"date":date.isoformat()})
 items.sort(key=lambda e:e["date"],reverse=True)
 if not items: raise SystemExit("No Google News results")
+# Conservative exact-name matching, no guessed image searches.
+names=["Céline Dion","Dieter Bohlen","Uwe Ochsenknecht","Thomas Müller","Prinz Harry","Lily Collins","Helene Fischer","Katy Karrenbauer","Giovanni Zarrella","Roland Kaiser","Barbara Schöneberger","Heidi Klum","Günther Jauch","Thomas Gottschalk","Florian Silbereisen","Andrea Berg","Taylor Swift","Lady Gaga","Brad Pitt","Angelina Jolie","George Clooney","Tom Cruise","Jennifer Lopez","Robbie Williams","Michael Bully Herbig","Anke Engelke","Oliver Pocher","Michelle Hunziker","Palina Rojinski","Joko Winterscheidt","Klaas Heufer-Umlauf","Mark Forster","Sarah Connor","Peter Maffay","Nena","Nick Cannon","Bert Wollersheim"]
+def api(host,params):
+    req=urllib.request.Request("https://"+host+"/w/api.php?"+urllib.parse.urlencode({**params,"format":"json"}),headers={"User-Agent":"ProspektPlus/1.0 (https://prospektplus.github.io/)"} )
+    with urllib.request.urlopen(req,timeout=12) as res: return json.load(res)
+def plain(s): return " ".join(html.unescape(re.sub(r"<[^>]*>"," ",s)).split())
+def portrait(name):
+    data=api("de.wikipedia.org",{"action":"query","titles":name,"prop":"pageprops","redirects":1})
+    page=next(iter(data["query"]["pages"].values()))
+    q=page["pageprops"]["wikibase_item"]
+    data=api("www.wikidata.org",{"action":"wbgetentities","ids":q,"props":"claims"})
+    claims=data["entities"][q]["claims"]
+    if not any(x["mainsnak"].get("datavalue",{}).get("value",{}).get("id")=="Q5" for x in claims.get("P31",[])): return
+    file=claims["P18"][0]["mainsnak"]["datavalue"]["value"]
+    data=api("commons.wikimedia.org",{"action":"query","titles":"File:"+file,"prop":"imageinfo","iiprop":"url|extmetadata|mime","iiurlwidth":640})
+    info=next(iter(data["query"]["pages"].values()))["imageinfo"][0]
+    meta=info["extmetadata"]
+    def val(k): return plain(meta.get(k,{}).get("value",""))
+    license=val("LicenseShortName")
+    url=val("LicenseUrl")
+    author=val("Artist")
+    if license not in ["CC BY 4.0","CC BY-SA 4.0","CC BY 3.0","CC BY-SA 3.0"]: return
+    if not author or not url.startswith("https://creativecommons.org/licenses/") or val("Restrictions") or val("Attribution"): return
+    if info.get("mime") not in ["image/jpeg","image/png"]: return
+    if urllib.parse.urlparse(info.get("thumburl","")).hostname!="upload.wikimedia.org": return
+    if urllib.parse.urlparse(info.get("descriptionurl","")).hostname!="commons.wikimedia.org": return
+    return {"person":name,"url":info["thumburl"],"page":info["descriptionurl"],"author":author,"license":license,"license_url":url}
+cache={}
+for item in items[:20]:
+    title=item["title"]
+    if re.search(r"tod|gestorben|krank|verhaft|gericht|skandal|missbrauch|trennung|ehe-aus|operation|blutvergiftung|unfall|vorwurf|trauma|krebs|gewalt|mer z|merz",title,re.I): continue
+    matches=[n for n in names if re.search(r"(?<!\\w)"+re.escape(n)+r"(?!\\w)",title,re.I)]
+    if len(matches)!=1: continue
+    name=matches[0]
+    try:
+        if name not in cache:
+            cache[name]=portrait(name)
+            time.sleep(0.5)
+        if cache[name]: item["photo"]=cache[name]
+    except Exception as exc: print("Portrait unavailable:",name,type(exc).__name__)
+print("Licensed portraits:",sum("photo" in x for x in items[:20]))
 Path("promiplus-news.json").write_text(json.dumps({"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":items[:20]},ensure_ascii=False,indent=2),encoding="utf-8")
 print("Google News links:",min(20,len(items)))
