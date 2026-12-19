@@ -22,5 +22,5 @@ for query in ["Promi News when:3d","Stars Unterhaltung Deutschland when:3d"]:
         items.append({"title":title,"source":source,"url":link,"date":date.isoformat()})
 items.sort(key=lambda e:e["date"],reverse=True)
 if not items: raise SystemExit("No Google News results")
-Path("promiplus-news.json").write_text(json.dumps({"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":items[:14]},ensure_ascii=False,indent=2),encoding="utf-8")
-print("Google News links:",min(14,len(items)))
+Path("promiplus-news.json").write_text(json.dumps({"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":items[:20]},ensure_ascii=False,indent=2),encoding="utf-8")
+print("Google News links:",min(20,len(items)))
