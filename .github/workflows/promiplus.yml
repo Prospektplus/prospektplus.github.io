@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - scripts/update-promiplus.py
+      - promiplus-editorial.json
       - .github/workflows/promiplus.yml
   schedule:
     - cron: '23 */3 * * *'
