@@ -46,16 +46,16 @@ def portrait(name):
     if license not in ["CC BY 4.0","CC BY-SA 4.0","CC BY 3.0","CC BY-SA 3.0","CC BY-SA 2.0","CC BY 2.0","CC BY-SA 2.5","CC BY 2.5"]: 
         print("Rejected license",name,license); return
     if url.startswith("http://creativecommons.org/"): url="https://"+url[7:]
-    if not author or not url.startswith("https://creativecommons.org/licenses/") or (val("Restrictions") and val("Restrictions").lower() not in ["personality rights","personality rights warning"]):
+    if not author or not url.startswith("https://creativecommons.org/licenses/") or (val("Restrictions") and val("Restrictions").lower() not in ["personality","personality rights","personality rights warning"]):
         print("Rejected metadata",name,license,url,val("Restrictions")); return
-    if info.get("mime") not in ["image/jpeg","image/png"]: return
-    if urllib.parse.urlparse(info.get("thumburl","")).hostname!="upload.wikimedia.org": return
-    if urllib.parse.urlparse(info.get("descriptionurl","")).hostname!="commons.wikimedia.org": return
+    if info.get("mime") not in ["image/jpeg","image/png"]: print("Rejected MIME",name,info.get("mime")); return
+    if urllib.parse.urlparse(info.get("thumburl","")).hostname!="upload.wikimedia.org": print("Rejected thumb",name,info.get("thumburl")); return
+    if urllib.parse.urlparse(info.get("descriptionurl","")).hostname!="commons.wikimedia.org": print("Rejected page",name,info.get("descriptionurl")); return
     return {"person":name,"url":info["thumburl"],"page":info["descriptionurl"],"author":author,"license":license,"license_url":url}
 cache={}
 for item in items[:20]:
     title=item["title"]
-    if re.search(r"tod|gestorben|krank|verhaft|gericht|skandal|missbrauch|trennung|ehe-aus|operation|blutvergiftung|unfall|vorwurf|trauma|krebs|gewalt|mer z|merz",title,re.I): continue
+    if re.search(r"tod|gestorben|krank|verhaft|gericht|skandal|missbrauch|trennung|getrennte wege|ehe-aus|operation|blutvergiftung|unfall|vorwurf|trauma|krebs|gewalt|mer z|merz",title,re.I): continue
     matches=[n for n in names if re.search(r"(?<!\w)"+re.escape(n)+r"(?!\w)",title,re.I)]
     if len(matches)!=1: continue
     print("Matching portrait",matches[0])
