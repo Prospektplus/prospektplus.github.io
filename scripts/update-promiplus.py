@@ -13,4 +13,4 @@ for e in entries:
     if date < datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(days=14): continue
     items.append({**{k:e[k] for k in ("title","summary","source","url","date")}, "reviewed":True})
 items.sort(key=lambda e:datetime.datetime.fromisoformat(e["date"]),reverse=True)
-Path("promiplus-news.json").write_text(json.dumps({"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":items[:60]},ensure_ascii=False,indent=2),encoding="utf-8")
+Path("promiplus-news.json").write_text(json.dumps({"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":items[:30]},ensure_ascii=False,indent=2),encoding="utf-8")
