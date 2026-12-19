@@ -6,7 +6,8 @@ on:
       - scripts/research-promiplus.py
       - .github/workflows/promiplus-research.yml
   schedule:
-    - cron: '15 6,12,18 * * *'
+    - cron: '0 6,14 * * *'
+      timezone: 'Europe/Berlin'
 permissions:
   contents: read
 jobs:
