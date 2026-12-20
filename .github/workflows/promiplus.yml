@@ -4,10 +4,9 @@ on:
   push:
     paths:
       - scripts/update-promiplus.py
-      - promiplus-editorial.json
       - .github/workflows/promiplus.yml
   schedule:
-    - cron: '0 6,14,20 * * *'
+    - cron: '0 6,18 * * *'
       timezone: 'Europe/Berlin'
 permissions:
   contents: write
@@ -22,7 +21,11 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -f promiplus-news.json ]; then exit 0; fi
           git add promiplus-news.json
           git diff --cached --quiet || git commit -m "Refresh PromiPlus news"
-          git pull --rebase origin main
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
