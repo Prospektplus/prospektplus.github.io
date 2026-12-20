@@ -1,0 +1,26 @@
+name: FußballPlus feed
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/update-football-news.py
+      - .github/workflows/football-news.yml
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: football-news-feed
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update-football-news.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add football-news.json
+          git diff --cached --quiet || git commit -m "Refresh FußballPlus feed"
+          git pull --rebase origin main
+          git push
