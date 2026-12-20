@@ -1,0 +1,25 @@
+name: StreamingPlus daily
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/streamingplus.yml'
+      - 'scripts/streamingplus.py'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/streamingplus.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add streamingplus.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update StreamingPlus film tips"
+          git pull --rebase origin main
+          git push origin HEAD:main
