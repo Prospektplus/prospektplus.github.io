@@ -11,7 +11,12 @@ items={}
 success=0
 for category,topic in categories.items():
     for source,domain in sources.items():
-        query=f"{topic} site:{domain} when:2d"
+        if category=="Bayern":
+            regional={"BR24":"br.de/nachrichten/bayern","Tagesschau":"tagesschau.de/inland/regional/bayern"}
+            if source not in regional: continue
+            domain=regional[source]
+            query=f"site:{domain} when:2d"
+        else: query=f"{topic} site:{domain} when:2d"
         url="https://news.google.com/rss/search?"+urllib.parse.urlencode({"q":query,"hl":"de","gl":"DE","ceid":"DE:de"})
         try:
             with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=20) as res: root=ET.fromstring(res.read())
@@ -32,6 +37,7 @@ for category,topic in categories.items():
             try: date=parsedate_to_datetime(e.findtext("pubDate","")).astimezone(dt.timezone.utc)
             except Exception: continue
             if not title or not now-dt.timedelta(days=2)<=date<=now+dt.timedelta(minutes=10): continue
+            if category=="Bayern" and re.match(r"^(Nordrhein-Westfalen|Rheinland-Pfalz|Sachsen-Anhalt|Baden-Württemberg|Hessen|Niedersachsen|Sachsen|Thüringen|Brandenburg|Berlin|Hamburg|Bremen|Saarland|Schleswig-Holstein|Mecklenburg-Vorpommern)\s*:",title,re.I): continue
             key=(source,re.sub(r"\W+"," ",title.casefold()).strip())
             if key in items:
                 if category not in items[key]["categories"]: items[key]["categories"].append(category)
@@ -41,7 +47,8 @@ for e in old:
     try:
         if dt.datetime.fromisoformat(e["date"])>=now-dt.timedelta(days=2):
             key=(e["source"],re.sub(r"\W+"," ",e["title"].casefold()).strip())
-            items.setdefault(key,e)
+            e["categories"]=[c for c in e["categories"] if c!="Bayern"]
+            if e["categories"]: items.setdefault(key,e)
     except Exception: pass
 rows=sorted(items.values(),key=lambda e:e["date"],reverse=True)[:300]
 out.write_text(json.dumps({"updated":now.isoformat(),"items":rows},ensure_ascii=False,indent=2))
