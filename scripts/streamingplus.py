@@ -22,6 +22,16 @@ for topic in ['Spielfilm','Filme','Film','Kino','Fernsehfilm','Film im rbb','Fil
             url=row.get('url_website','')
             channel=row.get('channel','')
             if not url.startswith('https://') or channel.upper() in ('ORF','SRF') or not row.get('url_video') or row.get('duration',0)<4500: continue
+            # Reject obvious expired or future entries when the API supplies those fields.
+            now=time.time()
+            if isinstance(row.get('timestamp'),(int,float)) and row['timestamp']>now: continue
+            try:
+                check=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                with urllib.request.urlopen(check,timeout=12) as response:
+                    if response.status!=200: continue
+                    url=response.geturl()
+            except Exception:
+                continue
             found.setdefault(title,dict(title=allowed[title],channel=channel,minutes=round(row['duration']/60),url=url))
         if len(rows)<200: break
         time.sleep(.5)
