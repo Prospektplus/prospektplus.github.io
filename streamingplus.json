@@ -1,0 +1,65 @@
+{
+  "updated": "2026-12-20T13:58:51.582562+00:00",
+  "films": [
+    {
+      "title": "Die Feuerzangenbowle",
+      "channel": "ZDFneo",
+      "minutes": 96,
+      "url": "https://www.zdf.de/video/filme/die-feuerzangenbowle-movie-100/die-feuerzangenbowle-100"
+    },
+    {
+      "title": "Der Himmel über Berlin",
+      "channel": "3Sat",
+      "minutes": 120,
+      "url": "https://www.3sat.de/film/spielfilm/der-himmel-ueber-berlin-108.html"
+    },
+    {
+      "title": "Die Wannseekonferenz",
+      "channel": "ZDF",
+      "minutes": 105,
+      "url": "https://www.zdf.de/filme/die-wannseekonferenz-movie-100"
+    },
+    {
+      "title": "Slumdog Millionär",
+      "channel": "ARTE.DE",
+      "minutes": 113,
+      "url": "https://www.arte.tv/de/videos/084645-000-A/slumdog-millionaer/"
+    },
+    {
+      "title": "Chinatown",
+      "channel": "ARTE.DE",
+      "minutes": 125,
+      "url": "https://www.arte.tv/de/videos/024207-000-A/chinatown/"
+    },
+    {
+      "title": "Werk ohne Autor",
+      "channel": "ARD",
+      "minutes": 175,
+      "url": "https://www.ardmediathek.de/video/Y3JpZDovL2FyZC5kZS9wbGFuQVJEXzlmMThiOWM4LWRhOGEtNDUwMy1iYjNhLTZkMDc4MTBhOWU4ZV9nYW56ZVNlbmR1bmc"
+    },
+    {
+      "title": "Perfect Days",
+      "channel": "ARD",
+      "minutes": 116,
+      "url": "https://www.ardmediathek.de/video/Y3JpZDovL2FyZC5kZS9wbGFuQVJEXzY4NDY3YzA1LWUwZjEtNDIyMS1hMjViLTk5MTUzZTljZTc3Y19nYW56ZVNlbmR1bmc"
+    },
+    {
+      "title": "Der Rausch",
+      "channel": "ARD",
+      "minutes": 110,
+      "url": "https://www.ardmediathek.de/video/Y3JpZDovL2FyZC5kZS9wbGFuQVJEXzcxYzZiYjhiLWExZWEtNDZiZi1hYmZmLWE3NjZjMjQ3ZTZmNV9nYW56ZVNlbmR1bmc"
+    },
+    {
+      "title": "Der Name der Rose",
+      "channel": "ARTE.DE",
+      "minutes": 125,
+      "url": "https://www.arte.tv/de/videos/042391-000-A/der-name-der-rose/"
+    },
+    {
+      "title": "In den Gängen",
+      "channel": "SWR",
+      "minutes": 117,
+      "url": "https://www.ardmediathek.de/video/Y3JpZDovL3N3ci5kZS9hZXgvbzE5NDQzMTk"
+    }
+  ]
+}
