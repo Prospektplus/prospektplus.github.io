@@ -2,7 +2,7 @@ name: PromiPlus news
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13 */2 * * *'
+    - cron: '13 6,17 * * *'
   push:
     paths:
       - scripts/update-promi.py
