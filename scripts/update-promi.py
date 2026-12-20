@@ -3,7 +3,8 @@ from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
-feeds = [("GALA","https://www.gala.de/rss"),("BUNTE","https://www.bunte.de/rss.xml"),("Promiflash","https://www.promiflash.de/rss.xml")]
+from urllib.parse import quote
+feeds = [(name, "https://news.google.com/rss/search?q="+quote("site:"+domain+" when:3d")+"&hl=de&gl=DE&ceid=DE:de") for name,domain in [("GALA","gala.de"),("BUNTE","bunte.de"),("Promiflash","promiflash.de")]]
 items = []
 for source,url in feeds:
     try:
