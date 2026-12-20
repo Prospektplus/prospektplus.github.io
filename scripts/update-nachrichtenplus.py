@@ -11,8 +11,11 @@ items={}
 success=0
 for category,topic in categories.items():
     for source,domain in sources.items():
-        if category=="Bayern": continue
-        query=f"{topic} site:{domain} when:2d"
+        if category=="Bayern":
+            if source!="BR24": continue
+            domain="br.de/nachrichten/bayern"
+            query=f"site:{domain} when:2d"
+        else: query=f"{topic} site:{domain} when:2d"
         url="https://news.google.com/rss/search?"+urllib.parse.urlencode({"q":query,"hl":"de","gl":"DE","ceid":"DE:de"})
         try:
             with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=20) as res: root=ET.fromstring(res.read())
@@ -34,29 +37,11 @@ for category,topic in categories.items():
             except Exception: continue
             if not title or not now-dt.timedelta(days=2)<=date<=now+dt.timedelta(minutes=10): continue
             if category=="Bayern" and re.match(r"^(Nordrhein-Westfalen|Rheinland-Pfalz|Sachsen-Anhalt|Baden-Württemberg|Hessen|Niedersachsen|Sachsen|Thüringen|Brandenburg|Berlin|Hamburg|Bremen|Saarland|Schleswig-Holstein|Mecklenburg-Vorpommern)\s*:",title,re.I): continue
+            if category=="Bayern" and not re.search(r"\b(Bayern\w*|bayerisch\w*|Münch\w*|Augsburg\w*|Nürnberg\w*|Fürth|Regensburg\w*|Ingolstadt\w*|Würzburg\w*|Bamberg\w*|Bayreuth\w*|Passau\w*|Deggendorf\w*|Burghausen\w*|Kempten\w*|Rosenheim\w*|Landshut\w*|Schwaben|Oberbayern|Niederbayern|Oberpfalz|Oberfranken|Mittelfranken|Unterfranken|Allgäu\w*|Aschaffenburg\w*|Memmingen\w*|Schweinfurt\w*)\b",title,re.I): continue
             key=(source,re.sub(r"\W+"," ",title.casefold()).strip())
             if key in items:
                 if category not in items[key]["categories"]: items[key]["categories"].append(category)
             else: items[key]={"title":title,"source":source,"url":link,"date":date.isoformat(),"categories":[category]}
-# Bavaria only from the publisher's dedicated regional RSS, with direct article path validation.
-regional_count=0
-for feed in ["https://www.tagesschau.de/inland/regional/bayern/index~rss2.xml","https://www.tagesschau.de/inland/regional/bayern/index~rss.xml"]:
-    try:
-        with urllib.request.urlopen(urllib.request.Request(feed,headers={"User-Agent":"Mozilla/5.0"}),timeout=20) as res: root=ET.fromstring(res.read())
-        for e in root.findall(".//item"):
-            title=e.findtext("title","").strip()
-            link=e.findtext("link","").strip()
-            u=urllib.parse.urlparse(link)
-            if u.scheme!="https" or u.hostname not in ("www.tagesschau.de","tagesschau.de") or not u.path.startswith("/inland/regional/bayern/"): continue
-            try: date=parsedate_to_datetime(e.findtext("pubDate","")).astimezone(dt.timezone.utc)
-            except Exception: continue
-            if not title or not now-dt.timedelta(days=2)<=date<=now+dt.timedelta(minutes=10): continue
-            key=("Tagesschau",re.sub(r"\W+"," ",title.casefold()).strip())
-            items[key]={"title":title,"source":"Tagesschau","url":link,"date":date.isoformat(),"categories":list(set(items.get(key,{}).get("categories",[])+["Bayern"]))}
-            regional_count+=1
-        if regional_count: break
-    except Exception as exc: print("Bavaria RSS:",exc)
-print("Verified regional Bavaria links:",regional_count)
 if not success or not items: raise SystemExit("No fresh news; preserving previous feed")
 for e in old:
     try:
@@ -65,6 +50,9 @@ for e in old:
             e["categories"]=[c for c in e["categories"] if c!="Bayern"]
             if e["categories"]: items.setdefault(key,e)
     except Exception: pass
-rows=sorted(items.values(),key=lambda e:e["date"],reverse=True)[:300]
+regional=sorted((e for e in items.values() if "Bayern" in e["categories"]),key=lambda e:e["date"],reverse=True)[:60]
+other=sorted((e for e in items.values() if "Bayern" not in e["categories"]),key=lambda e:e["date"],reverse=True)[:300-len(regional)]
+rows=sorted(regional+other,key=lambda e:e["date"],reverse=True)
+print("Bavaria headlines:",len(regional))
 out.write_text(json.dumps({"updated":now.isoformat(),"items":rows},ensure_ascii=False,indent=2))
 print("News:",len(rows))
