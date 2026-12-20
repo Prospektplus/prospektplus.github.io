@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-20T19:23:55.771779+00:00",
+  "updated": "2026-12-20T20:15:06.718704+00:00",
   "items": [
+    {
+      "title": "Emma Aicher als Sportlerin des Jahres ausgezeichnet",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOLXhnREJJZzhWR1BaS0VQOENWWl9TOWRiRUk0bUkzaDM3RHdYanhWcDBNSGlyTlJiZjhXX0ozeWh5R2dUSHVZNkZmNEhCOVRXMHQ3dktrbmNCVE1vbTNOdW9DeDV0RE9VTUVJYVpRQ1FhbEVHeG1MUWVwRXpDYjZiTUlrMVpwbWNtdHJ1TjBiWkw2T1FtVlFOYmJUVEliMGswcWpXRnlBSUF1ajFra1lB?oc=5",
+      "date": "2026-12-20T19:52:25+00:00",
+      "categories": [
+        "Welt"
+      ]
+    },
     {
       "title": "Hisbollah mobilisiert in Beirut zu Großkundgebung gegen Regierung",
       "source": "Tagesschau",
@@ -20,10 +29,10 @@
       ]
     },
     {
-      "title": "tagesschau.de",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QTVNlT2pzMDNTSXExUnNUcmR3ZTZhNllnaWVfYzhjSVpPVEVNQlRSXzFlUEFZZGQ2bjVnMVRfdWdJRkRaZkRnS3g2RHpyVnM2aGlQUVExRHNrMVB5YmhKbVVoTU4tVDNE?oc=5",
-      "date": "2026-12-20T19:19:00+00:00",
+      "title": "Emma Aicher ist Sportlerin des Jahres 2026",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0yS1ZRYXY2WlRMQ3NmemVkYXJjY2xUSXp0S0t1S0JJQjdGR3JQX2Q4SlJYX2pibkpSTE1UOGxMcDVwSGpaS1FSUjdFZFRNaW9GN2ZhaHh3SkVSd0cwQXlPdUhpdUVFNVo2T21feGtveEg?oc=5",
+      "date": "2026-12-20T19:00:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -155,15 +164,6 @@
       ]
     },
     {
-      "title": "Fußball - Frauen-Bundesliga: Bayern-Frauen beenden Vorrunde makellos",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMkptSm9NUDYxVDBuX2trVXpMRDVtU2dKSTY3Z3VhNjBrOTYtTTNNXzN5NlNtN3BFVFJxVFY1cEptc2VmcGFINzhxekZzWkxPZmFhQTlqb01JaV9EOE5rbEQ0aEV0bGsyeFBaUk9WWHMyTVd2ZndKYmpRVnRPdy1GMW9DQ0dDbUs3Wk1XYzdHSGJ3UUZrbmpiZG5GYzUwcnllWFpOWTFHRlVMdlI0bVpRRWgtNDJlSnYtMmdRSHF5Zw?oc=5",
-      "date": "2026-12-20T17:30:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Bundesliga-Liveticker: FC Schalke 04 trifft auf Borussia Mönchengladbach",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOakxNbE9DNDhtSTBRbXZ5b1B6U3VldDlQa0hwYUU4bXhsU0dPYW1yTFlBMUZfTGNEenBUT2RKU3dUTmJTbm5nZ3k4c01TZmFZTUlGQWJZWWpTWWdzUzBvTnhZSndiWE44RWRhRGNXYnJTUHF5TzRtSDJZbXA0d3R0UEFSRk82dXAzVk5FZllJYmVWU3Y3UUFBeVpjbnBFalU5VjZzQkY3VTVwRloyaWlPdWtTajBOSEU1ejdZdXo2MllTZUlyakxvZ2l0YWFnT1ROSDQwT19BdHQ2REVuZ2Nn?oc=5",
@@ -171,6 +171,15 @@
       "categories": [
         "Wirtschaft",
         "Welt"
+      ]
+    },
+    {
+      "title": "Fußball - Frauen-Bundesliga: Bayern-Frauen beenden Vorrunde makellos",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMkptSm9NUDYxVDBuX2trVXpMRDVtU2dKSTY3Z3VhNjBrOTYtTTNNXzN5NlNtN3BFVFJxVFY1cEptc2VmcGFINzhxekZzWkxPZmFhQTlqb01JaV9EOE5rbEQ0aEV0bGsyeFBaUk9WWHMyTVd2ZndKYmpRVnRPdy1GMW9DQ0dDbUs3Wk1XYzdHSGJ3UUZrbmpiZG5GYzUwcnllWFpOWTFHRlVMdlI0bVpRRWgtNDJlSnYtMmdRSHF5Zw?oc=5",
+      "date": "2026-12-20T17:30:00+00:00",
+      "categories": [
+        "Wirtschaft"
       ]
     },
     {
@@ -337,7 +346,6 @@
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRG1FUkJ0SUEzVXFHYnhHZnZIcjA3eHpkVHdiODh4VU8weUk2OVk3Nm9sbEN0cXZxazR3NTBpSDdFc3RWdWhWNk1MRjZrQWFZckZmb3kwZDc3VEVTTmlSNi14T0MyMDc0QUU3bWlSRk9uM1dOUHZvSzR2R3BZNjBPOA?oc=5",
       "date": "2026-12-20T15:24:26+00:00",
       "categories": [
-        "Wirtschaft",
         "Welt"
       ]
     },
@@ -555,7 +563,7 @@
       "title": "Nachrichten-Sendungen im ZDF - Livestream und Videos",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFB2dVprMnZ0bG5nQ3pSaTJ5VkRZZ0hSM1NQZUNDRmxuX3B4b0JrYTFEYXVXbjhWb3JJbGktZFpWTHBLUUU?oc=5",
-      "date": "2026-12-20T11:36:37+00:00",
+      "date": "2026-12-20T11:38:17+00:00",
       "categories": [
         "Politik",
         "Wirtschaft",
@@ -689,6 +697,33 @@
       ]
     },
     {
+      "title": "US-Senat will Chip-Exporte strenger kontrollieren",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbW9xb0ZfNUJIaUhST1FvN21fYmt1SFFzaGsyQ2Z3Q3ctRHFYTnNMX1VpbDZmdUtmYVM3b1dVV0U2cW9zQlVyUWp5WUlFVHNVNHFBYkZHUEdvb0p6eklRUWNLeHNpQV9hYXRFWmJnX1piaDRva182ZDU4MXFSR2JRWkNRVkptdFh4R3JUMzBYWXFjNE4zNVRkaGFYdm1uV3pI?oc=5",
+      "date": "2026-12-20T10:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Hisbollah-Anhänger protestieren gegen geplante Entwaffnung",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQlJBMWRkREE2aVB2c3F6dXpXbTl0Z3lfT3FuWjZyQVRBdzJaRGRONHB1UVdvY1JDWkZUN28zLXAxZnNMR2x4Rk8zU3BseWNpOWZfeTc3c3RRazUyblJZZmh6WGtaMlRodGJqdkp3MnJxSFhuQmZSdFhnbHltSmFwbkdNX1lNaEZwUWpsMEF4ZEZ4ZVRMQ2VQbFI0ai1HUDUxNFJsTlhOcnVBeHFxYnc?oc=5",
+      "date": "2026-12-20T10:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "DHB-Frauen verpassen erstes EM-Gold",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbGNjWVRIYmYyQWlRbTZmXzd6QkN4Ujl5QTBXMmQ0UmdMRkx4QmFSdk9aQzFubWlaR1BmWGhFUXJ2dXdoUFZRLTFjUkRGRXhBNG1RUE9iNGFKVjV1dWt1SlZtTVhPRkdaVnBscWszaFhqMHZteEZBX3g4REk4TEpnWGJrdTBNT0V0QVMzMUR3?oc=5",
+      "date": "2026-12-20T10:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Tutzinger Segler Wagner/Ziegler erstmals Jugend-Weltmeister",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPVV93V3ZGWmN4Z3VMVlM2aEs2NC1xelJxVkxjMlJxV3ZUaTFhcGF2SXA4WkdpZDBMN0tIQVQ3OVFUWW1JeHBaVXd4b0FydGdwTzVGN0R2WTJMM2FyM2hDcmpvVFRGWG5scDFxQ3d4SURtckY1WDZhY1NtWm5ueG5PaTVUd2Z2bzZmNlBzQXZmSDlENm9Gc2ZCRS0yalFtcnNrMUduWmhNMk5qX1FDYVZLY25SUXkwdU1wbEFuU2pFekliaWE3Y3ZnakpBZ3g4QQ?oc=5",
@@ -737,15 +772,6 @@
       "title": "Deutschlands Handballerinnen verpassen EM-Gold",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRDR5NXJZemZmTGh1bktKcVFoeE9xcDZGb0U4QXMxdGJiVjFfeU1iX1ZORXhEbUVPckpjQ05pWE5tREhFdzhnR2wzV2FoNW5sa3J4Szl6RzZZVWZVdFpBY24tY3JOWUJRUWZVTDExMi05d2U3YmcxSUE0OE9IMGkxMjhKckJSRGl1eGJMRHNFNVBKV05jSThJUDAxU3M?oc=5",
-      "date": "2026-12-20T09:50:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Hisbollah-Anhänger protestieren gegen geplante Entwaffnung",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQlJBMWRkREE2aVB2c3F6dXpXbTl0Z3lfT3FuWjZyQVRBdzJaRGRONHB1UVdvY1JDWkZUN28zLXAxZnNMR2x4Rk8zU3BseWNpOWZfeTc3c3RRazUyblJZZmh6WGtaMlRodGJqdkp3MnJxSFhuQmZSdFhnbHltSmFwbkdNX1lNaEZwUWpsMEF4ZEZ4ZVRMQ2VQbFI0ai1HUDUxNFJsTlhOcnVBeHFxYnc?oc=5",
       "date": "2026-12-20T09:50:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -870,18 +896,18 @@
       ]
     },
     {
-      "title": "Politik reagiert unterschiedlich auf Bilgers Vorstoß zu Ticketschranken an einzelnen Bahnhöfen",
+      "title": "Nach ICE-Unglück in Potsdam ist ein Gleis wieder freigegeben",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNR1g2R2Q2Rl8xV1BLdDlPaVVfTGZOZy1INXlFc1l3aVlwYnlPSnVOeTlsZTF1MEF4Wmh0OGY0UUV4aGFCNDNnRXVGNmJ5aUtJYjUxOGZyZE4xMG51MGx1d2FFcXB5MnZIWHRzVFkyVU1TZkMzeHVGVlc2LWZWQVBJcF9JYXB2X1Q5T1RWNWFhRXVCbDFrRTVnNVJXdWFVSnlmWkhsTTl6Rk5WZHJ1NF9BM2FKNVZWZXNHUzlkalhxMnFGVnFBY1JyWDlIQ0tBanRMWWg4WlZiZzB6Q2pQNjA0?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVUs3cms2R1RmYV9NTUVQWVBMcnZMWWQ3ODZfaFkyamlfTnZCa2RJdGlnYWgzWFU2X3MwQzN0Nk9xcVdIRjlheWk0TmdUSXo4WUk5T0ZjbkloZlVOQWxtRDJpZmUwR1U2UnpfVDRWWnVZZjdiR3lTY0s3Sk1LRlo3d1FOakZ0MnBIT1M3b3dkTlZhTUlnT3k0ZjZDMmZ5VU1GS3prZlZPdGdxSFd0QTU0aA?oc=5",
       "date": "2026-12-20T08:07:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
     },
     {
-      "title": "Nach ICE-Unglück in Potsdam ist ein Gleis wieder freigegeben",
+      "title": "Politik reagiert unterschiedlich auf Bilgers Vorstoß zu Ticketschranken an einzelnen Bahnhöfen",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVUs3cms2R1RmYV9NTUVQWVBMcnZMWWQ3ODZfaFkyamlfTnZCa2RJdGlnYWgzWFU2X3MwQzN0Nk9xcVdIRjlheWk0TmdUSXo4WUk5T0ZjbkloZlVOQWxtRDJpZmUwR1U2UnpfVDRWWnVZZjdiR3lTY0s3Sk1LRlo3d1FOakZ0MnBIT1M3b3dkTlZhTUlnT3k0ZjZDMmZ5VU1GS3prZlZPdGdxSFd0QTU0aA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNR1g2R2Q2Rl8xV1BLdDlPaVVfTGZOZy1INXlFc1l3aVlwYnlPSnVOeTlsZTF1MEF4Wmh0OGY0UUV4aGFCNDNnRXVGNmJ5aUtJYjUxOGZyZE4xMG51MGx1d2FFcXB5MnZIWHRzVFkyVU1TZkMzeHVGVlc2LWZWQVBJcF9JYXB2X1Q5T1RWNWFhRXVCbDFrRTVnNVJXdWFVSnlmWkhsTTl6Rk5WZHJ1NF9BM2FKNVZWZXNHUzlkalhxMnFGVnFBY1JyWDlIQ0tBanRMWWg4WlZiZzB6Q2pQNjA0?oc=5",
       "date": "2026-12-20T08:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -906,6 +932,15 @@
       ]
     },
     {
+      "title": "Katholische Laien lehnen Forderung einer \"Brandmauer nach links\" ab",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMFFqeDdiV3VBM3hLcEZIRHFHOGhVdlRucVozekViWHFNczRXQ3E4Q2c3Qko4LXpzVmgwbFh2M1hpUjVXbUU0WlFUUnVqaktqLVgxS25rV3VRdkxLVXVEV0RQdG54dzUxMXhXSjVhcW85Z3ZOSkotdUxKNk9vbmgwM1doWDlvUHhZYm4tZGR2bTdFZGEwUWtnYTZ3RjQ0Nm50eTFLNjJNcHFTT0ZpU3JiZW9GbEpuQQ?oc=5",
+      "date": "2026-12-20T08:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Erneut schwere Ausschreitungen in Israel",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcWhVTGFEOVFIXzhTMXpnYWw3UFctaV9hNmI2YVRzV3NkUnloc1QxbjEwVXhUTHhVM3NvR0JJeGNZdnU2NGFoZ1FlRE0wQnlISjVMZUJoNzMzbTlSSnh2eHRDaVlKd1A4dWFiRWtrWkN6S3FFdzFKS19KZkdrMDU1MG9pTjAwdmVYYWxaamt5VTU5V3U5?oc=5",
@@ -918,15 +953,6 @@
       "title": "Verteidigungsministerium macht Druck auf Rüstungsindustrie",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZWZJUksyVnV2Mk5ha2l5SEJIVndxR2REdWdiMmYyRkFqUEpRRklYdl9kV3RPZkJtRG9xZnFWUzh6THQ3VGVEMmJORTAxRWVPZlNxQktlNG9vb1BEdEVYSlhQRmtiTThoYjc0WEwxNFlSWmRKbGFtaDdkSm9Wd1h2RzJaaGx4SEZzQmk5aG9IYWhseFNjVk45MXJlYU5BVjdWYnE3OEpNS3l1NEdPR3c?oc=5",
-      "date": "2026-12-20T08:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Katholische Laien lehnen Forderung einer \"Brandmauer nach links\" ab",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMFFqeDdiV3VBM3hLcEZIRHFHOGhVdlRucVozekViWHFNczRXQ3E4Q2c3Qko4LXpzVmgwbFh2M1hpUjVXbUU0WlFUUnVqaktqLVgxS25rV3VRdkxLVXVEV0RQdG54dzUxMXhXSjVhcW85Z3ZOSkotdUxKNk9vbmgwM1doWDlvUHhZYm4tZGR2bTdFZGEwUWtnYTZ3RjQ0Nm50eTFLNjJNcHFTT0ZpU3JiZW9GbEpuQQ?oc=5",
       "date": "2026-12-20T08:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -999,7 +1025,7 @@
       "title": "tagesschau",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBEYXNFLVpiZWNWZk0ybWM4UFJsNFJtb0VLbnR6VUpsYzhoZ19YczJ1Nld1WE5Wb3d1aVVVTUNfODRsUkVKbXhyd0MwQWt4RW5fZXNpZ0N6RV9uUHd3Vkw0?oc=5",
-      "date": "2026-12-20T07:57:46+00:00",
+      "date": "2026-12-20T07:59:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -1056,15 +1082,6 @@
       "date": "2026-12-20T07:44:45+00:00",
       "categories": [
         "Welt"
-      ]
-    },
-    {
-      "title": "Israels Ex-Premier Netanjahu ruft zum Sturz seines Nachfolgers auf",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZ3B4RmtHVnp4N2ZORmhiSXhYdU5nU0Z3RjZVNkZPNjNMLUZOVkF3UzBJeEdyc3prVTkyR3hNa3FvdHRCcUJISnhkYXktN1hWMnR6Q0dTU21ISGQ0dzBzX0JGdHU0ZTR3cFRWNnRDcElUTnNiVHpCUmNFUkRwVDBqNlBjV20tbjQ0bVFjWXJUcVlYWlZxRklNT0RRRW84UjNPRzRsaVBtaDgyQ2pZTVhJWGNDdzV6LUk?oc=5",
-      "date": "2026-12-20T07:30:31+00:00",
-      "categories": [
-        "Wirtschaft"
       ]
     },
     {
@@ -1241,7 +1258,7 @@
     {
       "title": "NRW-Ministerpräsiden Wüst wirbt für Kompromiss bei AfD-Verbotsprüfung",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLWQ4U3Zwd2VSbWpjNlpqX3A5aGdlYnIzRHFqTlhhaXZYWmhhUHBWLUU1bXpubklVdmw2UVdJZVVuTGVham5yRUM5c3B5dG9TWHZyODF2QTdyYnVocXhKU0U3UTB2SjBtM05WZ3o4N21KaFBpZmNla21oSUNaLWc3cGRFYzRpSXd6MjJGSG5BUzlueXg0TmpiU0gtbm1qdWVIWHJpTmxSX1JoUnM0eXRCejk4ZzBWQUp3RjdvMi1KQ0M?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbmJCcERrdEh6VTllbHhjeWdremt1NG9vT1dINXE5X1BIcXJwQkdlZzBsUmRHQnVfTFZYY1gyNS1VTnZPS1VPSFZUNlZvQ1N2NFB6RU9mZ3lNZW52N0F3UUtCei1jSzBaTWZjbXlwSUpHTlpiMHIzSkRZZC1Cb0Y5X0Zlb2lfV1VmaUpFSGRIUkFuMXhJQUVOSHRDSmhvdzVrYzVGdTBJcklfVnREUjBfQ3ZVaV9PTG53eVBISEdB?oc=5",
       "date": "2026-12-20T05:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1289,6 +1306,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZkhBcUU4b1ZJa2g1MGEyejA1SkpNR2dMMGM4blpkcnZXM1RCTXlmdUJURmFvWmZuaEt4cUxSVGN1T1Yzbi1oTlo2bU9sN3c5M051QnMxV3VadWFTVldGQkN6MTlyR1l5dTNHRjRBQ1FDUng2X0hTUS1QOXBUUFd2NkxuUkZrT0JYai1talJzUmQxTnF2MFBXd3hsY0pkRDZ2WVljLVYwdkE?oc=5",
       "date": "2026-12-20T05:03:00+00:00",
       "categories": [
+        "Wirtschaft",
         "Welt"
       ]
     },
@@ -1374,15 +1392,6 @@
       ]
     },
     {
-      "title": "Zu Weihnachtssingen in Bayreuth und Bamberg werden Tausende erwartet",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZVJ0STZyaUV0RHRqc3kyV2x6cEFmR0dUMzRCMWlVcjJYekxhQ251U2RuenRQaGdYeWdmc3BzS3M3eVBRZFlEaHFCMzZucWlKU1FSbmx2RHdLLTdTY3VtZGl2OS0zckJWZE5mYTRRd21TNnljcVF0M05aOW54X09HaHFVejBhVDA4VUlXSVBNU1B3QXc2UnhfU3g1eEkzVUZRbXdXX084Wjh3S3dTU2FRRXI0U1FDYXpVQ0E?oc=5",
-      "date": "2026-12-20T04:13:13+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "US-Geheimdienste sehen offenbar Russland hinter Explosion in Serbien",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeGctVGN6d0pqUW1tWFVLY3BSdmJCZjl0TTVUeDlyclluelVIVDVZS2MwdHhXckVaTl9qYXljN1dFckQzSk94eGdVSGZ6d2tkQmtVN3lxRTFVdy1rTWhYWC1JU045dGJEVmlrNHNVTmxrd0NaMmt0aFQ0M0p1cEREWU5fMDJTN2NhTjM4eF9xMHh4MFN1cDF3czNmX0hEZXFxaG5MNEhPVkVZLVBTMzBJZzN3eVBtcjJUS2c?oc=5",
@@ -1390,6 +1399,15 @@
       "categories": [
         "Wirtschaft",
         "Welt"
+      ]
+    },
+    {
+      "title": "Zu Weihnachtssingen in Bayreuth und Bamberg werden Tausende erwartet",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZVJ0STZyaUV0RHRqc3kyV2x6cEFmR0dUMzRCMWlVcjJYekxhQ251U2RuenRQaGdYeWdmc3BzS3M3eVBRZFlEaHFCMzZucWlKU1FSbmx2RHdLLTdTY3VtZGl2OS0zckJWZE5mYTRRd21TNnljcVF0M05aOW54X09HaHFVejBhVDA4VUlXSVBNU1B3QXc2UnhfU3g1eEkzVUZRbXdXX084Wjh3S3dTU2FRRXI0U1FDYXpVQ0E?oc=5",
+      "date": "2026-12-20T04:13:13+00:00",
+      "categories": [
+        "Wirtschaft"
       ]
     },
     {
@@ -1468,7 +1486,7 @@
       "title": "Medienbericht: US-Geheimdienste verdächtigen wohl Russland nach Explosionen in Serbien",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQX05UVjJ0ZzBkZUhoZE5rR2R3RXdQUUVlMVlVMUg0UF9zdVhvODFGT3VJLTFES1lSaE5GT0JtRWJsWFJsazl6T1RkTktRQWJLdHY0TUd2azIxY0NsS1YwOUxXd3BPV01GYUFHY3Z5NjNZSUpITFlic0pNUC1JNFBpeXNfeU83Zw?oc=5",
-      "date": "2026-12-20T01:08:07+00:00",
+      "date": "2026-12-20T01:08:00+00:00",
       "categories": [
         "Welt"
       ]
@@ -1549,6 +1567,15 @@
       ]
     },
     {
+      "title": "Israels Ex-Premier Netanjahu ruft zum Sturz seines Nachfolgers auf",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSW9Xc3lQam1tLTg2U1NjaUVQeXFwZ1ZfcTBBRTB6MXV1eVBvS2hSUEJKd3plQmFLNkF6YVdBNUVfanpXWUZDeFZPVFZoNzZGUm5VWXVtSTlMNDJGdHVTY0ZuWU1fR0JuZG5nTkNTQVpKVkdGX3h6STk5RWFSenpNUUQ3ZkpqX01jTDJyc0xsaFh3UDU5ZGNqS0wwQ1JnQ0k1cDRYMkxFOFhVM0pkdEFIVzJVMlc?oc=5",
+      "date": "2026-12-19T22:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "DAX",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0xOWMyYnJmSmpueHU1eHQ1RXB6TGFLQnYyZUsxdWhzYWRYUU5HSlh3b2FKbF9WYXc2U2hmQURvUmlVVEpLUkVBQk42eDhsRk42UXVEMGpiYnRrTnN6MUE?oc=5",
@@ -1590,6 +1617,15 @@
       "title": "DHB-Frauen spielen im EM-Finale gegen Frankreich",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeGM1TEZwLWRkYXFOMUZGcElnbTMzakkydTg2S2NTaGVPOHNTai1SNXFOMHlYbUt2Z2JyRWR6ejJyN0RiYktDdE8xdHl2c3dzTGJLMUUtYTZFWGhSTjBBbnFidzlkVUZ0bGotUVlfNkJWa2VQTk1aV1pEMzJsY3dscDJYVUVsVmJZRVJ0X3E0ZVBQeVhmeFBTTkVuQVo?oc=5",
+      "date": "2026-12-19T21:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Das Wetter in Bayern: In der Nacht meist trocken und bewölkt bei +5 bis -3 Grad.",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTW5Wd3hzdmtqc0JnclQ3ODU1SXJTb0pwaEkxd2tnWjY0MVFjcUkwVkdWZTRhZ2JWRjV6SWxSaEQ1WGpZTGF0VDhXSGdZYW1mNXFfMkttNWR2Q0hRQ1FiU2NjM1IxTnhLTm82LWFMLWtCZzNhNGxxdmFvR2tjbjktekt5RzRvS3dlR0xqek5TazRZU2V5OUg5WTZmYl83REJxREVzZFJ4MGNpUi1EU0xWQWlHY18tNno4cGVsSzRNd1pNWFpEcmc?oc=5",
       "date": "2026-12-19T21:06:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1686,6 +1722,15 @@
       ]
     },
     {
+      "title": "tagesschau.de",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91OU5ONXdSNENiR0ZuYjBMUk94Sk9WRzBpWnRvWkRtSkcydkNBUWRQYVpTRDdha3VETVR3eXJycmlFamtwUlJmbjRmS2F4YlAwOVR4YktmMG83anU5THJFWEVEenYyTkZv?oc=5",
+      "date": "2026-12-19T19:27:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Bundesliga: BVB verliert und krönt Leverkusen zum Wintermeister",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdHE2V1V0d1FMVlZFUmlOM00xaDhWZnhTdjU1U2x3alNmTm1YWjJNaVVvX2FhNlRMMk9pdmNiVzJKV0dodlJqRDdsQ2Y4UllDTEZvRzRiTC02VFpPSFhzSWJDdlZLZWl3OGFyZWtYeDdzb0l0bnFDWHJqMFRWc3BkTTVfSXVlRTRIMlNvLTVpVmE5aWhrUFZwNVFZY3JqVUZCbDdHWmY4ZW9FOUoxY3I2RThR?oc=5",
@@ -1754,6 +1799,15 @@
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSVJyblY0eV9BQWRJZFVpWUhqWGwwQVBjTDd4SGx3TS03c3JKMmhueDhPWkdnQXREUURLQ3hxcUJKdEo1czBVVm1RUVJ3Z1JuTjhWa3AwVWcydEw0Y2Nvcl9vT0RQU09Xb252dExTRmFkcGlESkxMWU5TcXVyMDFtWVBVYUNETTcwbFdLRlhzU0RMRUU0OTEyTTJ3R2VlTmQ3QnFldVVVaTZkN3cwSHcyV0R0ZVU3aHNGVnV0MU4zYXdHZ1BGQlFmaUFRRC13bGtW?oc=5",
       "date": "2026-12-19T18:29:30+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Sechs Menschen verletzt nach Schwelbrand in ICE-Bistro",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTmpGaWdUSkRmU3BCdHFmSE84UWxvS2dJOTB5TTVyUmlJT00wNVpNV0dKQ3h2djFWQkpOX2s0bEdnbWgzNHM2N1UwX0htRWNVYUdVRXVTMnZsQXpuX0xtd09CQ0NrVTV4X0U0VU1SX3BNSF80MkRkU1lyQl9hbjMtZVoxZFoySkV0cUtuRmhONnVES1FxTUdsR2RFcVlObEs2OGtXUUE1Yw?oc=5",
+      "date": "2026-12-19T18:19:16+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -2653,65 +2707,10 @@
       ]
     },
     {
-      "title": "Sechs Menschen verletzt nach Schwelbrand in ICE-Bistro",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSmNSSy03NEhBdkVCWGpzZzF3SlI2VlRNVDVqZlZrR2pPWC1VelZPSWlBSXhmSFVybWZRVGxxSVI1YmhjVWdXaFMyX0IwMXRpR3M1WEJNR2tWNERISTZ2eW1CWTFRY3A1aG1Ld2tuUXQxYjBCQzVCM2c0VzRBT1VKQmhPbmpCMS1EeTB1S20wby1JOWNCQ2Y2bjVfMktocXdXdUtrcQ?oc=5",
-      "date": "2026-12-19T09:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Das Wetter in Bayern: In der Nacht meist trocken und bewölkt bei +5 bis -3 Grad.",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSnVBUzFDWTFNVlRMMjdpcWNGdEIwRlRzenJlc1N2UGhEdS0zVl85bTV6YnN2NjBqczA3Mm5kemRENXRUUnB2cXFZN2lGdHZ3YkI5Y2IxbFBoMXR2akFjLThzMzBvbk51TVZSbWhySWFqTWFvMWkwT0NHNzgtb3pXaUZQYmdJUTFSUlJ2eEpJQXJDSVVmYXBXVXdvX29ta0hpS1lhdGRaY3oxSjNrX1lqZzlNYlo0N0lPZXRiemdkRWZ3QVk?oc=5",
-      "date": "2026-12-19T09:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Nordrhein-Westfalen: Wuppertaler dürfen kurz vor Weihnachten nicht nach Hause",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPVF9KOVdiM3BZTzZTUXhDUGJPYXRPU1VCanV1cGdUV0JFM1VKZ0xVR05TZk92NlloblNwOC1qR3JSaXNWSS12ZjVHWXoxYXdpcV85UzRrY2VILUdBcXN5X09zeUNwSThIc2ZtSmxfXzRiVlNzOXZNbmhwazdGclktWEwtUkc0MThGMkRJNHlORXNUNzBlMVhWcDJTVFQ2NTJRMkpLMHo3dEF3MW1ZUExpTUk0VjI3N1ZOWk9Hb2dZaXdabVp0MS0yRg?oc=5",
       "date": "2026-12-19T08:50:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "\"Einfach und wirkungsvoll\" - was die US-Demokraten planen",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1XZ2Nqc0xRWTlHakxyZDZZM2JPX09WWExpbzc0bk5Fd3pPbDZsVFV4X1Z4ZUpURC1OSUZHMWRyOHN0aU0xcmEzeGdXYUlvUUdLUDZabjFockZkSnN5ZFRFTWlNZGozVzJCWjhIdGdyU0cxd0JIay1sYm84UQ?oc=5",
-      "date": "2026-12-19T08:21:00+00:00",
-      "categories": [
-        "Welt"
-      ]
-    },
-    {
-      "title": "\"Der wahre Feind ist der Kommandeur hinter dir“: Wie Russland seine Soldaten opfert",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQU01lelc3aTFmLTh1WU1BU3hlakhNT3hmWk1zN2V5Yzk4R09HQmVyVmpHeWVqVkliQXdMN3gxMDNyTUx3WmVXeXJuMkh3a2pwSjlhcnNieEd0bGd0Snl2SjRJNWRLczdFemdKYTd5eHJVdzRHNDA0Q0N4dEZoVmM4dU9ZUkVkbEVBUnhSQ3NnLWdWdDNHWWl1NzExbmk3bUFsa29pNXJ3?oc=5",
-      "date": "2026-12-19T08:20:00+00:00",
-      "categories": [
-        "Wirtschaft",
-        "Welt"
-      ]
-    },
-    {
-      "title": "Das Wetter in Bayern: In der Nacht gebietsweise Regen oder Schnee",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUFVPak84Y25MTTdRa3VvTmk4MTBzNUFMdm9ZaWhONUpnV1J2MzRzMEN1bVdTTnZ5anFBQ3N2eFZHMXYxalo0VGRNTlNjMkVjS2ZaMnI1YURVWHIwU0M3VHM0R001Wm95d0dLYkt5cG56ejhOZnBQeE1VcWJlZHRzUWtPVHlZcFlmdS1fczNKeGlZVEdsRlgzeUZkSEFzb21ZZm9LY1g3S2xJRndoQXZCUHNB?oc=5",
-      "date": "2026-12-19T08:17:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Handwerk fordert klare Kante: Warum Hamburgs Betriebe auf Ja oder Nein pochen",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaWxQdHR2NWhJUzBSN2d4LTliZUhKYUhzb2V0V2JOUGE4TC1Zb3d4S2F0NnpLRno1QmJGdjEtXzdibEN4LTdRMzI5ejRLNW9oSWZIUm16a0hnaUxHZEoxUjM5ZDlEd1p2anZpRk81U1NQSkpyWENiczBENHZzcDNlbTBPdUFkRVRtUFVwX1hrRG1GYndtR29pU3pOcFF1VW0tQmNsN0pIWXA1a0prNUZ6c3lwZWVvb2xJQzJFZzZB?oc=5",
-      "date": "2026-12-19T08:14:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
