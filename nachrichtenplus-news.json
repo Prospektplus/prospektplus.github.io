@@ -1,6 +1,33 @@
 {
-  "updated": "2026-12-21T22:18:53.285922+00:00",
+  "updated": "2026-12-21T23:15:05.119512+00:00",
   "items": [
+    {
+      "title": "tagesschau",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9RWmhOUFdjb0Q0NEtiWjc5d2JsZTd2T1dxakRYSTBQUXhMQ0lkT1Z0cGZXSFJvRUN2cnduS01aS194VnJxQzQ4QzZIQ2N5czZEblpfTnAyMVdtNWdSYi1N?oc=5",
+      "date": "2026-12-21T23:07:54+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "heute journal update vom 21. Dezember 2026",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOUHZLWUNXamk5OHpUcTd2RlRjdFZYcDVnS3dGNFg4bHEzWG9JMWt3bEJkSFRRYlpBMDBVcjV1SXBlSUtyTjNOZmZVTERfNVJkRUh1NVRUS05kRjZxdUtseS0xV0kyVGR5SkFzOU1iaDkwQ1dGdkNxY2RIdjBpTms4dWNMWThXclQ5c2VwdlB5RnhybzJpdDNSdFU5czFRNFRCcTh3?oc=5",
+      "date": "2026-12-21T22:55:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Ukraine",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5WUExtUXhZemZHZlh6NHRXdVBvdFFUMHlVU21ZNDNCekNkRm52ZVNOWXhHUjM0RDhSV0JlTlNtY0kybmk5VlFsRXktalozQ3p1WnhTamp2WnZyeXF4bEE5SXU1TVg?oc=5",
+      "date": "2026-12-21T21:59:58+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
     {
       "title": "Guterres-Nachfolge: Catherine Pollard wird kommissarische UN-Generalsekretärin",
       "source": "ZDFheute",
@@ -17,6 +44,15 @@
       "date": "2026-12-21T21:01:36+00:00",
       "categories": [
         "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Ukraine-Ticker: Selenskyj warnt vor neuem russischen Großangriff",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbVlrZkdVMmMzcnMtaVVPZWQzdExwdFViMlp1dnkzZ1czTzRiN05Ob2x3ODN0TzRERnhGNVFKc3JTVmVidmg5VTNSbVI4OEd2TUpocW42NUVjeWJrSG5yRHF6RDg1cERQbV83UWpWTzQ0dXo1WGVjaHJ0OUthRW5xVkdWMnFWdHdIQ25rWVVOdGFNMTd6ZmZKVFZ3bjQzM2d6c0pydWhlcnlWcTVUTEY3V0NkcEM1dw?oc=5",
+      "date": "2026-12-21T20:53:21+00:00",
+      "categories": [
+        "Politik"
       ]
     },
     {
@@ -101,13 +137,21 @@
       ]
     },
     {
+      "title": "Unabhängiger vom Ausland: Deutsche Telekom plant KI-Rechenzentrum",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ha2FyLXViVDg3RUhtZkwyM254ZHJsM2Ztckg1bzFGZFlpVU9QZlpzZ1BFYUFMYlFZVlFZMzJaT0JBMTRYazJwWll4cmVaTUQ1VmtMR2RHdGRuVWNnZGlnVGd3ZF84VTdTNFBJRXBEZw?oc=5",
+      "date": "2026-12-21T19:28:56+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Weihnachten in Gaza zwischen Krieg, Trauer und Zerstörung",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kRjV6aHNtei1PanZMZEhEeFZXa25PTEc4cTVlR0w3Z2MzSWxWYkI5N0Y0Z055SUM5dDhGUENWUTFZeHJRUnBOaE5LVmxHN1lzVkZwejJ4Ui1OZk1tb0I1WjNRSEdQVGVhY1g1SzNqV3lOSUk?oc=5",
       "date": "2026-12-21T19:20:00+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -279,17 +323,8 @@
     {
       "title": "Telekom plant Bau von KI-Rechenzentrum in Unterfranken",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMWNnVWtPZlRERmNSY3ItSW1CY3JWQTJMSE9QaFh4cjQzSmhpblJ6ajVXUXUtVUNYUF84VVF6TnlDOFM3VnZHNTJ4RjVzbC1aT0dZOVd4SkJwT0ItNUxhYkZicXloY3owX3ZiSWpCa1VRSHVMLVc0YXM0M3FUQkVGeFN5bHhMelNBYTZCRDVtUjBSLTk3RnJQUml4czJ4NVBrWS02TUEzcw?oc=5",
-      "date": "2026-12-21T17:08:35+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "IG Metall will VW zum Jahresanfang bestreiken",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVndGaG5EOWNKM0pZdXc2YjhzbzVZZW5mUURhYlBKTVdZOUNsS1pVX2tHeXh0Q0loZzJBU0FabDlRcWhMU1VOeTRxUkM4b3dpOVY1Z1NocnNWT0ZxOGJ5OXdPX2NvOHdBdVFVT21VUUs5MDlnVkNMTUExMnhoTlpHLU1LTWJZLWtqYUo4UVBHeXowdWtWWGxIVWtmdw?oc=5",
-      "date": "2026-12-21T17:05:04+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOd1Y4MjhaMXI1eDNBRThhOXRBdng3Ty1IelE1TGJMSnhMbEJ0Y0Jhb3o0em82V0JIUk5UTi1OWW8yUmxYUGF4blhDaEFWSjVMSjJQY2ZzWXFqVTAtM2NfSnBvMVJKQmtUVGZIZkNhSVZXaVdqSGl5RVE4MzV2blRuM2JEZ2FiTHE4MFRvaC1xYnVsQ1ZXTEFOc0FjVnVVYUJKLV9wSQ?oc=5",
+      "date": "2026-12-21T17:07:04+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -769,6 +804,24 @@
       ]
     },
     {
+      "title": "Catherine Pollard soll UN kommissarisch anführen",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYjFvSk9NWl9VanlEN3h6UXdmNy14dHVEcEJVZlBraFlzRkE5SWVHc3p0dXZqUkt5MndXdjFOYzJXcV83Y21ZVE1hUlRFSEVxbWQ0WUxFaThsVzZuUk1VOVNhZm1ldHN2Qm9saGZ5YW9IZGFXWWNFSU05dllQQlBtbDE2ckctdVZNd1lsd2hONkVtUUtvbDZLZ3NtSm1CTHJL?oc=5",
+      "date": "2026-12-21T13:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "IG Metall will VW zum Jahresanfang bestreiken",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVndGaG5EOWNKM0pZdXc2YjhzbzVZZW5mUURhYlBKTVdZOUNsS1pVX2tHeXh0Q0loZzJBU0FabDlRcWhMU1VOeTRxUkM4b3dpOVY1Z1NocnNWT0ZxOGJ5OXdPX2NvOHdBdVFVT21VUUs5MDlnVkNMTUExMnhoTlpHLU1LTWJZLWtqYUo4UVBHeXowdWtWWGxIVWtmdw?oc=5",
+      "date": "2026-12-21T13:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Baden-Württemberg Rheinland-Pfalz: Für wen lohnt sich das neue Altersvorsorgedepot?",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZXNOUDdmUVhIWVlteDVkQ0FURG1nV3BTd0ZEUXR0YjBYT0dtTWowdWtJWXZpdEIzS0hHOTBlUHBOeGdzODcxZmJIUG4yWDA3SGRteERYUGZnQmwzMFJSYXV1Nnl6RnRvVHNEVm96THdnc1l2OFBfNWZoRzRMVlFvWmFKdW9xQXJCNUFEZmZXRGd4WXFDMnpZOWlqZjdrcGE0Z253Mk8yZERHTWpFdV9MMGgtZDFhM283NDFnZlpB?oc=5",
@@ -878,15 +931,6 @@
       ]
     },
     {
-      "title": "Catherine Pollard soll UN kommissarisch anführen",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYjFvSk9NWl9VanlEN3h6UXdmNy14dHVEcEJVZlBraFlzRkE5SWVHc3p0dXZqUkt5MndXdjFOYzJXcV83Y21ZVE1hUlRFSEVxbWQ0WUxFaThsVzZuUk1VOVNhZm1ldHN2Qm9saGZ5YW9IZGFXWWNFSU05dllQQlBtbDE2ckctdVZNd1lsd2hONkVtUUtvbDZLZ3NtSm1CTHJL?oc=5",
-      "date": "2026-12-21T12:06:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Bundesregierung will zeitnah gemeinsame Position zu AfD-Arbeitsgruppe finden",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSEp1aXBrbDdVRlZLZ1UxbGFILUdsOXYwdWlmWnNMM19ET0lsX2ExUkRHZkFjNEZFUV9OcDJNYTdvUzVkU3JhTGMxV0ZyVE14T1dJMkJaN2ZhUHM2SzU2cFFqYU05MzVDVzdZbnMzUHBHeDhoWEFUV04zRnJDNU1LdVFNYTJjSE1FcVAyUE9DV0ozdEVseXh3UlU3MExWcm9ETUk3T1dlNU11T1IySlhGUGtfeUJ1aWc4dXZaZHE4V0FMZw?oc=5",
@@ -964,8 +1008,7 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcDZ4Y1BNWXNYd3o5XzhfUFhWZnJiMUcwbUZTZEc4S05aUHFBQzRsYzhjNVlDNnB3TTBKaEV6NXlhT0NxM3ZlWmtkbmk4dlUyUDFCVE5RdHNxT3pxalZHTURNMWlRUFJETlpTZWZPRW5YZGZLellaZG1ublE1M1lTMjJ4UExNUmRi?oc=5",
       "date": "2026-12-21T11:35:30+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -973,15 +1016,6 @@
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWXM0QjI5SnFlVDRjRUJ0UkhWZG1FVHU4LVprbWlaSzJnZjhBd0FGdXoxcnVHX01yc0k5YWl1UC0zNlAwNzgwX05DVDFZYjdNOW42eFFvOTJZY3FiS3p4OXBFMlNtZklucm1ZbEpOeTRadjVGdEtBVFpYNmZCLWRRLTc4ekt0V0lDUnZtTk9tMXJTZXdEa2otNmZuRy1IbGp1RmRyVkVabE41bTNuSFU5QVJuN0FRdlI5T0VwZDdmNzlpN3FGeFBueVFSYnhzUGtKSFBPTl92bHVZS0UxNGFNSlR5cw?oc=5",
       "date": "2026-12-21T11:33:51+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "tagesschau",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB1NFNUZ1NKcmhFbUI5YXJUT282R0UtMlByeUo2aTZYZnJleW92NG9xRklCRTQ1SEdQT2RsdlhWVmstYS1SM3VCcFVyZDVGZndVWmt3eDc3VnZock1wUjlF?oc=5",
-      "date": "2026-12-21T11:25:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -1151,18 +1185,18 @@
       ]
     },
     {
-      "title": "EU und Großbritannien wenden Zölle auf E-Autos vorerst ab",
+      "title": "Das Wetter in Bayern: Stark bewölkt, 2 bis 7 Grad",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNR0ROUm4wTElNR19reWF4MFVNRnNhYzg2TXpkb2xZTFNtcXhtdVhtTWl0ZVJEX1ZLR1ltd0RLbXFaaG9McEloampMSll4YWxVak13b0hfZ1R4bndHTFVNV2NPXzhEQ2Q0blcyR1ZreUFMUzF5X2kyRmRrOU9IakZxS3FROUNnSlNDaFpDMXU4MU45VTFMYUwwRjNwVElYUHVOMFJxS01IaEpvY3pidFE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNM3ZxaEtvRlBxWDI0WnVfb2J1MWpoNzdoTU1Rb3N2aXhubW9WR0RDTnBEdGp0UjBsVW5mQzBac2x0amFmanZ2UXFfbXAyeXVoeFI0WHQzdEZaUWxEQjhtaExoTkNwN2VzM0lDM0p1SzF6U011M0dxdDhsYTNGeS1JRVV2aVZuSVl5TVVrMzl0Ty12VUR4aFMzYVBDelRjM28?oc=5",
       "date": "2026-12-21T10:06:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
     },
     {
-      "title": "Das Wetter in Bayern: Stark bewölkt, 2 bis 7 Grad",
+      "title": "EU und Großbritannien wenden Zölle auf E-Autos vorerst ab",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNM3ZxaEtvRlBxWDI0WnVfb2J1MWpoNzdoTU1Rb3N2aXhubW9WR0RDTnBEdGp0UjBsVW5mQzBac2x0amFmanZ2UXFfbXAyeXVoeFI0WHQzdEZaUWxEQjhtaExoTkNwN2VzM0lDM0p1SzF6U011M0dxdDhsYTNGeS1JRVV2aVZuSVl5TVVrMzl0Ty12VUR4aFMzYVBDelRjM28?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNR0ROUm4wTElNR19reWF4MFVNRnNhYzg2TXpkb2xZTFNtcXhtdVhtTWl0ZVJEX1ZLR1ltd0RLbXFaaG9McEloampMSll4YWxVak13b0hfZ1R4bndHTFVNV2NPXzhEQ2Q0blcyR1ZreUFMUzF5X2kyRmRrOU9IakZxS3FROUNnSlNDaFpDMXU4MU45VTFMYUwwRjNwVElYUHVOMFJxS01IaEpvY3pidFE?oc=5",
       "date": "2026-12-21T10:06:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1558,8 +1592,7 @@
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUm9ORGhaR1FGemtzVzZJZlJ6TzJlWW5vVDZ1UlJraWF2Y2FCQXRkaUVsRGkyWFhMbFRzVnNOWWpsVGFfZkYxN0VhQUJJcGYtV2x3b0FqT3hiUDNlRHZOODJaekJhRTA2TDBEcTU4bkhOXzY3c0RuaEQ2SmlXRGUySmZMd1Y1cmd1bnc?oc=5",
       "date": "2026-12-21T06:31:00+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -1945,15 +1978,6 @@
       ]
     },
     {
-      "title": "heute journal update vom 21. Dezember 2026",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOUHZLWUNXamk5OHpUcTd2RlRjdFZYcDVnS3dGNFg4bHEzWG9JMWt3bEJkSFRRYlpBMDBVcjV1SXBlSUtyTjNOZmZVTERfNVJkRUh1NVRUS05kRjZxdUtseS0xV0kyVGR5SkFzOU1iaDkwQ1dGdkNxY2RIdjBpTms4dWNMWThXclQ5c2VwdlB5RnhybzJpdDNSdFU5czFRNFRCcTh3?oc=5",
-      "date": "2026-12-21T01:22:36+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Die Suche nach Antworten - Israels Aufarbeitung des 7. Oktober",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZnExSTRQTGxzNWNXbHA1T1UxOUZVM2lDUGx4RWJ5cDFwSGswUndpNDVyb0M4elh6RHZwaFF5MDVwWEdvX2FZUUVhZkVzQ1B6M0VqRGNIZFRFd2lUMDlaUUpfTERZS29fVTVyYy1wTzAzR19fTU51bHc2THZUQ0FCaktadTNyeVpsS05TSUpBdUZ3QQ?oc=5",
@@ -1968,8 +1992,7 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPeGNPUmMxY19GMzVtY24wUHhqXzc3NWxfaF9JUmE0TkxDalJyT0xNX2JZeUF4b3RISl81WFNHcW9yQWxtWEpidnRRNnp2cGVkR0ZIY1BBYlBZT0JPOXA5UHlDbTR4dThqazVxMERFNVE2ejdKdzYwODVsN0k4V19kck9n?oc=5",
       "date": "2026-12-21T00:59:18+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -2332,8 +2355,7 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNU2ZUb2Q2dkkyS1gzNWY1SXdRS2tGYWZ5QjExWnhFVDdYaVM1QjBQZGhxTi1MMUJsZ3JaY21sZHZPeVN1YjB2bXFIejUxQjBOVy03Um01ZndkTXlTQUpFLUpmQzZtZW9kTFc1bU9ab3FXblFnSExCRWVqU2ZjY1huNjRKRjZMVDZQRDlHZmk2M0pEelZGTnZ6VFZUalA?oc=5",
       "date": "2026-12-20T20:43:00+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -2499,7 +2521,7 @@
       ]
     },
     {
-      "title": "Baden-Württemberg: Gezielter Brandanschlag auf Israel-Laden?",
+      "title": "Brandanschlag auf Israel-Laden? Staatsschutz ermittelt",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYTRna2xEYmpqT3BWeHVMYlh1WHVXcU9LU3NqckhRcXh6MlBsZThvSmFnQTFnLTF1cmlOcE1iOHNzV3JKOWVOR2hVaGpfa2FSRDgxRXdpMEZVWmdfS29GSnI5M0hhb3drUEVwSVhYcFZmTXNwX0JSeEFJaHFyMTlWRVoteFc5czQ3Ukp5RG8zWnhVb1ZUOXdpa3phSzhwdw?oc=5",
       "date": "2026-12-20T18:07:02+00:00",
@@ -2508,7 +2530,7 @@
       ]
     },
     {
-      "title": "Brandanschlag auf Israel-Laden? Staatsschutz ermittelt",
+      "title": "Baden-Württemberg: Gezielter Brandanschlag auf Israel-Laden?",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYTRna2xEYmpqT3BWeHVMYlh1WHVXcU9LU3NqckhRcXh6MlBsZThvSmFnQTFnLTF1cmlOcE1iOHNzV3JKOWVOR2hVaGpfa2FSRDgxRXdpMEZVWmdfS29GSnI5M0hhb3drUEVwSVhYcFZmTXNwX0JSeEFJaHFyMTlWRVoteFc5czQ3Ukp5RG8zWnhVb1ZUOXdpa3phSzhwdw?oc=5",
       "date": "2026-12-20T18:07:02+00:00",
@@ -2632,8 +2654,7 @@
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQb3pQWDVuZXhxb2pCM3VuWXVqSGdXSWtQRV9lb19rQjNEbkFXUWRiSWY4MUhqOExqSjdHSjd3Z3FxU2o3MUZMd1cwYmIwVzVsekpEWjE1YzBLWV95NkRldm5GX25IOFY5UDdZZnh5MDliRnNkZUZIU1Q1ODhwajR6eQ?oc=5",
       "date": "2026-12-20T17:01:00+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -2678,33 +2699,6 @@
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPN1p5SW5QYVY0Y3hMay1TcHFWWUltQzIzcjdsNGxLLVhHejdnY1E4c2pnUjEtTjNxanV3M29Ra0tESGYtZldJWTRTbU9oN01LcmtVNnhMdjFwcElkVWRPbGlvRHY1MW5Yb2FCQnRsOXFrb1lvV1FDMWR3dU1sQWhfUUhJN040b05mQi01Znc1NDNKYktkMnFQeg?oc=5",
       "date": "2026-12-20T16:27:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "\"Eine Explosion, dann fiel die Hauswand\": Haus in Homberg (Ohm) eingestürzt",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPN1p5SW5QYVY0Y3hMay1TcHFWWUltQzIzcjdsNGxLLVhHejdnY1E4c2pnUjEtTjNxanV3M29Ra0tESGYtZldJWTRTbU9oN01LcmtVNnhMdjFwcElkVWRPbGlvRHY1MW5Yb2FCQnRsOXFrb1lvV1FDMWR3dU1sQWhfUUhJN040b05mQi01Znc1NDNKYktkMnFQeg?oc=5",
-      "date": "2026-12-20T16:27:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Ungarn",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE12ckVGNFotRGlQbjZoWUFPYUQyZVEyZzZ3MDVLWF9JVTh0aU5icGtSZGJDZmFzeDdjdHhuS3hxQ3R6RXltNXpnQ2FyUXdleXVmLUR1QkhqNGt5WDI2eG9DMDVR?oc=5",
-      "date": "2026-12-20T16:26:18+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "US-Vizepräsident Vance bei rechter Konferenz ausgebuht",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOV2tnbXZWWV9NZHNNRGdmUlFUREY2OHJoLVhvcU9uRDRnMUphNFhHa2tEeXYxbzBJM0FUMGhDems0anVaVUU4VWVwOHFnQ1Z0TUVCTlQ0dWNHYWNIbUdBb1BGei16ZWJHbWo5OFVwenplZDRxSW1iRXlVanlyYjdISHJCNV83N1F4NTZ2Wi1Wc2Zwcy1NYnc?oc=5",
-      "date": "2026-12-20T16:20:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
