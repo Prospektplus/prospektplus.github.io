@@ -1,11 +1,21 @@
 {
-  "updated": "2026-12-21T02:00:20.524137+00:00",
+  "updated": "2026-12-21T02:56:58.341240+00:00",
   "items": [
     {
-      "title": "Sachsen",
+      "title": "Filmförderung",
       "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMdXhRWUtCUERYdnFQMmVNclcxamhveU1YVW9WZnRJb2x4SWhCQnZvSHJuLXJOS3B4ZExzclVsYjZpMVhVb18wdk5MSFV1WWhjVGxvU250RDNLVmNpcktwY3FLVGI?oc=5",
-      "date": "2026-12-21T01:01:54+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBZUU85bTdIQlhNWjBhMF9Jd01waXZxVkZSeXk5T01nM050c21PaVpJVGRaWnpxdkRCM3RFcWxCbndJUW5rajJOR3FOUFVHSmR0SjlhQzA0di1weE81Y2p3?oc=5",
+      "date": "2026-12-21T02:18:40+00:00",
+      "categories": [
+        "Wirtschaft",
+        "Welt"
+      ]
+    },
+    {
+      "title": "heute journal update vom 21. Dezember 2026",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOUHZLWUNXamk5OHpUcTd2RlRjdFZYcDVnS3dGNFg4bHEzWG9JMWt3bEJkSFRRYlpBMDBVcjV1SXBlSUtyTjNOZmZVTERfNVJkRUh1NVRUS05kRjZxdUtseS0xV0kyVGR5SkFzOU1iaDkwQ1dGdkNxY2RIdjBpTms4dWNMWThXclQ5c2VwdlB5RnhybzJpdDNSdFU5czFRNFRCcTh3?oc=5",
+      "date": "2026-12-21T01:22:36+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -314,6 +324,24 @@
       ]
     },
     {
+      "title": "Sachsen",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9qMk5GTGl3T1NsclJKSzA4UXR5YmMwUnRuMDA0bEY2djVoSVRXRUhWaTVGOWZkWDlBNlAya2RBWWxSUEJZdTFPT19rM010NTF5QnFHNUEyRnZTVUt5cmlEeEhjUFQ?oc=5",
+      "date": "2026-12-20T20:02:37+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Mecklenburg-Vorpommern",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1mTEdGN1VSU0tHdnlBUDVlVnFiVW9PMjl4UWR3U09rcHNSdG1BazRaZG1FVl9qNFNzc1pKRXBxcUloeVdZTGk1RHk2MEplODZTTUJhT0JYUTRZWFNHMzZlY20wU0JqQWhDdnlkb3N3UmpKXzNPRDViZg?oc=5",
+      "date": "2026-12-20T20:02:05+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Emma Aicher als Sportlerin des Jahres ausgezeichnet",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOLXhnREJJZzhWR1BaS0VQOENWWl9TOWRiRUk0bUkzaDM3RHdYanhWcDBNSGlyTlJiZjhXX0ozeWh5R2dUSHVZNkZmNEhCOVRXMHQ3dktrbmNCVE1vbTNOdW9DeDV0RE9VTUVJYVpRQ1FhbEVHeG1MUWVwRXpDYjZiTUlrMVpwbWNtdHJ1TjBiWkw2T1FtVlFOYmJUVEliMGswcWpXRnlBSUF1ajFra1lB?oc=5",
@@ -354,15 +382,6 @@
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdkVPaUpJSV9EZ1Fpd0x0Nm9ubzlnYjRVWDNZUHN2aHJsa3FsQmNjTGwtd3VZNjl0SHFZZ0l6SFFoajNkWnNTR2NCSVlaM0E1WTZ0WTkxWTNLQ3FaSmZTVHhqbVFlTVZINTBab2E0UHdFUXJLZ3FqUkxacWYtMV9FaUNFUEdhUTU4SzQtVTNyUnQ3aEZNOFZ5LVBNeVRpd0xkQzR3R0dHSUoxN2VxaVdiN003OTJSZjA?oc=5",
       "date": "2026-12-20T19:20:04+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Mecklenburg-Vorpommern",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ma3BsZnlkd3owbEZONUVlYjlNRE05RHgwblpnbGF6RGxPemFDWElvMjFHMkVwREJSeklkQzVmWFhLejNLREwtX2h5cENkQmhTX21zRzNFaGdXa2t5VHZra09VRVJteE9MTy1WMk16U3JJUFJ3Qkhabg?oc=5",
-      "date": "2026-12-20T19:08:02+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -771,6 +790,15 @@
       ]
     },
     {
+      "title": "Ukraine greift erneut Krim-Brücke an",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRkdXbFIwUVNDemJBVVF3QWV2MXpMaTlzZV9mTTU5LXFuNVUxbDFOaWl4em5jSWhiTFVLY0F1MHdwMmJYbV9DTEFMZjVEZjZqRVFkOUtaVmNSUGJWdDNVVDJJc2lWOU1vYmtJbERiZUowUmpsRHlMTWJxTU96bkZ3THd3cGgxV1lzTlFXQjNnVTA?oc=5",
+      "date": "2026-12-20T14:08:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Schnellzug-Betreiber Eurostar meldet Datenleck",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMTB0bEtVS0pDWXZjb3l3TEVmbllIaXhLRWpnRWRkVWNKSnpRSkVDcDl2dVFYLXhaaTU0M1Y2NXREX0VKSW9fLXJZb3BpQUJVRWhkVEFhME5aWlN1aGtDY3lmVmFaZVllYVdiSUlDb05rWUtxeGh1M2dia0xMSG9HX0N5ZW85VXlxbUFCMHlMRkVmMm1KbUpmVWJB?oc=5",
@@ -783,6 +811,69 @@
       "title": "Tarifkommission der IG Metall berät über Warnstreiks bei VW",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNGlZZlc1aFVhOTRvLUMwNzFSajROVnp4YXk4bHZhSGZoWmItNVkyc2o1S00tTE4wNDlfTmZBdnhYMFFaZUxES3h6RG9xVWh1STRtOVc1Y1hycFJCYkFKOGU4MlhWSlluVWlOcDJNME9talpkbWhrZXQ1UWRzajVmYU1DaDllMTJHX25TR2hnajF1VnFjZXhlLWpLRnhaUUt5WUtmb1JpNjdhakRnMjBYNQ?oc=5",
+      "date": "2026-12-20T14:08:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Ein Toter bei Hisbollah-Großdemonstration in Beirut",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTUJzWG1XeGR2MURHbXBhN05yUjd0TE50aVcwUkxEZ2FER1dxSGFqYTZNYmR1TmRwT0FnSHo5aldZS1JCSVlHaXo5cThtYTlpODdqUlFXbHItM2JweDQ5WVJNRmFlMFJXZTZPZnZBeE1EYktqNDd2M2E1WUkteU1HOG5KNHY0Rm9JY1N5LVp6WUVoMm1ScTdkZ2tfWENyajNDS3pZZQ?oc=5",
+      "date": "2026-12-20T14:08:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Verteidigung des Ex-Chefbuchhalters plädiert im Wirecard-Prozess",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdmVVdTVqRDdvcVhoWjZNOFJvVi0yXzJySUY1V1UyRncxYXJmbGx0RF9rS2d1R3M4MkhBZ0lNbXNQOHhXbWRrWnVLRl9jUGJZM3VzZVhva2RQOU9jbmIxQVNwS2xMd1BqNU1PdU10aEU5R0pqaW5mVkxxUDZEbnZoQ2JpWjMtbFhINW8tRE1lWW9DMU9tQ0oxVHppWGNzZHQxaWkwZDItSjVQZHJqYnFuMF9PMTMxUQ?oc=5",
+      "date": "2026-12-20T14:08:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Das Wetter in Bayern: In der Nacht örtlich Regen, Tiefstwerte +4 bis -3 Grad",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQT3NQOWZFUFlPemFJRlJCV1Z4MFZfTlJxbW5td3M4Ni1PYTdfUHA1NThnZEIwcTZULVk0cE9LYUpkRHZtTFRHb0JHb2FSNkl1OVBfMUI5Rk96SGJ3TDk4U24zdk1nZGJLZFFvQVN2aXE1cktvaUhkeHJFanRITG0weTZRZ1hGdW9MY3RtV2cyMEl1a3U2YXA3U0VZNlk1M0g5QjRlX2ZvOU40R21Rckk0V3VZVFE5cVJmd3NrRHM1SWk?oc=5",
+      "date": "2026-12-20T14:08:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "US-Senat will Chip-Exporte strenger kontrollieren",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbW9xb0ZfNUJIaUhST1FvN21fYmt1SFFzaGsyQ2Z3Q3ctRHFYTnNMX1VpbDZmdUtmYVM3b1dVV0U2cW9zQlVyUWp5WUlFVHNVNHFBYkZHUEdvb0p6eklRUWNLeHNpQV9hYXRFWmJnX1piaDRva182ZDU4MXFSR2JRWkNRVkptdFh4R3JUMzBYWXFjNE4zNVRkaGFYdm1uV3pI?oc=5",
+      "date": "2026-12-20T14:08:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Deutschlands Handballerinnen verpassen EM-Gold",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRDR5NXJZemZmTGh1bktKcVFoeE9xcDZGb0U4QXMxdGJiVjFfeU1iX1ZORXhEbUVPckpjQ05pWE5tREhFdzhnR2wzV2FoNW5sa3J4Szl6RzZZVWZVdFpBY24tY3JOWUJRUWZVTDExMi05d2U3YmcxSUE0OE9IMGkxMjhKckJSRGl1eGJMRHNFNVBKV05jSThJUDAxU3M?oc=5",
+      "date": "2026-12-20T14:08:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Magdeburg erinnert an Weihnachtsmarkt-Anschlag",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdEt5NGRYYzdUQ2dNbENlUDNsSGpKZjRzbk9SaFBZXzJ1TlNEUHlqdllCUjYyZlZadFJnQU5zSXRrMmIwaV8wZ25MVnI4dVpWckE1eVZQcVB4eU1yeVlrQ0d6T0xIZDJ2b050TkMwRzZWNmlOSVNwNmFoa0N6TmhJOWRDaGdWR21RZ3dRV1ZwSl9HX2FpemlTbWpPY2c?oc=5",
+      "date": "2026-12-20T14:08:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "DHB-Frauen verpassen erstes EM-Gold",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbGNjWVRIYmYyQWlRbTZmXzd6QkN4Ujl5QTBXMmQ0UmdMRkx4QmFSdk9aQzFubWlaR1BmWGhFUXJ2dXdoUFZRLTFjUkRGRXhBNG1RUE9iNGFKVjV1dWt1SlZtTVhPRkdaVnBscWszaFhqMHZteEZBX3g4REk4TEpnWGJrdTBNT0V0QVMzMUR3?oc=5",
       "date": "2026-12-20T14:08:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -811,16 +902,6 @@
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSm96WDB2YVRqSVluMkJXeGxYN1dUdl8xcXNfb3k3QnlZZnJPanNOcG55Yy1iYXFRVENlczdVVDRtMXdZUUxRdklGZ1ZYSXdiNEwzcnhtcGVEc1Y3UmMxNEpQSnlHa0FhVGNYTkFNN2lhX3hvUl9jN05oUGdOLXR1Nmp3TEV6cHRQbERmeVVNQVhWeDYtVXFPWnZpTWw0UlRqR2FYcnowLVpZNWVONmR2cHFIdlN6aEpNNC12eDV5TEVFYlNEd3N5UU5QaUM?oc=5",
       "date": "2026-12-20T13:30:00+00:00",
-      "categories": [
-        "Wirtschaft",
-        "Welt"
-      ]
-    },
-    {
-      "title": "Filmförderung",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBZUU85bTdIQlhNWjBhMF9Jd01waXZxVkZSeXk5T01nM050c21PaVpJVGRaWnpxdkRCM3RFcWxCbndJUW5rajJOR3FOUFVHSmR0SjlhQzA0di1weE81Y2p3?oc=5",
-      "date": "2026-12-20T13:26:53+00:00",
       "categories": [
         "Wirtschaft",
         "Welt"
@@ -860,6 +941,15 @@
       "date": "2026-12-20T12:46:23+00:00",
       "categories": [
         "Welt"
+      ]
+    },
+    {
+      "title": "Ökonomin Schnitzer geht von Schaden für die Wirtschaft durch AfD-Regierung aus",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOLTNoRFZMX3kwME82NDRrTmJuMWIybG1xbWRyNEtDN0UyQl9KakRXTnZNcnB6UWhoTE1kQV9JcmRQZF9iRjNocEdYeHIyTHhVRlFiMFppdjludmZJODk5T1JtanZmcXNwZTdvRTl1WU5HOWk0SUdYakYxVVZZNERMRUE4SUlCVEtWajlIaXRPZldoLU1vTl9JTnZGZ0RITGNYNjMtZHZ1YXNyVmtBOUJ5NC0zREJtRmZnblVMSEtpeWl5WTd5OGJiVFBR?oc=5",
+      "date": "2026-12-20T12:23:05+00:00",
+      "categories": [
+        "Wirtschaft"
       ]
     },
     {
@@ -1000,9 +1090,9 @@
       ]
     },
     {
-      "title": "US-Senat will Chip-Exporte strenger kontrollieren",
+      "title": "Sportler des Jahres stehen fest",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbW9xb0ZfNUJIaUhST1FvN21fYmt1SFFzaGsyQ2Z3Q3ctRHFYTnNMX1VpbDZmdUtmYVM3b1dVV0U2cW9zQlVyUWp5WUlFVHNVNHFBYkZHUEdvb0p6eklRUWNLeHNpQV9hYXRFWmJnX1piaDRva182ZDU4MXFSR2JRWkNRVkptdFh4R3JUMzBYWXFjNE4zNVRkaGFYdm1uV3pI?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOQzVNd0tjYWszNFhvUFNQbm9KZ0RtN2JUTHJNTF9ISGlkWVUzR0hWQmhKSWtoRFdhdXRUSEFUX2p3LTQ3bGZFZlkwNkhEcXhWSkx2SkM3LTdLRUFwcVZYcTlFY0VQZTNaQ1NxZ3A3S3lFS28xdEJwTGgwclVzZ3pBUGlMN01pdw?oc=5",
       "date": "2026-12-20T11:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1021,24 +1111,6 @@
       "title": "Freiburg rückt in Fußball-Bundesliga auf Tabellenplatz zwei vor",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPN2J5MlM1SjlqQXotVkhDZ2VVTFJzVXZRd0JxTXhSWGpyandzWWpSbWoxZHNSdmZGb0JtSFVCRTh4NkdqbXRDQlplWTUyR3p5Z09aLWdHRzNSRHpWTzdheHE0dGhIME83MnVtNFoxRVFSWGE2R2NhQUxMWXh3R291LUtjQ2xqcXFLaEo4czFhM2dDRG82VW56VGluQk1pMGh4djlxamdnRVQzMVVPdkFoMHVTZw?oc=5",
-      "date": "2026-12-20T11:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "DHB-Frauen verpassen erstes EM-Gold",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbGNjWVRIYmYyQWlRbTZmXzd6QkN4Ujl5QTBXMmQ0UmdMRkx4QmFSdk9aQzFubWlaR1BmWGhFUXJ2dXdoUFZRLTFjUkRGRXhBNG1RUE9iNGFKVjV1dWt1SlZtTVhPRkdaVnBscWszaFhqMHZteEZBX3g4REk4TEpnWGJrdTBNT0V0QVMzMUR3?oc=5",
-      "date": "2026-12-20T11:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Sportler des Jahres stehen fest",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOQzVNd0tjYWszNFhvUFNQbm9KZ0RtN2JUTHJNTF9ISGlkWVUzR0hWQmhKSWtoRFdhdXRUSEFUX2p3LTQ3bGZFZlkwNkhEcXhWSkx2SkM3LTdLRUFwcVZYcTlFY0VQZTNaQ1NxZ3A3S3lFS28xdEJwTGgwclVzZ3pBUGlMN01pdw?oc=5",
       "date": "2026-12-20T11:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1154,36 +1226,9 @@
       ]
     },
     {
-      "title": "Das Wetter in Bayern: In der Nacht örtlich Regen, Tiefstwerte +4 bis -3 Grad",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQT3NQOWZFUFlPemFJRlJCV1Z4MFZfTlJxbW5td3M4Ni1PYTdfUHA1NThnZEIwcTZULVk0cE9LYUpkRHZtTFRHb0JHb2FSNkl1OVBfMUI5Rk96SGJ3TDk4U24zdk1nZGJLZFFvQVN2aXE1cktvaUhkeHJFanRITG0weTZRZ1hGdW9MY3RtV2cyMEl1a3U2YXA3U0VZNlk1M0g5QjRlX2ZvOU40R21Rckk0V3VZVFE5cVJmd3NrRHM1SWk?oc=5",
-      "date": "2026-12-20T09:50:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Deutschlands Handballerinnen verpassen EM-Gold",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRDR5NXJZemZmTGh1bktKcVFoeE9xcDZGb0U4QXMxdGJiVjFfeU1iX1ZORXhEbUVPckpjQ05pWE5tREhFdzhnR2wzV2FoNW5sa3J4Szl6RzZZVWZVdFpBY24tY3JOWUJRUWZVTDExMi05d2U3YmcxSUE0OE9IMGkxMjhKckJSRGl1eGJMRHNFNVBKV05jSThJUDAxU3M?oc=5",
-      "date": "2026-12-20T09:50:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Hisbollah-Anhänger protestieren gegen geplante Entwaffnung",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcjkySFBmUVVWZmEwdkgyMkRhakNrMmpQYTMzYjNvSEhMNGNTSGJpZl9KeE9rX0NPNkNyazlkNklDOGdfRFUxVmx4bHlOdVpHdWNPMlFCd0JsTnA2SGFrbTJmUmNNVVlveUxVS3FZdjRkWU51Rld0RWVnVy1PVkFfekpvMjZvVnBvRFZ0UHBjZDRNdURVMUxoRDFFRmVUdUZuZkVxbExmajNXLU0?oc=5",
-      "date": "2026-12-20T09:50:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Magdeburg erinnert an Weihnachtsmarkt-Anschlag",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdEt5NGRYYzdUQ2dNbENlUDNsSGpKZjRzbk9SaFBZXzJ1TlNEUHlqdllCUjYyZlZadFJnQU5zSXRrMmIwaV8wZ25MVnI4dVpWckE1eVZQcVB4eU1yeVlrQ0d6T0xIZDJ2b050TkMwRzZWNmlOSVNwNmFoa0N6TmhJOWRDaGdWR21RZ3dRV1ZwSl9HX2FpemlTbWpPY2c?oc=5",
       "date": "2026-12-20T09:50:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1276,15 +1321,6 @@
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOR1NZdlM3a0tsX2wzQ21HVFRpRllEcFczdWpLNVJ0Yk1yQkJsbGhlc2k4Vzd4Um1RVmVYSVNEeGFadWhOQTVIellSOFQ1bjVPUlZBcjBtUEdEeVRGazdreUZKdHN6S1NPWlVrX2pPeHNwY1V5R2xrRXVRVXRLRXE2RnVyVEJvbmxnVFlwejQyMWxqX1duYlE?oc=5",
       "date": "2026-12-20T08:12:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Ökonomin Schnitzer geht von Schaden für die Wirtschaft durch AfD-Regierung aus",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOLTNoRFZMX3kwME82NDRrTmJuMWIybG1xbWRyNEtDN0UyQl9KakRXTnZNcnB6UWhoTE1kQV9JcmRQZF9iRjNocEdYeHIyTHhVRlFiMFppdjludmZJODk5T1JtanZmcXNwZTdvRTl1WU5HOWk0SUdYakYxVVZZNERMRUE4SUlCVEtWajlIaXRPZldoLU1vTl9JTnZGZ0RITGNYNjMtZHZ1YXNyVmtBOUJ5NC0zREJtRmZnblVMSEtpeWl5WTd5OGJiVFBR?oc=5",
-      "date": "2026-12-20T08:07:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -1615,18 +1651,18 @@
       ]
     },
     {
-      "title": "Nach ICE-Unglück in Potsdam ist ein Gleis wieder freigegeben",
+      "title": "Politik reagiert unterschiedlich auf Bilgers Vorstoß zu Ticketschranken an einzelnen Bahnhöfen",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPS0tWMlhLMVEwbkZGVGV5VlRaRHV2R1hhX1ZJS1pwbEY5bjBfNGYyV3dBblY1QmRmZGtESDNDMEFxVVhFZ05ibXlReHBTamplczZreFhuTWEyM055RUVVdWhHdU9fN0ZOanBPV3U4My13M1N4anhlYmVnU3FYNC1Ma1BJNTZZZ2hsRGFhMWNWSVlPQmFJRlJhVWE5czJOOVBkSW52M3ljeU0wWHBoSlE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNM00xQ3BuVFpvRERVRFFETmxpUTNWTUdkb1lzTUVreVNPYlRjWG8tR2JKbTc2Wkx3N0JBaEJIdDFlczdkbjdRMUo2N2ZpeEhBVEI4YXItcFV5ZDJDTTdiZ1RWSFJwOWotQUwzOXl4Tl9HeXJJMDZtTERiZFE4dnN4T1BUYWJ2OWtMcUhmTlViMF9neTZoN1d6c2ZubVh2MnA1Y3IwLWJ0YVJqeFJsMk42NHFzQ1RvWXlNS3RueFBHSy1KMXRFdE1oOWdUZUFjMkFhOGczQ2lpcFBZQmFH?oc=5",
       "date": "2026-12-20T05:07:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
     },
     {
-      "title": "Politik reagiert unterschiedlich auf Bilgers Vorstoß zu Ticketschranken an einzelnen Bahnhöfen",
+      "title": "Nach ICE-Unglück in Potsdam ist ein Gleis wieder freigegeben",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNM00xQ3BuVFpvRERVRFFETmxpUTNWTUdkb1lzTUVreVNPYlRjWG8tR2JKbTc2Wkx3N0JBaEJIdDFlczdkbjdRMUo2N2ZpeEhBVEI4YXItcFV5ZDJDTTdiZ1RWSFJwOWotQUwzOXl4Tl9HeXJJMDZtTERiZFE4dnN4T1BUYWJ2OWtMcUhmTlViMF9neTZoN1d6c2ZubVh2MnA1Y3IwLWJ0YVJqeFJsMk42NHFzQ1RvWXlNS3RueFBHSy1KMXRFdE1oOWdUZUFjMkFhOGczQ2lpcFBZQmFH?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPS0tWMlhLMVEwbkZGVGV5VlRaRHV2R1hhX1ZJS1pwbEY5bjBfNGYyV3dBblY1QmRmZGtESDNDMEFxVVhFZ05ibXlReHBTamplczZreFhuTWEyM055RUVVdWhHdU9fN0ZOanBPV3U4My13M1N4anhlYmVnU3FYNC1Ma1BJNTZZZ2hsRGFhMWNWSVlPQmFJRlJhVWE5czJOOVBkSW52M3ljeU0wWHBoSlE?oc=5",
       "date": "2026-12-20T05:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1741,15 +1777,6 @@
       ]
     },
     {
-      "title": "US-Geheimdienste sehen offenbar Russland hinter Explosion in Serbien",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeGctVGN6d0pqUW1tWFVLY3BSdmJCZjl0TTVUeDlyclluelVIVDVZS2MwdHhXckVaTl9qYXljN1dFckQzSk94eGdVSGZ6d2tkQmtVN3lxRTFVdy1rTWhYWC1JU045dGJEVmlrNHNVTmxrd0NaMmt0aFQ0M0p1cEREWU5fMDJTN2NhTjM4eF9xMHh4MFN1cDF3czNmX0hEZXFxaG5MNEhPVkVZLVBTMzBJZzN3eVBtcjJUS2c?oc=5",
-      "date": "2026-12-20T04:13:13+00:00",
-      "categories": [
-        "Welt"
-      ]
-    },
-    {
       "title": "Mehrheit spricht sich in Umfrage gegen höhere Zuzahlungen für Medikamente aus",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTTRReEhXY2Y0Tl9paUNDdHBsTUVDU0ZzWEg4TmNrQldoazViY1BkTi1kQkdTR29pblhiOElKQVJfcUEwM0VyekE1RWhmZTBCNXdDS18yMzJRT3RPVW1JLW8wYllnN1VjV2p2V2JvendSUFJidW9wUWtHejE1M1lpajhFMlZYbVFTdTNBQzcyMjFuWjhOSTZaMjJYVkxIZHVaRmVxbGxyc3ZjTXBhNk8xREpVeTJqS1JFSkVFOUtkUm5ibld6eHJGWA?oc=5",
@@ -1765,6 +1792,16 @@
       "date": "2026-12-20T04:13:13+00:00",
       "categories": [
         "Wirtschaft"
+      ]
+    },
+    {
+      "title": "US-Geheimdienste sehen offenbar Russland hinter Explosion in Serbien",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeGctVGN6d0pqUW1tWFVLY3BSdmJCZjl0TTVUeDlyclluelVIVDVZS2MwdHhXckVaTl9qYXljN1dFckQzSk94eGdVSGZ6d2tkQmtVN3lxRTFVdy1rTWhYWC1JU045dGJEVmlrNHNVTmxrd0NaMmt0aFQ0M0p1cEREWU5fMDJTN2NhTjM4eF9xMHh4MFN1cDF3czNmX0hEZXFxaG5MNEhPVkVZLVBTMzBJZzN3eVBtcjJUS2c?oc=5",
+      "date": "2026-12-20T04:13:13+00:00",
+      "categories": [
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -1914,15 +1951,6 @@
       ]
     },
     {
-      "title": "SPD legt sich auch auf Stellvertreter der Parteivorsitzenden fest",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWjZGNGx4aEMwRWRCWDY1c1R3ZWFvTm12R0xSaFV2SHJscE0yakJRUFFqZFNIX3hEejBEd2dnRHh1c1laay14bkxzcnpPQ0pVa05aQUw4TndDRGZiX04teUZreTFNN2JPSHlMaVZQUThZd2RMRC1BOXNYdzhCZnZLVm1XUVBYcjQycU1oV2tjT0dNcTl0d1JmQUc2RE9XUW5CN3pTRHNpc0JXczZHRFYzVXU1UWZCdw?oc=5",
-      "date": "2026-12-19T23:08:33+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Das Wetter in Bayern: viele Wolken, wenig Sonne und etwas Regen",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZFZDaURmcXBjV1F5MkNNaFB2WHNOYVpOeVA2NnJWRkxRcTdIQUczTi1xOUYwSlJpNmNHazB2dmR5ekRIRnR0Q08xM2J4SHRKZVFVdHI2d0JDZi1XRFNLdktkd3dTSXFvT2o2aTN5Y2dVWWItU3hpbmZOVlZWZFhhb0hwblludjFZdTNOZGE3aC13UlNOQUpiQlp6RGlUX0g3bnRvVm5lemtUaHkwclE?oc=5",
@@ -2011,8 +2039,7 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTmFkaHNfWkpsbWxxWkxFQ3FHWlhXYVJSU1dfYXBPZWZEUFJvbGRMWjVQQV9mSWFxdFJzbkxhOWRoRDJSdWthMGNfWjZhWXVua1BuRVYzQ3dKWGYtamtJV0ZsdUlIQkc2X0FfZlVfeENWdUhqUWJLMFpITnpuU0RhdTNGVUF1blBFa1VXMlA3UQ?oc=5",
       "date": "2026-12-19T21:33:00+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -2627,15 +2654,6 @@
       ]
     },
     {
-      "title": "Magdeburg gedenkt der Opfer des Weihnachtsmarkt-Anschlags",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNmhMbnctYTFXaXVPSFBzUEZ1RFp1THZCUld0LXp2YUJiODI4MC1DeEp3Wk1ZMmE3WEdVVGR6SDR0YmFRM2NyLTZpMUx1UktwZk00Tmlvc0hzX1QwZUlYLWNwdXI5UVNoODJFNTFaeHFHS3IzNlh2T3JfcGJHVlVySGxYRXJHWWVVOXJXSzVmUGRHdmJEalBMVEMwb1BoczN0WFRSd0xNLV8?oc=5",
-      "date": "2026-12-19T14:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Umfrage: Mehrheit gegen höhere Zuzahlungen für Medikamente",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPN2lCdFNaMFc5a0FPSXNIWDcza3c4b0UtLW41Rk12Qko1WUhjaXNxaExKNHVqZVM5aTNNNkFXUldZOUlNQmt3UjFpNEVxNTRwODJlamx2QzlUd3VIN3l0TUIxYmNiMmJfQ0Zhck5WQW9lbEZwZUgtaVo2V0pOWU9nYnEtdEFSUVE4SThNTnhORzhoRXVpM0dFZ0k5a3FQcmY4ZUJDS1Z1NkNrUXNjblE?oc=5",
@@ -2645,18 +2663,18 @@
       ]
     },
     {
-      "title": "Hertha BSC bleibt in der 2. Fußball-Bundesliga unangefochten vorne",
+      "title": "Freie Wähler wählen Mehring und würdigen Aiwanger",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaE91RjVtWEFSVW9aZFgxTVZVWTUwMnhWYlJXOU42MWFBZmU5Y3V1clIzbnVvRC1HMU1tT3h1amJ6ZXRrWDFuY0FlbkRKMFF6TjRnbE5FbmVncVBsWDdLeXU3TkF6LWdKcnlwUDFtODdkNFl2ZlI0YmpXM1JfS19WOGJySE9ZM1hJOXg2SHJhTkZYOXcyTk15Z0IwWDdNQUxGMjFLdW9uUVUtWlNacWRiNVg0X1FwNmM?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSTlZeXFxQlVUU2tyREtuNGhjTGlTWXJocHVrWEF1dXgxRTFoUHFfZ0pUeGxhSTV6U1pnMEotd0JWUTBtcDVPYjFCdC1SVDBTSTh0c0tnMENIWm96ZmNpY0tXTVJYNkNRNE4yWkRhbi1pVUdYRERibFQ4SEJYTm9XQkpENmZYdkt3T3MyUm04am1PdmZRdmlrOFQtSkJZQWY2SFVueQ?oc=5",
       "date": "2026-12-19T14:07:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
     },
     {
-      "title": "Freie Wähler wählen Mehring und würdigen Aiwanger",
+      "title": "Magdeburg gedenkt der Opfer des Weihnachtsmarkt-Anschlags",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSTlZeXFxQlVUU2tyREtuNGhjTGlTWXJocHVrWEF1dXgxRTFoUHFfZ0pUeGxhSTV6U1pnMEotd0JWUTBtcDVPYjFCdC1SVDBTSTh0c0tnMENIWm96ZmNpY0tXTVJYNkNRNE4yWkRhbi1pVUdYRERibFQ4SEJYTm9XQkpENmZYdkt3T3MyUm04am1PdmZRdmlrOFQtSkJZQWY2SFVueQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNmhMbnctYTFXaXVPSFBzUEZ1RFp1THZCUld0LXp2YUJiODI4MC1DeEp3Wk1ZMmE3WEdVVGR6SDR0YmFRM2NyLTZpMUx1UktwZk00Tmlvc0hzX1QwZUlYLWNwdXI5UVNoODJFNTFaeHFHS3IzNlh2T3JfcGJHVlVySGxYRXJHWWVVOXJXSzVmUGRHdmJEalBMVEMwb1BoczN0WFRSd0xNLV8?oc=5",
       "date": "2026-12-19T14:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -2690,28 +2708,10 @@
       ]
     },
     {
-      "title": "Berliner Polizei nimmt islamistischen Gefährder vorsorglich fest",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxrb2lzdlZDYVhEdHBvdnpoUFY0Vjc3Z1IzR0ZzT2RZUEpTWWc0VWxTdklRSWdJeDVJX3dzQ0VlNUdnTWxGSUFpWTZHRG5YR0JYaHNVbDBfZ2VCbUpEVU11RnBzdk9kNDBhWmx6VE16bHVpZ280V05WU3FERGNhbDlMNFhvS1k?oc=5",
-      "date": "2026-12-19T14:06:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Warum Landwirte noch keine Weideprämie bekommen",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQdU9xeVd2RW1NT3pPYlBmSE5KM0w1djZKU2ZjXzZZbG1iWWx0Mk1xWDZ2VmdCNl94ejc2M0Y4VjZvRmwwMlR0bHFQdlV4Y3E2ak50c0dlM3UwU3dpbEhUYUxhNV9YekdGcVlYNGtWUHY2Sm1OT2NaandHdjhFeWlpb2Racmgtal9VQXB4TVVsQm1sV295UElDMDl2YVdQdEItdFRuTVdSTnpnSTJnTWJ5VkE1X0ItdkxXUVlneXd1U2dvTVotSmhaakZjY3NFTS1nNm1GQXJR?oc=5",
-      "date": "2026-12-19T14:05:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Polizei nimmt islamistischen Gefährder in Berlin fest",
+      "title": "Hertha BSC bleibt in der 2. Fußball-Bundesliga unangefochten vorne",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSjZPakYtSEU4MmtKNDBUU0ptTlF3NllWdXl1X1N2YWR5TU50bEUzeWQ5UDdFeVZUNENUOWV5SHRidFhmZl92OHVpRE1JMnBDWmRyTlllUkhzWDlzZmMxNENINTU4TUZWSUV1TS1PUHVsT2dKVG5Wd3FKWnhzZ1kxUlctekRmeFhTbmQ2bFNVVDE3SmdhTjBiQXUwc3ZLRTNVTzZiLW52dw?oc=5",
-      "date": "2026-12-19T13:38:08+00:00",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaE91RjVtWEFSVW9aZFgxTVZVWTUwMnhWYlJXOU42MWFBZmU5Y3V1clIzbnVvRC1HMU1tT3h1amJ6ZXRrWDFuY0FlbkRKMFF6TjRnbE5FbmVncVBsWDdLeXU3TkF6LWdKcnlwUDFtODdkNFl2ZlI0YmpXM1JfS19WOGJySE9ZM1hJOXg2SHJhTkZYOXcyTk15Z0IwWDdNQUxGMjFLdW9uUVUtWlNacWRiNVg0X1FwNmM?oc=5",
+      "date": "2026-12-19T14:07:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -2731,7 +2731,8 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWmVtQzNXcWQ5cUt1U1VDa09mREJ0a0lhc0lxZHgzMGVSSFAxRXZ1LVlJcURzNU1uRnhCbmhnelpZT1RJUDBoaFAtS0h5NEZYTnNjOFAwQWJ4b3VoSlRMa2lDX1lvckMxcmxIaDFlNThYb1pYc0xNTGZsODM0Y09HOVhYQlF2aUFVYkp1TnpYLVhJY2VHMExkLWR4WjJwMzhjcFNZVGRxaG1Sdw?oc=5",
       "date": "2026-12-19T04:59:52+00:00",
       "categories": [
-        "Bayern"
+        "Bayern",
+        "Wirtschaft"
       ]
     }
   ]
