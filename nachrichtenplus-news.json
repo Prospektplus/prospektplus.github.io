@@ -1,6 +1,33 @@
 {
-  "updated": "2026-12-21T00:16:40.284399+00:00",
+  "updated": "2026-12-21T02:00:20.524137+00:00",
   "items": [
+    {
+      "title": "Sachsen",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMdXhRWUtCUERYdnFQMmVNclcxamhveU1YVW9WZnRJb2x4SWhCQnZvSHJuLXJOS3B4ZExzclVsYjZpMVhVb18wdk5MSFV1WWhjVGxvU250RDNLVmNpcktwY3FLVGI?oc=5",
+      "date": "2026-12-21T01:01:54+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Brisante Wende im griechischen Abhörskandal",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPeGNPUmMxY19GMzVtY24wUHhqXzc3NWxfaF9JUmE0TkxDalJyT0xNX2JZeUF4b3RISl81WFNHcW9yQWxtWEpidnRRNnp2cGVkR0ZIY1BBYlBZT0JPOXA5UHlDbTR4dThqazVxMERFNVE2ejdKdzYwODVsN0k4V19kck9n?oc=5",
+      "date": "2026-12-21T00:59:18+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Deutsche Bahn",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1JbHF2dG9lM2ZUWUhrNFlIQ3dXWWNOeF9lbUx2eUZUeHRfYTJUOTlrVHVneHRSY0JLa2V2RXNsLTY0czdLUFhEMW0tclFvbi14OGROcUtBTDlqTEIwUHp2Wk8zQnlacXk0QUNRVTVn?oc=5",
+      "date": "2026-12-20T23:51:43+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
     {
       "title": "Nordrhein-Westfalen: 29-Jährige in Lebensgefahr: Polizei sucht Audi-Fahrer nach Unfall",
       "source": "Tagesschau",
@@ -55,7 +82,8 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLUUwWlI0NzBnejZPYkExallBWXZPUTlLbF9VY1lLNkdmSmxDeGpnWlQ5ZmFfVTFvTHFaMllYbWIzZldVOHNZeUF5QWdNTHdHSFNCbXcycElYWjFaUkpqSlY3ZmhuRjBUNl9FUnpYbjBOalJUWENZa0tNMXFaYkZlYWtiNS1GY0dqcnVZbVh5T3d5QUhJWkhmbU5DRUlza2gyWklWbndrZWtGZw?oc=5",
       "date": "2026-12-20T23:00:00+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -83,6 +111,15 @@
       "date": "2026-12-20T23:00:00+00:00",
       "categories": [
         "Welt"
+      ]
+    },
+    {
+      "title": "heute journal vom 21. Dezember 2026",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbDlES0V6U0FJXzVaRDA4cnJ2WUotdmFpY1h5TklFbURLM0w0TDlBbDJpaVZ5Mzg1ZjVCZ0dSM2hUNWpLRjZxNGJJVm16VEZLX0Q3ejZVSWJmdzl4UGpiMmdCMWNteTE3NUJrTkdLMS1TSW9mYTVOTlVyZ1ZGZHkzVEljMmpsMWNFWElsMWZnYmg?oc=5",
+      "date": "2026-12-20T22:44:09+00:00",
+      "categories": [
+        "Wirtschaft"
       ]
     },
     {
@@ -126,6 +163,24 @@
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYnBTSEYxV2JsNUg0UEJoNjM3TVFhNlJkMlN1ZHMwVzdiN2p5XzVBZVZNenoyTU1nZVNVdEU3aVhjcExKTjRvVW13SkFyNFpVVXdicEpuaExoQXdYYkNQNmZLUzYyNlZjVjF4Q2l6QzRCN1JmcnlIM3Z1VGQyd2FKMlU0WHpnY0lpWHNtMEVkcmNPMDRz?oc=5",
       "date": "2026-12-20T21:18:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Zverev, Aicher und Hockey-Männer ausgezeichnet",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0yS1ZRYXY2WlRMQ3NmemVkYXJjY2xUSXp0S0t1S0JJQjdGR3JQX2Q4SlJYX2pibkpSTE1UOGxMcDVwSGpaS1FSUjdFZFRNaW9GN2ZhaHh3SkVSd0cwQXlPdUhpdUVFNVo2T21feGtveEg?oc=5",
+      "date": "2026-12-20T21:09:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "\"Special Olympics Sportler\" 2026: Louis Kleemeyer",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPOVFvVHhZcWRjWXJrcHROam9CR1RuVmZOWWxXR1UxdWQ2aXNNVjlxcWRPczFtUlJWUURwU3lqOUJaYlMxaHNQa05CTTZPZGhKNkw0UFhSWFpkTWV6RUJRc19GWjZJSzdEaGx4c2JwTW1DS0RDYTc5Qy05SDJodWVaRGYyeDF2UTJyQmFMNmU2VkZ2UUtWdWhoeVNfdw?oc=5",
+      "date": "2026-12-20T21:00:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -259,30 +314,12 @@
       ]
     },
     {
-      "title": "Sachsen",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9qMk5GTGl3T1NsclJKSzA4UXR5YmMwUnRuMDA0bEY2djVoSVRXRUhWaTVGOWZkWDlBNlAya2RBWWxSUEJZdTFPT19rM010NTF5QnFHNUEyRnZTVUt5cmlEeEhjUFQ?oc=5",
-      "date": "2026-12-20T20:02:37+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Emma Aicher als Sportlerin des Jahres ausgezeichnet",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOLXhnREJJZzhWR1BaS0VQOENWWl9TOWRiRUk0bUkzaDM3RHdYanhWcDBNSGlyTlJiZjhXX0ozeWh5R2dUSHVZNkZmNEhCOVRXMHQ3dktrbmNCVE1vbTNOdW9DeDV0RE9VTUVJYVpRQ1FhbEVHeG1MUWVwRXpDYjZiTUlrMVpwbWNtdHJ1TjBiWkw2T1FtVlFOYmJUVEliMGswcWpXRnlBSUF1ajFra1lB?oc=5",
-      "date": "2026-12-20T19:52:25+00:00",
+      "date": "2026-12-20T19:59:56+00:00",
       "categories": [
         "Welt"
-      ]
-    },
-    {
-      "title": "Zverev, Aicher und Hockey-Männer ausgezeichnet",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0yS1ZRYXY2WlRMQ3NmemVkYXJjY2xUSXp0S0t1S0JJQjdGR3JQX2Q4SlJYX2pibkpSTE1UOGxMcDVwSGpaS1FSUjdFZFRNaW9GN2ZhaHh3SkVSd0cwQXlPdUhpdUVFNVo2T21feGtveEg?oc=5",
-      "date": "2026-12-20T19:47:39+00:00",
-      "categories": [
-        "Wirtschaft"
       ]
     },
     {
@@ -290,6 +327,24 @@
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0yS1ZRYXY2WlRMQ3NmemVkYXJjY2xUSXp0S0t1S0JJQjdGR3JQX2Q4SlJYX2pibkpSTE1UOGxMcDVwSGpaS1FSUjdFZFRNaW9GN2ZhaHh3SkVSd0cwQXlPdUhpdUVFNVo2T21feGtveEg?oc=5",
       "date": "2026-12-20T19:47:39+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "tagesschau mit Gebärdensprache",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAtcHlXbEptdnVPdmZkbC1zOU1JdkY2M1NSSW5ZdTRDUFhJM1JRaFZZdm9TOHhkQUFsZ25BZWxqZjBqWlBQTFhYQVlaanhDUFduTkZVQ2lyRzJPS0VoV3B1SUxBMmVIRzlBNk1qdlpVWXl1OXM1eHptSjZFbGg?oc=5",
+      "date": "2026-12-20T19:34:32+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "tagesschau.de",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1QTVNlT2pzMDNTSXExUnNUcmR3ZTZhNllnaWVfYzhjSVpPVEVNQlRSXzFlUEFZZGQ2bjVnMVRfdWdJRkRaZkRnS3g2RHpyVnM2aGlQUVExRHNrMVB5YmhKbVVoTU4tVDNE?oc=5",
+      "date": "2026-12-20T19:32:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -1067,7 +1122,8 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNbmxGX0pPQnN1SVJFMkFXLUEwY0l2RlBxSUZXZElUZ1VEcy02MThaemdBY0E2XzVmYjlJRzlvT1MwVkxwVE00RDVLZ1J6TDI1TDBQNkZueERQT25nVXdhLV94ZFJhMld5ejVPUno2dVEzcm50NXFOcDNUU0RiYTZBLTN5N1A4S1J2Y2RkNVktYjRSZ2FIVUg3ZFRlcDh3N21fTFdhOEdsQ19ma240?oc=5",
       "date": "2026-12-20T10:12:58+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -1685,6 +1741,15 @@
       ]
     },
     {
+      "title": "US-Geheimdienste sehen offenbar Russland hinter Explosion in Serbien",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeGctVGN6d0pqUW1tWFVLY3BSdmJCZjl0TTVUeDlyclluelVIVDVZS2MwdHhXckVaTl9qYXljN1dFckQzSk94eGdVSGZ6d2tkQmtVN3lxRTFVdy1rTWhYWC1JU045dGJEVmlrNHNVTmxrd0NaMmt0aFQ0M0p1cEREWU5fMDJTN2NhTjM4eF9xMHh4MFN1cDF3czNmX0hEZXFxaG5MNEhPVkVZLVBTMzBJZzN3eVBtcjJUS2c?oc=5",
+      "date": "2026-12-20T04:13:13+00:00",
+      "categories": [
+        "Welt"
+      ]
+    },
+    {
       "title": "Mehrheit spricht sich in Umfrage gegen höhere Zuzahlungen für Medikamente aus",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTTRReEhXY2Y0Tl9paUNDdHBsTUVDU0ZzWEg4TmNrQldoazViY1BkTi1kQkdTR29pblhiOElKQVJfcUEwM0VyekE1RWhmZTBCNXdDS18yMzJRT3RPVW1JLW8wYllnN1VjV2p2V2JvendSUFJidW9wUWtHejE1M1lpajhFMlZYbVFTdTNBQzcyMjFuWjhOSTZaMjJYVkxIZHVaRmVxbGxyc3ZjTXBhNk8xREpVeTJqS1JFSkVFOUtkUm5ibld6eHJGWA?oc=5",
@@ -1703,13 +1768,12 @@
       ]
     },
     {
-      "title": "US-Geheimdienste sehen offenbar Russland hinter Explosion in Serbien",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeGctVGN6d0pqUW1tWFVLY3BSdmJCZjl0TTVUeDlyclluelVIVDVZS2MwdHhXckVaTl9qYXljN1dFckQzSk94eGdVSGZ6d2tkQmtVN3lxRTFVdy1rTWhYWC1JU045dGJEVmlrNHNVTmxrd0NaMmt0aFQ0M0p1cEREWU5fMDJTN2NhTjM4eF9xMHh4MFN1cDF3czNmX0hEZXFxaG5MNEhPVkVZLVBTMzBJZzN3eVBtcjJUS2c?oc=5",
-      "date": "2026-12-20T04:13:13+00:00",
+      "title": "tagesschau in 100 Sekunden",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9rY2VtMng5RFJrbTV6b1RkMW41RWVmNDhjRmd2bnJGczZYVmFsNEV5LTNyVHRqNzVQYThPcUdMLVhtMnNUM094VDl5dExneGRBVFBXLXI2bGpzNXA0OGdKTnU1eXMtTkRzVk5rdnVSRWptbTlhODkzZUE1MA?oc=5",
+      "date": "2026-12-20T04:02:20+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -1947,7 +2011,8 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTmFkaHNfWkpsbWxxWkxFQ3FHWlhXYVJSU1dfYXBPZWZEUFJvbGRMWjVQQV9mSWFxdFJzbkxhOWRoRDJSdWthMGNfWjZhWXVua1BuRVYzQ3dKWGYtamtJV0ZsdUlIQkc2X0FfZlVfeENWdUhqUWJLMFpITnpuU0RhdTNGVUF1blBFa1VXMlA3UQ?oc=5",
       "date": "2026-12-19T21:33:00+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -2041,27 +2106,9 @@
       ]
     },
     {
-      "title": "tagesschau mit Gebärdensprache",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBjam1ZZUVsazl6QmRPSUJCdlhWY3BOY2xSdHgyeFRSUS1lU0JsZEJHSGx1YjFiWERDZ0N2QTlqcDNqYVVSTUZfU3hwNW5lX19lSkpVZXQ0NE5lMWlueVk2RlNybTdJc3NWVTkweU9EdW5HVWtsci11UFZ5SVA?oc=5",
-      "date": "2026-12-19T19:39:16+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Wasserstoff statt Diesel im Bus - rechnet sich das?",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE56OF9IalpxMGJ4bFNRR09TYjJaUDAtRjk4dEVKLXpGOUQ0X3UxdUhRZmoyZ3RxWGRfbHFESW1kRXljcFBBT3BpSE11QUtBWkF2eWt4dG5WRWJHUmlucEFacTJTNUJhUVAyY0EzRXNBS095U1FPNk84Nk10Zw?oc=5",
-      "date": "2026-12-19T19:27:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "tagesschau.de",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE91OU5ONXdSNENiR0ZuYjBMUk94Sk9WRzBpWnRvWkRtSkcydkNBUWRQYVpTRDdha3VETVR3eXJycmlFamtwUlJmbjRmS2F4YlAwOVR4YktmMG83anU5THJFWEVEenYyTkZv?oc=5",
       "date": "2026-12-19T19:27:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -2526,15 +2573,6 @@
       ]
     },
     {
-      "title": "tagesschau in 100 Sekunden",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9BLVRWTGVKX3R2M3JTZV9Zak9xclRuSmx4bE9UMEJod2pvZnZyZ1VydC1wdmM0d1lWN2xVRDE1S0NyMUJwbW92S0pqdF9yT09vN0UxRzF2cXIzeTd2aTlWTTBqVThUVHpHOG1GTWd2SVg5UXh0S043ZFh6Zw?oc=5",
-      "date": "2026-12-19T15:32:44+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Hessen: Zweierbob: Adam Ammour rast in Cortina allen davon",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOLWFibmNMSUlZWDlaRmtEblJmbjExRzBtWkRHWEZ1Z2J4LU9sWFVyQ3BRSTZzTUVSTVJRMzVFcTlmMmtIcXBLZWd6Z0JqXy04YWtrcW0zZmNDYTRkODllc1luU2twNmNtQ2JrYmVRVzVXZHBZMENwaU1xclUwREhhVHVSVHFSZExhdXpyLXYzQVhpcm9yTG5aSFpiRzJ0QURsUUk4Tk95R1V3X0ozVGww?oc=5",
@@ -2679,45 +2717,6 @@
       ]
     },
     {
-      "title": "Bundesliga-Liveticker: FC Augsburg gegen SC Paderborn 07",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQQ2pydGFPR0oxdk9lRFZzazV6Wm9sOS1fdFIwVWhJd3FSOHIwSUlvdW1aUXM3Q21sM3J3U0tYZWI3WXkyUjEweFhWNTNXQVY4ZS0tbmpMRzBQWUt3cGNTZEJKbkdkSmxvQVN4MVZfUlJha1ZQbEF0dmliTkNJdkJxSThFZFhOLWRvTzBPTExleXZrd0tsZEVGcEptSTVIclFyRjdwdGkyM2Zwb0lOMHNaVldaQmVYMm5nNGhoUTRZNjdSZXZLaG5BS1hpUXN6Rzg?oc=5",
-      "date": "2026-12-19T13:30:00+00:00",
-      "categories": [
-        "Wirtschaft",
-        "Welt"
-      ]
-    },
-    {
-      "title": "Bundesliga-Liveticker: Bayer Leverkusen trifft auf Eintracht Frankfurt - Alle Highlights!",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxONXBEN1ZmNS0wMlRPbjRyOTZ5cGViNjE2bGxaY01pRktxanNFd0RxZjZZcUNBazJQTmktVWxIZVZpNVdVMlNzZWUzR0ZVRWhtRDdhbC1Qc3hrXzlqN28tQXRGbTkwUjlOZ2luSThtQl9OM2JLS25Fam90d1FtaHZHeC1JUm1xS0ZGWTVoM2EwVFJlSURrc0ZlbWMxZlhyamxCZFhoNkNrcU1iN0syZzFLQUlfdWhwVjMyNmp3OHBhWVlhVUE5SGxMa1R3eVEwT1I1eHY0T19NY2pqaG8?oc=5",
-      "date": "2026-12-19T13:30:00+00:00",
-      "categories": [
-        "Wirtschaft",
-        "Welt"
-      ]
-    },
-    {
-      "title": "Bundesliga-Liveticker: SV 07 Elversberg trifft auf Hamburger SV - Alle Highlights!",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPTlZTSXc2X1RIN1MzNzhYOHNLeTNBYkY0Nk5UcHIxeGZ2UEhoR1lGWE1aTVc4RlFET1djLU1oUnlLWTlIY05JQ1NHcGRUYzRVZHROYkY1OEpqclQ4WXJRa0FwbVFMOURQMzdyWTlScXRqMTFOZmJ2ZncwZDlTSHgtMU90WmRFM2J2c2hOa0prc1hka3otcF8zVEY2NFJfV1MxWnBQTE1vQ2ZWTU4taWtERkRNSm56TzlDOFRoV3ItcG4yRE85Y2w2bDZCa2dUZ0tGN0E?oc=5",
-      "date": "2026-12-19T13:30:00+00:00",
-      "categories": [
-        "Wirtschaft",
-        "Welt"
-      ]
-    },
-    {
-      "title": "Bundesliga-Liveticker: 1. FSV Mainz 05 gegen 1. FC Köln",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeHN1WFNMcGpaTkVhd3V5enMzVzN0dXNKUUEyMXFjb3RwTk1vS25FMzNMTmlERkFOaWFKOFVyUGR6SmE5amZPZFplYzBPU0FGcFVwMjR2ZGNQT2xTUTkwMHBlTTg0THVfbjBsR2ZNUHhsUGw4TkZQLUlDM1JMZHZGY2lrTUpjRkE2LVZENWFuVzR5UlkxMko5ZlBQUElkRTZrdjBPYm5QdFhMLVBnNkRNOHBhRExnS0N5ajNVcGQzQ3hoaWIwU0tidUU1Zkg?oc=5",
-      "date": "2026-12-19T13:30:00+00:00",
-      "categories": [
-        "Welt"
-      ]
-    },
-    {
       "title": "Darum geht es in Bayerns Skigebieten kaum noch ohne Kunstschnee",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRmdHOGROUlJOaW9KanpYZFdSbnNRc1dDajdfWmFmN2g1bk5mLUF5Rlg4X0Vld0xMRk9IOGd6TDZYbzNuTWhPbnV0d29sV1hkX3JfZE5RaVpfeGE2dnBXN3hGY0N4WDBBMlJ1MVZmSU11eHNhT2wxUFNlNlhOSDhJVldTNjV0eXlNY1pLMUpCV28zTVAxT0tDbC1hd3cyWmJibjJmWHF2MGtUUndJ?oc=5",
@@ -2732,8 +2731,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWmVtQzNXcWQ5cUt1U1VDa09mREJ0a0lhc0lxZHgzMGVSSFAxRXZ1LVlJcURzNU1uRnhCbmhnelpZT1RJUDBoaFAtS0h5NEZYTnNjOFAwQWJ4b3VoSlRMa2lDX1lvckMxcmxIaDFlNThYb1pYc0xNTGZsODM0Y09HOVhYQlF2aUFVYkp1TnpYLVhJY2VHMExkLWR4WjJwMzhjcFNZVGRxaG1Sdw?oc=5",
       "date": "2026-12-19T04:59:52+00:00",
       "categories": [
-        "Bayern",
-        "Wirtschaft"
+        "Bayern"
       ]
     }
   ]
