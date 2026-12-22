@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T22:23:12.959850+00:00",
+  "updated": "2026-12-22T23:14:14.888388+00:00",
   "items": [
     {
       "title": "Nahost-Ticker: Israel räumt Siedler-Posten im Westjordanland | BR24",
@@ -307,6 +307,15 @@
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1EMjJXUG9ZT3drU2xZZ3BWOHN0TEhxSzRUR0xWQUs3NktRRHBhNnNxZGtnT0ZOMnZPa09iN2NMc0hNN1pGM2xZNl9tUlRnc2Vwb2pZY2Rwa1loc2lMMnB0OEZBaFVHTnV5RWFhVDNLTXlpamJXZ3hPdi1aQ0tRdw?oc=5",
       "date": "2026-12-22T16:32:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Explosion in Serbien: Kreml sieht \"haltlose Anschuldigungen\"",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPS0dYS1lNcXJBNVBrTnQ2UkZ5Ql9Sa01TNy1ONEE5cFIza3ZObU9mTjJQMGF5dUZQdUlSSEU4LUhNaXEwYm9BTm0zUk5mcl9nMHRjVkpIcGxvTlVBckhOSl9TLWF0ck5VeFBpdDRJT0toeGwyQmd5WGdvaWZ0NWRKei1HODJWdU04S25QN2c0Z1RJUzZV?oc=5",
+      "date": "2026-12-22T16:09:08+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -798,6 +807,7 @@
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORHR6LVpWam9LNUh2a0hTOWlnOTczUW15Qm44OHhWREhvbGYtb2tqMXRxaklPTERtTHcwU2dVM1pwclA5cmEtRHVMNUtaV19GM2dnRkVOM25oeENDYkFCUzM1a1JIeXE4Q1ZCQTNSQnFTcFJZNlhGM2pJVERWRGFpeWs3a0pmQjZLeVVhWA?oc=5",
       "date": "2026-12-22T11:47:00+00:00",
       "categories": [
+        "Wirtschaft",
         "Welt"
       ]
     },
@@ -848,12 +858,30 @@
       ]
     },
     {
+      "title": "Israel räumt jüdischen Posten im Westjordanland",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdkJWSlNLdkF0anNPb01WSFpJR2c0YXFrOXRHVTFaTVB6eTRmVWlOdXZCSnZhVHBkNjhnbGNVNDY0a2h3WVd2ZjVNcTFETWJxVnRsWlNveUlIZkFFV0tLc3RGd1dXWXFsTm4yZ1ByelBnSmhxdDN1UUJvemNQNXRkcnZMUmFGRk1mNkV2dkE0bnhHeWFFZU04NjdFRWwxYmE0?oc=5",
+      "date": "2026-12-22T11:15:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Kommentare - Aus für telefonische Krankschreibung - oder nicht?",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSUtOSXhhUk1JdC0yVG91TkFQVkZ4SVBBYjZTR2dZTGhOMmpRVGpfRDF6T0NQeTVyWm0xaV9mUzlKSXpQR2wycTI1bjJZbmVTV3lhWWVESWFRbTR2MDNIX0lFWldJS1d6R3BZd1U5RmozRVpYaXhPd0oxeWJTME45OUdsUlp5bjdqTXR1Q0J3?oc=5",
       "date": "2026-12-22T11:14:52+00:00",
       "categories": [
         "Politik"
+      ]
+    },
+    {
+      "title": "Wohnen auf dem Land hat sich stark verteuert",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVEtkZ2c0VU91c1ozMFE3Y3pQZUNrYy1vb1lQU3lqZzAzS0hOQTljT2JVdUpxRzJtMU95TUNrMzVOT2szenBiLWZUQUpzVDlmWWhLVTVQUk1DYkVWd2xtZ3V4M0xpejhOOHdaaVdSYjdxTVVqUU5aNW4zb2lXai1LbmRDX1FNMmlxUEF1Umg5NDBQTDJkSjMwVi13?oc=5",
+      "date": "2026-12-22T11:08:38+00:00",
+      "categories": [
+        "Wirtschaft"
       ]
     },
     {
@@ -1020,18 +1048,18 @@
       ]
     },
     {
-      "title": "Das Wetter in Bayern: Nachts verbreitet neblig-trüb",
+      "title": "Universität Würzburg und Hugendubel sind nach Hackerattacken noch teils offline",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcHV6ODBSOG42djI0OXI4Qmh1MWJWUzhrWDlLTDg4NnFKeDJMcGZDS184UDB0blppUTJKN2xkNm1NdkhfUTRpSHRDTHNVTmRJRVQwa1UyM1lDbU4xN3pWUzBybnBjSlJLTXdXLVBkeDlUY2ptS0J1WFJWTUhFa281ZXRERHlVUlNnZ1VwMWtXRks2dHBCaFh0RWF5UTdHNG1V?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcldjd2ZPSGNiZm11Z2tKZEJ3MHpiem83ajI3MGFmSHlZWi1BaEJfV3pOQkVqU2VrWlowMU95YmkwdVhsNU9LanVOeEdYR3luaUR5VU9GTGlLZlFUT0ljNlJvNXFQTUd4VFQtTGxIS1BTUzRPZ3FyWkZFaWRvOWNfa0g4aU1RX0IwQktTcWJ3SXlpQjhja3UzdVlDVkt0N2FHY1V2WnViaC1rdzNVTDBkbnJFdC1ZODdDRUFQdV82SnZvanJvWXcyS1RuUQ?oc=5",
       "date": "2026-12-22T10:07:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
     },
     {
-      "title": "Universität Würzburg und Hugendubel sind nach Hackerattacken noch teils offline",
+      "title": "Das Wetter in Bayern: Nachts verbreitet neblig-trüb",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcldjd2ZPSGNiZm11Z2tKZEJ3MHpiem83ajI3MGFmSHlZWi1BaEJfV3pOQkVqU2VrWlowMU95YmkwdVhsNU9LanVOeEdYR3luaUR5VU9GTGlLZlFUT0ljNlJvNXFQTUd4VFQtTGxIS1BTUzRPZ3FyWkZFaWRvOWNfa0g4aU1RX0IwQktTcWJ3SXlpQjhja3UzdVlDVkt0N2FHY1V2WnViaC1rdzNVTDBkbnJFdC1ZODdDRUFQdV82SnZvanJvWXcyS1RuUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcHV6ODBSOG42djI0OXI4Qmh1MWJWUzhrWDlLTDg4NnFKeDJMcGZDS184UDB0blppUTJKN2xkNm1NdkhfUTRpSHRDTHNVTmRJRVQwa1UyM1lDbU4xN3pWUzBybnBjSlJLTXdXLVBkeDlUY2ptS0J1WFJWTUhFa281ZXRERHlVUlNnZ1VwMWtXRks2dHBCaFh0RWF5UTdHNG1V?oc=5",
       "date": "2026-12-22T10:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1399,24 +1427,6 @@
       ]
     },
     {
-      "title": "Israel räumt jüdischen Posten im Westjordanland",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdkJWSlNLdkF0anNPb01WSFpJR2c0YXFrOXRHVTFaTVB6eTRmVWlOdXZCSnZhVHBkNjhnbGNVNDY0a2h3WVd2ZjVNcTFETWJxVnRsWlNveUlIZkFFV0tLc3RGd1dXWXFsTm4yZ1ByelBnSmhxdDN1UUJvemNQNXRkcnZMUmFGRk1mNkV2dkE0bnhHeWFFZU04NjdFRWwxYmE0?oc=5",
-      "date": "2026-12-22T07:47:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Wohnen auf dem Land hat sich stark verteuert",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVEtkZ2c0VU91c1ozMFE3Y3pQZUNrYy1vb1lQU3lqZzAzS0hOQTljT2JVdUpxRzJtMU95TUNrMzVOT2szenBiLWZUQUpzVDlmWWhLVTVQUk1DYkVWd2xtZ3V4M0xpejhOOHdaaVdSYjdxTVVqUU5aNW4zb2lXai1LbmRDX1FNMmlxUEF1Umg5NDBQTDJkSjMwVi13?oc=5",
-      "date": "2026-12-22T07:47:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "IW: Platz im Pflegeheim noch teurer geworden",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSnFHc1ZocHdkSnpZY1ZzUDVNbVZjNGNVRkkwMzliLXQ2SzV4S0NaaFRWZnFQM1NPeWlFdVMxdDJZa2NFZHBFMTBERXZxTl9jVDlwZFZYWk9sbktIdHEwTy1nMHpJTW8yLUR3SWEycjBfVnlSaTg2UXc3ZVp0ajlKWW52ZmlWZHRLWU54OVNYNkNOV1g1bGhGUkZJbWcwVzMxVjhuUDQxTl9fY0dBcGJaeV9jWVBvZGM?oc=5",
@@ -1476,6 +1486,24 @@
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5vNTRMRWlvbm5WeTdwRnRFVmJQZFZHd1VTRDBzZVFyMFEwck1sUXFNaEZqQm4telNlMnV6X3Y2MGhvUDVQTDlNWVNjeU5CX2Q5RktoR2xUTkIwWkRiWGJZ?oc=5",
       "date": "2026-12-22T06:38:43+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Eisenkot macht Antrittbesuch bei Trump",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOajFSOVE2VWxWQkRac2x3WTV1amJXM2RHcW94dDcycFlydERSTzlJWlRxa2dweVZNbnhXMDJBQndXeVg0U3hFRU9oOWk3SEx5R1ZaQUJERk1YUHZyZS12d2k4UlFEZktXclNyWUJidzZaNGloLVBaNmg2akpUenAzRlJ5bkViUVJtakUxek41S3pxZw?oc=5",
+      "date": "2026-12-22T06:38:38+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Mega-Rakete \"Starship\" von SpaceX startet zu einem Testflug",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPRHV4RXRfUTlpUG9Cdjk4cUNscHFOUGlKMlpKTjJqVlNkVTJjOTdzR0R6eWNSQUdkbk1zR0Qxd0pyWkpJWkcyZGJyVHZsWVJCZnBhTUdSMUhSWS14cTBkWERzZmd5NHpySlBjaFFIOFFKY29ZVHR5YTBxbExPVFlBNmJqdw?oc=5",
+      "date": "2026-12-22T06:35:46+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -1817,6 +1845,15 @@
       ]
     },
     {
+      "title": "iFrame",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaVBMLUdDaTYtZE5EdTRpM21ZeGx4SVpnRFlFN3h5cTE3eHVQaVFmMWt6TjVxRk1ycWZWQVR3Zkstc29HM2gxU3BVSkViTm5zRlcwTU00bktFNk83cEFoRGhKUnVfRnRsd2ZsUktlMjhiWE9aLTRIYWNBNGhHOVFmRTdJWEZvcXpsd3dSUmo4UHFPYS1xLXZDcFZfUl8xTVg2VTZYNTUya3lncW9lVUZvNkZEX3piVENqWFVRRlRoZw?oc=5",
+      "date": "2026-12-22T00:30:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Luka Beck",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUUx3c1A1b3VRQ0ZlQjdwcW5Qam1HRVgzQVB6TGtmcndzX0otVEIwSnJGWTgyLS1BWUtsd0FBa0FEcll2OVFDVDlSOVhsMjdkZjJPS1haY3o3TVdxUFowd3hKUWRtNnA5c2dZQ21WVlJXZ0g2SWxBY0dmMzQxTkQzRWR1ODdjTEMwRC1POA?oc=5",
@@ -1925,15 +1962,6 @@
       ]
     },
     {
-      "title": "Eisenkot macht Antrittbesuch bei Trump",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTHpNMmRjYVZYblVVb1ZCOFprTm1ob2lXb0tEVElmU2Y4RWk1eWdMSVo1MXhXVlFRdVByTlcxSnZxRjBTZURQVG5iREtCZjhFQUdJRWFSRlQyaWNlRjdtOWt3bkQ2Y2RfdmtXSFlFOVZqRmN5M2oyMkF0bGJFMUZlZEowaVRaTzVqR1RQZmxEdw?oc=5",
-      "date": "2026-12-21T21:17:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Ziehung in der spanischen Weihnachtslotterie",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORWIyX1dFcXQ5YzQ4MWdLT2JtMURscmJEWVhCMWNiRE5RQnhOcWdpOEdaX2NtSjBpT0c0ejNiSHcxUjBxQzhBX2hvc2REV0VXbnFjTVV6dlM5V0k0RGlXSFJoOG5zZWlHd3ZXdGF1bUVsdXFKX2FIay1FbmhpNHFrRnBMNDVDZjZhMVNCcUFLOVVSWTVHR184?oc=5",
@@ -1993,8 +2021,7 @@
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPM2JJYjIyNER4dHBXelhMQWw2bmV2MUdVZXNoNHpiNWVuVmdlN1VQUmRGSkJvUzlPd3g2V0hnQVJ3Qmo0UmRzYmhoeW0yOC1YYkFGNkkyWlh4NC1zOVpTRVRFNy0yM0g5UFdlQnkzMHZPQW0wYkw2VjdKZkFYUGdXQWtWbkRQcEJHbE1MUXNn?oc=5",
       "date": "2026-12-21T20:51:00+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -2404,7 +2431,6 @@
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBGaVc4bEZROGF4bmhCRFJyWTFjSkZWb2xxc2pxZ2dZeEp5cU5NcVZXS2pRbFJ0MC05RU9ob3ZXM0tyOGtFcTJlMk1DVXhvc2I1MldZOXhHNFgyR1RjbWtnMUdSU1o1NkpnTk9VTnJpSnZuaGRhZld2Uw?oc=5",
       "date": "2026-12-21T16:35:00+00:00",
       "categories": [
-        "Wirtschaft",
         "Welt"
       ]
     },
@@ -2450,8 +2476,7 @@
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBERG9KdXhOY1VpempMWjkwWEc1Z01RMjdTZEFiVnRwcWhQUFZTY240aHFnM25jcWYyaWJMYjVEYlhPSlJLVDh0aEs1NVBjbGxHZjV1Sy1Ca3dvMGFQT0VKMlJaQk4?oc=5",
       "date": "2026-12-21T16:11:48+00:00",
       "categories": [
-        "Wirtschaft",
-        "Welt"
+        "Wirtschaft"
       ]
     },
     {
@@ -2660,33 +2685,6 @@
       "date": "2026-12-21T14:48:53+00:00",
       "categories": [
         "Bayern"
-      ]
-    },
-    {
-      "title": "Mord an Journalist Hrant Dink: Neue Ermittlungen in der Türkei",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8yUWJXVFBCVnVsaE5wNkJxdHV3cnQtOW1YR0lDYXUwR2YyZ3JEUkRlTEhwS0w2TkU1dnZmaUJDR1AtZVEzajRxTzc2N1I0cTRoTEhxZGRseGVMUmJ0ZXM3a2F0RUVfRVJKMGpiMDVKTl8xTUY2QlhVcnFVbTI?oc=5",
-      "date": "2026-12-21T14:46:26+00:00",
-      "categories": [
-        "Welt"
-      ]
-    },
-    {
-      "title": "IG Metall ruft zu Warnstreiks bei Volkswagen auf",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9LTGVVTUdaT2pGclh6Q3gyb0ZwYTJkTTV6LVkybmJCSl9rTER2VUl6WnZYUncwWkkxOFZMMkt2NmdyVUVacmlnZEt5WkNJZGdVd3p1bjNrTTVfQnQ4eHNwMnZzcjcwMUQ1V1pZQkY1eUQwWTJFajNISw?oc=5",
-      "date": "2026-12-21T14:34:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Telekom plant XXL-Rechenzentrum bei Schweinfurt: Das sind die Pläne für die KI-Gigafabrik",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPM2VsRW1JcEdERUtxZWQ4WDlBc2hTYmhHLXJvYklGZWV2Q0owLV82cmdYTFJPdmxUaldpNTliLWhXM193U2R3WHZJR1JiLV9abTJXYVdObjVVX2lpTEVnUThZZ2xKYjRVV3VmZG54M09WejBiVEpnNTV4MF9aZVJBMVNpckNGVHB5NlNCdHctUW9oRkZ5R0c0b1VCd3g4MHBq?oc=5",
-      "date": "2026-12-21T14:30:45+00:00",
-      "categories": [
-        "Wirtschaft"
       ]
     },
     {
