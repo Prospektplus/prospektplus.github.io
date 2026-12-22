@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-21T23:15:05.119512+00:00",
+  "updated": "2026-12-22T00:12:23.770350+00:00",
   "items": [
+    {
+      "title": "Luka Beck",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUUx3c1A1b3VRQ0ZlQjdwcW5Qam1HRVgzQVB6TGtmcndzX0otVEIwSnJGWTgyLS1BWUtsd0FBa0FEcll2OVFDVDlSOVhsMjdkZjJPS1haY3o3TVdxUFowd3hKUWRtNnA5c2dZQ21WVlJXZ0g2SWxBY0dmMzQxTkQzRWR1ODdjTEMwRC1POA?oc=5",
+      "date": "2026-12-21T23:43:28+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
     {
       "title": "tagesschau",
       "source": "Tagesschau",
@@ -26,6 +35,15 @@
       "date": "2026-12-21T21:59:58+00:00",
       "categories": [
         "Wirtschaft"
+      ]
+    },
+    {
+      "title": "UN-Sicherheitsrat nominiert Pollard als vorläufige Generalsekretärin",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRFpQNlBNcy1OOWVSNU9XaUdhUmRHQTVYNm84anBMekJtcV9pY3VpRmhGRWphRnRHTlpJNEdMMmR4X0h2RXdJU3JwR0VtTDlYZE5xNWlieEhtdkdheFI3aVN6cXBpLWlHd2MteW1MWW5QaVZUUVJIWjdxWGs1U2pKZ1FYNlJLcDl1bmctNVl4T3NoWDlMWlNOVW9B?oc=5",
+      "date": "2026-12-21T21:55:00+00:00",
+      "categories": [
+        "Welt"
       ]
     },
     {
@@ -61,7 +79,8 @@
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPM2JJYjIyNER4dHBXelhMQWw2bmV2MUdVZXNoNHpiNWVuVmdlN1VQUmRGSkJvUzlPd3g2V0hnQVJ3Qmo0UmRzYmhoeW0yOC1YYkFGNkkyWlh4NC1zOVpTRVRFNy0yM0g5UFdlQnkzMHZPQW0wYkw2VjdKZkFYUGdXQWtWbkRQcEJHbE1MUXNn?oc=5",
       "date": "2026-12-21T20:51:00+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -151,7 +170,8 @@
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kRjV6aHNtei1PanZMZEhEeFZXa25PTEc4cTVlR0w3Z2MzSWxWYkI5N0Y0Z055SUM5dDhGUENWUTFZeHJRUnBOaE5LVmxHN1lzVkZwejJ4Ui1OZk1tb0I1WjNRSEdQVGVhY1g1SzNqV3lOSUk?oc=5",
       "date": "2026-12-21T19:20:00+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -622,6 +642,15 @@
       ]
     },
     {
+      "title": "Mord an Journalist Hrant Dink: Neue Ermittlungen in der Türkei",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8yUWJXVFBCVnVsaE5wNkJxdHV3cnQtOW1YR0lDYXUwR2YyZ3JEUkRlTEhwS0w2TkU1dnZmaUJDR1AtZVEzajRxTzc2N1I0cTRoTEhxZGRseGVMUmJ0ZXM3a2F0RUVfRVJKMGpiMDVKTl8xTUY2QlhVcnFVbTI?oc=5",
+      "date": "2026-12-21T14:46:26+00:00",
+      "categories": [
+        "Welt"
+      ]
+    },
+    {
       "title": "IG Metall ruft zu Warnstreiks bei Volkswagen auf",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9LTGVVTUdaT2pGclh6Q3gyb0ZwYTJkTTV6LVkybmJCSl9rTER2VUl6WnZYUncwWkkxOFZMMkt2NmdyVUVacmlnZEt5WkNJZGdVd3p1bjNrTTVfQnQ4eHNwMnZzcjcwMUQ1V1pZQkY1eUQwWTJFajNISw?oc=5",
@@ -804,15 +833,6 @@
       ]
     },
     {
-      "title": "Catherine Pollard soll UN kommissarisch anführen",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYjFvSk9NWl9VanlEN3h6UXdmNy14dHVEcEJVZlBraFlzRkE5SWVHc3p0dXZqUkt5MndXdjFOYzJXcV83Y21ZVE1hUlRFSEVxbWQ0WUxFaThsVzZuUk1VOVNhZm1ldHN2Qm9saGZ5YW9IZGFXWWNFSU05dllQQlBtbDE2ckctdVZNd1lsd2hONkVtUUtvbDZLZ3NtSm1CTHJL?oc=5",
-      "date": "2026-12-21T13:06:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "IG Metall will VW zum Jahresanfang bestreiken",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVndGaG5EOWNKM0pZdXc2YjhzbzVZZW5mUURhYlBKTVdZOUNsS1pVX2tHeXh0Q0loZzJBU0FabDlRcWhMU1VOeTRxUkM4b3dpOVY1Z1NocnNWT0ZxOGJ5OXdPX2NvOHdBdVFVT21VUUs5MDlnVkNMTUExMnhoTlpHLU1LTWJZLWtqYUo4UVBHeXowdWtWWGxIVWtmdw?oc=5",
@@ -931,6 +951,15 @@
       ]
     },
     {
+      "title": "Catherine Pollard soll UN kommissarisch anführen",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaHM2RVJ6V2wwb3kzcFMzTmtJa3ZGdXZDR0tmTERJMFA1Z2t0QjZ3dkZHVUpGa1QxRG80SjFpektEVTN3OFBiY3FISXJicG1XVDdwdjBmbXFpTllRcEd4TlVpOXVGVkdGZUs3cXZYVEVZcXRnY1dUdlpIYWNWX0ZoZ1hTNU1iSU8zQll4TlpDZVJsbXpRRjlyT3AwNjRldw?oc=5",
+      "date": "2026-12-21T12:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Bundesregierung will zeitnah gemeinsame Position zu AfD-Arbeitsgruppe finden",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSEp1aXBrbDdVRlZLZ1UxbGFILUdsOXYwdWlmWnNMM19ET0lsX2ExUkRHZkFjNEZFUV9OcDJNYTdvUzVkU3JhTGMxV0ZyVE14T1dJMkJaN2ZhUHM2SzU2cFFqYU05MzVDVzdZbnMzUHBHeDhoWEFUV04zRnJDNU1LdVFNYTJjSE1FcVAyUE9DV0ozdEVseXh3UlU3MExWcm9ETUk3T1dlNU11T1IySlhGUGtfeUJ1aWc4dXZaZHE4V0FMZw?oc=5",
@@ -1008,7 +1037,8 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcDZ4Y1BNWXNYd3o5XzhfUFhWZnJiMUcwbUZTZEc4S05aUHFBQzRsYzhjNVlDNnB3TTBKaEV6NXlhT0NxM3ZlWmtkbmk4dlUyUDFCVE5RdHNxT3pxalZHTURNMWlRUFJETlpTZWZPRW5YZGZLellaZG1ublE1M1lTMjJ4UExNUmRi?oc=5",
       "date": "2026-12-21T11:35:30+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -1592,7 +1622,8 @@
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUm9ORGhaR1FGemtzVzZJZlJ6TzJlWW5vVDZ1UlJraWF2Y2FCQXRkaUVsRGkyWFhMbFRzVnNOWWpsVGFfZkYxN0VhQUJJcGYtV2x3b0FqT3hiUDNlRHZOODJaekJhRTA2TDBEcTU4bkhOXzY3c0RuaEQ2SmlXRGUySmZMd1Y1cmd1bnc?oc=5",
       "date": "2026-12-21T06:31:00+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -1992,7 +2023,8 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPeGNPUmMxY19GMzVtY24wUHhqXzc3NWxfaF9JUmE0TkxDalJyT0xNX2JZeUF4b3RISl81WFNHcW9yQWxtWEpidnRRNnp2cGVkR0ZIY1BBYlBZT0JPOXA5UHlDbTR4dThqazVxMERFNVE2ejdKdzYwODVsN0k4V19kck9n?oc=5",
       "date": "2026-12-21T00:59:18+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -2355,7 +2387,8 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNU2ZUb2Q2dkkyS1gzNWY1SXdRS2tGYWZ5QjExWnhFVDdYaVM1QjBQZGhxTi1MMUJsZ3JaY21sZHZPeVN1YjB2bXFIejUxQjBOVy03Um01ZndkTXlTQUpFLUpmQzZtZW9kTFc1bU9ab3FXblFnSExCRWVqU2ZjY1huNjRKRjZMVDZQRDlHZmk2M0pEelZGTnZ6VFZUalA?oc=5",
       "date": "2026-12-20T20:43:00+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -2654,7 +2687,8 @@
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQb3pQWDVuZXhxb2pCM3VuWXVqSGdXSWtQRV9lb19rQjNEbkFXUWRiSWY4MUhqOExqSjdHSjd3Z3FxU2o3MUZMd1cwYmIwVzVsekpEWjE1YzBLWV95NkRldm5GX25IOFY5UDdZZnh5MDliRnNkZUZIU1Q1ODhwajR6eQ?oc=5",
       "date": "2026-12-20T17:01:00+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -2674,33 +2708,6 @@
       "categories": [
         "Wirtschaft",
         "Welt"
-      ]
-    },
-    {
-      "title": "Leuchtturm vor dem Aus: Stromprobleme, Lotsen ohne Station - fällt das Wahrzeichen auf See?",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNZGhSTGpfdWxIZHRzTmFIM29TMUdvdFR4T25wRDMzcWpqeUZydjJmSm1ZMGwxRXpPZTdqZ2JjVFFrd2ZoeFNNM2M1bTJCRGM4VHQ1RlV3V3E2TWloQ2hKekt4WENSelp2cHVubl9rT1NBZHhSdHFJMTZnc2VMeFRIcVlhaVluYkRxcmZPQTVJRE8tdEdzelFtck5OTm1SLVE2SE5Lek9KV1R4eGZXWjd6clBvdURSSG9OeXNxNnpGZHJGaFZwNzM2azJNOFRac2hU?oc=5",
-      "date": "2026-12-20T16:33:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Leuchtturms vor dem Aus: Stromprobleme, Lotsen ohne Station - fällt das Wahrzeichen auf See?",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNZGhSTGpfdWxIZHRzTmFIM29TMUdvdFR4T25wRDMzcWpqeUZydjJmSm1ZMGwxRXpPZTdqZ2JjVFFrd2ZoeFNNM2M1bTJCRGM4VHQ1RlV3V3E2TWloQ2hKekt4WENSelp2cHVubl9rT1NBZHhSdHFJMTZnc2VMeFRIcVlhaVluYkRxcmZPQTVJRE8tdEdzelFtck5OTm1SLVE2SE5Lek9KV1R4eGZXWjd6clBvdURSSG9OeXNxNnpGZHJGaFZwNzM2azJNOFRac2hU?oc=5",
-      "date": "2026-12-20T16:33:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Hessen: Haus in Homberg (Ohm) eingestürzt: \"Eine Explosion, dann fiel die Hauswand\"",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPN1p5SW5QYVY0Y3hMay1TcHFWWUltQzIzcjdsNGxLLVhHejdnY1E4c2pnUjEtTjNxanV3M29Ra0tESGYtZldJWTRTbU9oN01LcmtVNnhMdjFwcElkVWRPbGlvRHY1MW5Yb2FCQnRsOXFrb1lvV1FDMWR3dU1sQWhfUUhJN040b05mQi01Znc1NDNKYktkMnFQeg?oc=5",
-      "date": "2026-12-20T16:27:00+00:00",
-      "categories": [
-        "Wirtschaft"
       ]
     },
     {
