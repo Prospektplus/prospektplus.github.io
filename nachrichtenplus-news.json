@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-23T01:16:54.779472+00:00",
+  "updated": "2026-12-23T02:27:22.774049+00:00",
   "items": [
+    {
+      "title": "02:00: Die Nachrichten des Bayerischen Rundfunks | Meldungen | Nachrichten | BR.de",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQSGhuRERoUXZyNG1DXzlJcGpIZVVJMUhzYTdDUW1mMHo2Z1p3SF9Tc3ZEWkhPbWJmUUF4QmxoUjdmSGZPSjRpZ2F4VG5DWHl1V1ZucTJjMFhRd2xxLVZKb1V4aHlEcURuckE2dnVxbzkwOEJCdG14MGoyVnQzUGhRd3k3YVhraVE?oc=5",
+      "date": "2026-12-23T01:53:48+00:00",
+      "categories": [
+        "Politik"
+      ]
+    },
+    {
+      "title": "Israels neuer Regierungschef Eisenkot von Trump in Florida empfangen",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4wRTNReE1uc1FlZVZodndHdkt0clJwQVdHenE2eWJELTJiQlZ6QnRZUVNTaFl6clFpNzl5ZmpvS2gzbXM1VXFSODlzb0l4QTBaVE5SLVh1aFZzYjRCbVA2MVp2SEpPenhIcUlCZDhyQkxtYkdxa3JpRQ?oc=5",
+      "date": "2026-12-23T01:22:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
     {
       "title": "01:22: Die Nachrichten des Bayerischen Rundfunks | Meldungen | Nachrichten | BR.de",
       "source": "BR24",
@@ -79,6 +97,15 @@
       ]
     },
     {
+      "title": "PRUDENTIA Turbo L 50.6912 open end (GS) Kurs aktuell",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1TeHh5Vy1XMTBJNEtLS05rZ0IxZFBmUV9vWFlMdTF6S29jdUw2T0Myc3I1STUyUENJcUtyVGVjZk1PU2NHVS1VWXNKRkQwc1huLTEtZzAwVi1qdk1LLWcwYlF3aUZ4TC1mZGg0Vm9NUFhjMUI5NzhQTi03VmswQQ?oc=5",
+      "date": "2026-12-22T20:23:08+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Debatte um AfD-Parteiverbot: Parteien im \"Kampf um die Glaubwürdigkeit\"",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbVZzMXMzRF9QYnFXRmY2QlUzLVgwRWhwY3VkMkVaZFhVN29SVzJJUXNOSDNIVG1EMkVlY2NaMnFEaGQ1LUVfaHBJVVFYN09OTE5NMll0cS1GUkFJY0JwZE13TWh6NHVBbUN2Z1l1TWZraF9FdDhxS1pxSm91cFlfQVF6SGJJalJNZ1B5V2tNN2FOVzlKREdzN0ZB?oc=5",
@@ -136,7 +163,7 @@
     {
       "title": "Ministerium plant weniger feste Kontrollen an deutschen Grenzen",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUXhGaEZnWUx3N3pPRHJXSmlkM1FSd3NCVkkxNHdBbllSZFNZVHBFaE9tZk5fSUNZYnFMU1hkTElfWXUtSV9UVEtYTzlpbklNMTdrZjNfT0dza3NUNG8xWTNSa1ZrcGphQ1ZrNlB5b3dzZlFvanIzUllySDFCNzluSWxHWEx4U3ZORFVkSU9LVDBrUDd6dk9MMEFaN2RrYTJUdU1hZE10cW5MUjN3cnNRMWdaZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMEF0R2RNRGwxQ2phZ2p0bzA4NzJROUkyQjVKOHh4RFp1STFfYnFOaTg5OWRIS1N6UXVnSUtRdzFDVGdSenJQTWlzNTZON2dUT1ZvdU5oZUJobENsR0h0ZWdaUmdMMmEtQm9PT0NXVUNKcGxrczVyY3NmZDBIdWxzUnBMWm13cGZxZXVXb2kyNVR5ZWtTcHhDam9hS19DX0hJVDdsUnRFbm5PWkU3SU04Qg?oc=5",
       "date": "2026-12-22T18:45:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -256,7 +283,6 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWGhtQXljU0JYQTFUenhoY24wZUwtb0pnSTVzTU45MEZmR05GU3FkbUQtVnpwQWpZOW5keDBTLWpIYWhwYWRPRGhHeUxXVHB4aTlKd1Zwa3dsbjQ0OWtuSzlwR0lMMzd6dGEzTldMMDZnV2pyVk9oVWFDbHRxY0Y3cVBUSE5NVi1jNm12NnpqNFJGRGk5VEFIQ3RiTTFWb2xTTld1YWhnX3RGWVMzRmIyVXU3MlJKZw?oc=5",
       "date": "2026-12-22T17:32:00+00:00",
       "categories": [
-        "Wirtschaft",
         "Welt"
       ]
     },
@@ -337,15 +363,6 @@
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFB1LXdKMUhCVUlMUlI5aUpLOG1xOTZac3ZXQ1N5bjE2bk5XeXdMLXgxNTVnYnRoRHc0QzRVU2Z5RFhzSzNqaGF6MHlGcDV4bXhQMzlIR0VHYWNBeGhtZEh4SGpHRjBMLWdwSmpjS19JTUtUdGRHWVZCN0R3?oc=5",
       "date": "2026-12-22T16:35:52+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "PRUDENTIA Turbo L 50.6912 open end (GS) Kurs aktuell",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1TeHh5Vy1XMTBJNEtLS05rZ0IxZFBmUV9vWFlMdTF6S29jdUw2T0Myc3I1STUyUENJcUtyVGVjZk1PU2NHVS1VWXNKRkQwc1huLTEtZzAwVi1qdk1LLWcwYlF3aUZ4TC1mZGg0Vm9NUFhjMUI5NzhQTi03VmswQQ?oc=5",
-      "date": "2026-12-22T16:34:54+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -588,6 +605,16 @@
       ]
     },
     {
+      "title": "Hilfswerke sehen weiter hohe Spendenbereitschaft",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNN0o4dUI0WGgyU0xvQUV6blQzMFVVdzdLZWMyblFobTU2MVN2eEFDNFM0Yk9LUm9Pc3pPV3FrTjFDdnBjWUZVcGwwb2ZuYl9oTVVCQjhIdFZlOHE2Mm9xblBzSlRZQ0k3Q3FvcUpIODVzVnplRXA2RlNBTnROa29hOUhpQXZoR3B6UFZNRGVDQnZZMklJNjRPZDNJM044Tk0?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft",
+        "Welt"
+      ]
+    },
+    {
       "title": "Erstmals werden beide Raketenstufen bei Starship-Test aufgefangen",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOV0J0a0lrbVZQZE5mVlNwT3VtU1FWZWNyY0lheWxLRXdickxOSTl5T2dTWl9VMkpQbUF3d245ZWRONk1iS19NVUdzbWNiN3BfWGRuVFR3elE3SXZCSHd6ZHFmTncxUU1Ucy1LbTZQX01YZFFTZzFYVWxsZVMzUkp0QWtXX1puZ1NReVNOenZqeU9TTElDYjBUdmlYNTl0U2pEYVBnRGdZZEdPWG5JTEUwbFJkbUlGUQ?oc=5",
@@ -597,9 +624,9 @@
       ]
     },
     {
-      "title": "Trump und Eisenkot planen vorerst keine weitere Militäraktion gegen Iran",
+      "title": "Treffen zwischen Trump und Eisenkot hat begonnen",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd0tuNHFaWWZhUDB0ajdwVGNSeElFbG9fMWJ4X3hXdGNRM1JhZFIzcnd5VEZ5YmNyVTFCNzhJNVc1Z1dWRUFOcWxReU53ZmdtSUY3Wjc0NEM2UzBhcjZ5cGdnOVBaM2ttZ0dkYkU4UUpvekZjWjNpUW5pRy00T1hZVVhTZU41SXdkcTI3R2hLWkxQS2pmUHdwazUwQ0l1RkFjMWFjNXFiWXdOUlozQWhHODdxYVZ6QkdZUUJDWXktYmg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMTlwbmlqaGVOYlBfdXZEbGRLaUZIYzR3SW9VTjNCbmlsZkl0bVFCMlhfM3NqM1N0dDJ0cks0RmRpRzhHUjlPWldHOGxOX3pSUFlHR19Nam1pTDV1TlRWSWlmQldQMFptZGx1X3FyZ3lvSDhYWHJnd1hWMDZyc290VktwZ3pqem9EcGJ3UlFvempkcXE4SFpza0l3bVU?oc=5",
       "date": "2026-12-22T14:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -633,9 +660,36 @@
       ]
     },
     {
-      "title": "Treffen zwischen Trump und Eisenkot hat begonnen",
+      "title": "Schauspieler und Regisseur Clint Eastwood ist tot",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQk0yejk0ZVBpZ0ljOTk0VWg5cDAwdWxFRkRFQXRqMS1IbGFCbmhaQ0JRR2llUHkyZHNYTTF3WDBpWVNsMS1WMk44cmlFT05YTXkzMWRGNHNPUGlqeEI1TUNPVGJIdy1fSGFVNmJCRkVUdjhqS3d3ZlR6ZF9KX2NCMmNyaTQ5RG9XWHlfZXltWC1pc18xR1I0VVotTE12cnc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUFZxWGVNdDltMlRvRkhXU2ZSakRwNDU5a0tIRzF5QUtVb0R6WWxkckRiSGNZYzJtbHVFWm9ueTQ2LXRGUVJQbGw2cXdoVGMtSnVaYW95M01ydldlZmx5OGpwMW5EWWFiY0tDTDJES29HN1I0UVNvSkRzWkwzam04SzBIb1VSOFZuOWlhR25QVjU5a2lhdWtNZjJfWEZuNlJ3?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "US-Militär führt Übungen bei Kuba durch",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTnFKRTRJcmQwMHVzaHpBY2UtNEVhSGhIc3N0OGNZNGVlVldNWlUwb1pWNnZOX3hvN1VxTzhfQ0UyUXBnY1V3UzNmTkY5c2lMV0p6aEVLXzJ6Zk5vLUd5MlpHOHlKS1h2VVp5UElYZW1NTXNIVGc4dVliTDhOcVB1ZlJTZnE1c0hHbF9HLWRPdVhQRGxjbGUw?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Nach Explosion in Augsburg sitzt Verdächtiger in Untersuchungshaft",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbUNSZ2VSbHFfcFI5Q09RWmRIR0J0SWx3aFF5Rm90elZVc2RadEJIVlJRYk1BVndnSl9vQzdQcE5GeTQ4R1dkREpfWDFCaUlhanpDRk5oTnJTQXUzaWNoVzUxaVhRQllMM2s0ZjQwTk9tcGdsM21WYm9GWjFjcjFjenFLREtMUWhsY1RxdjVUbGtKNnZkSTZkLUh6bVg1SVVTanNIRG1sdWh6MEh0MDJBb1AyMHBTbERm?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Trump und Eisenkot planen vorerst keine weitere Militäraktion gegen Iran",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd0tuNHFaWWZhUDB0ajdwVGNSeElFbG9fMWJ4X3hXdGNRM1JhZFIzcnd5VEZ5YmNyVTFCNzhJNVc1Z1dWRUFOcWxReU53ZmdtSUY3Wjc0NEM2UzBhcjZ5cGdnOVBaM2ttZ0dkYkU4UUpvekZjWjNpUW5pRy00T1hZVVhTZU41SXdkcTI3R2hLWkxQS2pmUHdwazUwQ0l1RkFjMWFjNXFiWXdOUlozQWhHODdxYVZ6QkdZUUJDWXktYmg?oc=5",
       "date": "2026-12-22T14:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -645,6 +699,15 @@
       "title": "Kommunen scheitern mit Beschwerde gegen Regeln des Elternunterhalts",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQUZVWjFhZFpRMjJiU1ZUSV91eUNNQ0F3bG5GQk5PX0F4SGhQMW9kZ2RDRjg1RXczUmJ5WTNWVVdCT0xCUkNLV3U3YlFPYnQtR3VuZ19QVFl1YzllVXY1dUFzc0o1YTZKNDgwY1l0aGVsMjQ1MTA2RXYycDB5MjlpLXl6cXdObDhnWXhaR25JcWoxamlseXlpYm10Mk1tM3VJRy15SlFvR25QdUJ0Mlc2Y01mbEFQbGhs?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Kanzleramtschefin Warken setzt auf einvernehmliche Lösung bei AfD-Verbots-Prüfung",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQcFJlY2RNdGlsNHp5TFFqRUFQNEdObkUyb2tzRkx2RmQ4SDBOLV9WSDVUdGZkTndnWDZ5LV9vS0NOWU0wTnVRaTM2ajhwLTN0UkoxN3JoMHB5MGIxLWZvTy1mcnI2cGR2QlViVzFSMHBNdGU2N09BVXBPRXZBRG5qNVJVRVN6QjZPNHpjbTgyY1EtOHpOTXp2dk1uUXhOdWkwMU10T0NMYlpNUkg4ZWxlT1dTLXJSRE82S1ozQ0p0TmNnX0tSa3NKVHppTTJOdw?oc=5",
       "date": "2026-12-22T14:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -666,6 +729,15 @@
       "date": "2026-12-22T13:51:21+00:00",
       "categories": [
         "Bayern"
+      ]
+    },
+    {
+      "title": "Das Wetter in Bayern: meist neblig trüb bei 1 bis 8 Grad",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTEhvclA5cWNHTThUOFFoTDRuR2VkSmsybDZLVlUyTGQtTk11cHBIY3F4SExPMVFqR1BreXBFVFlwM2FEbUFid2dSRUdTQjNrM29DbmhBb2FFeWpHRDgwbFB1SUQ0cUE5ZVo1VXJPYzRHUFdDTno2b0t1aklyX2UxTDVHelJZYTJRbFlzZjF5eTlveTlyWEFEN09WMjRYNmVoekVJNmtUNzRPQQ?oc=5",
+      "date": "2026-12-22T13:38:38+00:00",
+      "categories": [
+        "Wirtschaft"
       ]
     },
     {
@@ -730,6 +802,15 @@
       "date": "2026-12-22T13:25:58+00:00",
       "categories": [
         "Bayern"
+      ]
+    },
+    {
+      "title": "Universität Würzburg und Hugendubel sind nach Hackerattacken noch teils offline",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcldjd2ZPSGNiZm11Z2tKZEJ3MHpiem83ajI3MGFmSHlZWi1BaEJfV3pOQkVqU2VrWlowMU95YmkwdVhsNU9LanVOeEdYR3luaUR5VU9GTGlLZlFUT0ljNlJvNXFQTUd4VFQtTGxIS1BTUzRPZ3FyWkZFaWRvOWNfa0g4aU1RX0IwQktTcWJ3SXlpQjhja3UzdVlDVkt0N2FHY1V2WnViaC1rdzNVTDBkbnJFdC1ZODdDRUFQdV82SnZvanJvWXcyS1RuUQ?oc=5",
+      "date": "2026-12-22T13:23:38+00:00",
+      "categories": [
+        "Wirtschaft"
       ]
     },
     {
@@ -1040,15 +1121,6 @@
       ]
     },
     {
-      "title": "Nach Explosion in Augsburg sitzt Verdächtiger in Untersuchungshaft",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbUNSZ2VSbHFfcFI5Q09RWmRIR0J0SWx3aFF5Rm90elZVc2RadEJIVlJRYk1BVndnSl9vQzdQcE5GeTQ4R1dkREpfWDFCaUlhanpDRk5oTnJTQXUzaWNoVzUxaVhRQllMM2s0ZjQwTk9tcGdsM21WYm9GWjFjcjFjenFLREtMUWhsY1RxdjVUbGtKNnZkSTZkLUh6bVg1SVVTanNIRG1sdWh6MEh0MDJBb1AyMHBTbERm?oc=5",
-      "date": "2026-12-22T11:06:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Israelischer Premier Eisenkot ist in den USA eingetroffen",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTEl2aVZmUkJRT09KWGFkamc2OWt2Nm1NdG8wSjFHejdNY2FnZEd1bV90ajVNSENNdFpYQkh5Uk53MzJBeG5tZjVULUY5VXRlaEZOMEhFX1AyZTFrekVwNGtlb1dvQ0RnTHNuT3dkdl9fcnphZ3JSejljQkhWdTZlTjhTd1hNVi1qVEQtcFUyaWpyNTgtLXFBVzRqXzN1RTdybzNBbzlUbnpiZWs?oc=5",
@@ -1203,36 +1275,9 @@
       ]
     },
     {
-      "title": "Universität Würzburg und Hugendubel sind nach Hackerattacken noch teils offline",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcldjd2ZPSGNiZm11Z2tKZEJ3MHpiem83ajI3MGFmSHlZWi1BaEJfV3pOQkVqU2VrWlowMU95YmkwdVhsNU9LanVOeEdYR3luaUR5VU9GTGlLZlFUT0ljNlJvNXFQTUd4VFQtTGxIS1BTUzRPZ3FyWkZFaWRvOWNfa0g4aU1RX0IwQktTcWJ3SXlpQjhja3UzdVlDVkt0N2FHY1V2WnViaC1rdzNVTDBkbnJFdC1ZODdDRUFQdV82SnZvanJvWXcyS1RuUQ?oc=5",
-      "date": "2026-12-22T10:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Das Wetter in Bayern: Nachts verbreitet neblig-trüb",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcHV6ODBSOG42djI0OXI4Qmh1MWJWUzhrWDlLTDg4NnFKeDJMcGZDS184UDB0blppUTJKN2xkNm1NdkhfUTRpSHRDTHNVTmRJRVQwa1UyM1lDbU4xN3pWUzBybnBjSlJLTXdXLVBkeDlUY2ptS0J1WFJWTUhFa281ZXRERHlVUlNnZ1VwMWtXRks2dHBCaFh0RWF5UTdHNG1V?oc=5",
-      "date": "2026-12-22T10:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Das Wetter in Bayern: meist neblig trüb bei 1 bis 8 Grad",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTEhvclA5cWNHTThUOFFoTDRuR2VkSmsybDZLVlUyTGQtTk11cHBIY3F4SExPMVFqR1BreXBFVFlwM2FEbUFid2dSRUdTQjNrM29DbmhBb2FFeWpHRDgwbFB1SUQ0cUE5ZVo1VXJPYzRHUFdDTno2b0t1aklyX2UxTDVHelJZYTJRbFlzZjF5eTlveTlyWEFEN09WMjRYNmVoekVJNmtUNzRPQQ?oc=5",
-      "date": "2026-12-22T10:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Kanzleramtschefin Warken setzt auf einvernehmliche Lösung bei AfD-Verbots-Prüfung",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQcFJlY2RNdGlsNHp5TFFqRUFQNEdObkUyb2tzRkx2RmQ4SDBOLV9WSDVUdGZkTndnWDZ5LV9vS0NOWU0wTnVRaTM2ajhwLTN0UkoxN3JoMHB5MGIxLWZvTy1mcnI2cGR2QlViVzFSMHBNdGU2N09BVXBPRXZBRG5qNVJVRVN6QjZPNHpjbTgyY1EtOHpOTXp2dk1uUXhOdWkwMU10T0NMYlpNUkg4ZWxlT1dTLXJSRE82S1ozQ0p0TmNnX0tSa3NKVHppTTJOdw?oc=5",
       "date": "2026-12-22T10:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -2586,6 +2631,7 @@
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBGaVc4bEZROGF4bmhCRFJyWTFjSkZWb2xxc2pxZ2dZeEp5cU5NcVZXS2pRbFJ0MC05RU9ob3ZXM0tyOGtFcTJlMk1DVXhvc2I1MldZOXhHNFgyR1RjbWtnMUdSU1o1NkpnTk9VTnJpSnZuaGRhZld2Uw?oc=5",
       "date": "2026-12-21T16:35:00+00:00",
       "categories": [
+        "Wirtschaft",
         "Welt"
       ]
     },
@@ -2623,51 +2669,6 @@
       "date": "2026-12-21T16:20:17+00:00",
       "categories": [
         "Welt"
-      ]
-    },
-    {
-      "title": "Saarland",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBERG9KdXhOY1VpempMWjkwWEc1Z01RMjdTZEFiVnRwcWhQUFZTY240aHFnM25jcWYyaWJMYjVEYlhPSlJLVDh0aEs1NVBjbGxHZjV1Sy1Ca3dvMGFQT0VKMlJaQk4?oc=5",
-      "date": "2026-12-21T16:11:48+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "hallo deutschland vom 21. Dezember 2026",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPLTF0SGlIVDlGYjlVdEU1dGl6LXBEVWVZVEVFZWlXb01vck9vVmJESEhTc1Z5eDI0VGNaQnJsMm03dFlsMXBoLS1lRGNLZHRFWjlqRDc0d0x2cGlNODhtM1lKZU1QT2hfZEpMWFJJaFI2RzE1Ny1TNEcxZ0VFb2VUa2NGSmdLWXUxel9pcFNKdGp4WE9VX2hrMlhpdw?oc=5",
-      "date": "2026-12-21T16:10:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Mehrere Verletzte: Messerangriff an Grundschule in Mühlhausen",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTlFaS21hZC13MmN3U044b3hjUTBjZjIyRjJWOXNXN0FvdGljcUp6V0lBcF9yckVEOU10R096dllNbUVuU2VtNzFES2JXcUtpX1hrZ0l6MFl6ZXdwRFdGTy1fbXMwMGlBdDNQT0hWcUEyaGY4WGVGeW10VHJsU0Q1OWJTeUNzUTl0eUFRVHhObDIweldITTNlZA?oc=5",
-      "date": "2026-12-21T16:10:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Flugzeugabsturz in Peru: Juliane Koepcke überlebt als Einzige",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPazN6bnVsbTBKX0JwU0FFMEZIZWl3MmxyNmF3QVhFenFXZUh5T0pYMC1vd3R1T2N5VmN6VlZ3aHdvY2g2RzR5cXdIWFN4aHlxNGVEM3BYVVBXTXRjVUpTUjVhUzhwLThtcmlZcVJzMFNUSDJKWHNVZ0R1YklxMXVaS3I0SW9URS1DcEFnUA?oc=5",
-      "date": "2026-12-21T16:10:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Berlin: Lebensgefährten durch Brand getötet: Zwei Jahre Haft für Frau",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOOTU4NWM3Vkl5SU85SXcxMW91Y2tjNFducDRRZElpQkp2S1BvSnJncWRRUnQ1WDBlRXIwMDU5S25CX3F5eUhndXA5WVJxWXFUbnFzZzFNdWU2NlBHX3l5RW16dGpMUFE3ak9HX3pDNnB0ekZwTXpBTmlhVjRhTTJ4QTJMcURCa1BQdW9yMVl5VTB0ZU1YalBjVEpVRUNfV3lCV0prQUFmX25mZmtwNkZKT1BtTUlNcFdzUHh4VU9sUDBQTXc?oc=5",
-      "date": "2026-12-21T16:09:00+00:00",
-      "categories": [
-        "Wirtschaft"
       ]
     },
     {
