@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-23T00:11:23.934192+00:00",
+  "updated": "2026-12-23T01:16:54.779472+00:00",
   "items": [
+    {
+      "title": "01:22: Die Nachrichten des Bayerischen Rundfunks | Meldungen | Nachrichten | BR.de",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQSGhuRERoUXZyNG1DXzlJcGpIZVVJMUhzYTdDUW1mMHo2Z1p3SF9Tc3ZEWkhPbWJmUUF4QmxoUjdmSGZPSjRpZ2F4VG5DWHl1V1ZucTJjMFhRd2xxLVZKb1V4aHlEcURuckE2dnVxbzkwOEJCdG14MGoyVnQzUGhRd3k3YVhraVE?oc=5",
+      "date": "2026-12-23T00:53:36+00:00",
+      "categories": [
+        "Politik"
+      ]
+    },
+    {
+      "title": "Nachrichten-Sendungen im ZDF - Livestream und Videos",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFB2dVprMnZ0bG5nQ3pSaTJ5VkRZZ0hSM1NQZUNDRmxuX3B4b0JrYTFEYXVXbjhWb3JJbGktZFpWTHBLUUU?oc=5",
+      "date": "2026-12-22T23:20:20+00:00",
+      "categories": [
+        "Politik",
+        "Wirtschaft",
+        "Welt"
+      ]
+    },
     {
       "title": "Ukraine-Ticker: Selenskyjs Hoffnung auf Luftabwehr-Munition",
       "source": "BR24",
@@ -16,7 +36,7 @@
       "title": "Nahost-Ticker: Israel räumt Siedler-Posten im Westjordanland | BR24",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYXBubVlYY24wMTdpTGdjS1BzX1ByV2NVLW05WVZURWdyMmZ4WjJXTS1rOEUtNkJjbkRFWWFBZ0NibGgzZ3hKdldnbEtCTnA3SDg2SWE2bVZ2WEFTLWx3QTJ0ZUhwLVJDV1NGQ1JGNjlUVDV6aXlNWTl6X3pEbDRwdzZTTWNlQnlRbWdJR2xFR3UtZkR1bWhJSGJwOXBoZnNaNEFpeW80LUJEQlU2cU5LbkJ6ZWk?oc=5",
-      "date": "2026-12-22T21:33:25+00:00",
+      "date": "2026-12-22T22:37:15+00:00",
       "categories": [
         "Welt"
       ]
@@ -141,17 +161,6 @@
       ]
     },
     {
-      "title": "Nachrichten-Sendungen im ZDF - Livestream und Videos",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFB2dVprMnZ0bG5nQ3pSaTJ5VkRZZ0hSM1NQZUNDRmxuX3B4b0JrYTFEYXVXbjhWb3JJbGktZFpWTHBLUUU?oc=5",
-      "date": "2026-12-22T18:22:02+00:00",
-      "categories": [
-        "Politik",
-        "Wirtschaft",
-        "Welt"
-      ]
-    },
-    {
       "title": "Maradona-Leibarzt muss in Haft",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOLVYxZU8yaVB5WG9vbk9oaUN0RzFQalNuM1VCZU12NGlKay1Oa1NBaGtBbmtiOEtKRVZRNlhEdWROUHZ6VTNvT1NwVGh0em1kSFc5clAtZG5NZUJ3VGpsNmtGTzZQWEJCcE1TbjZYU19fWHRlSzNjMTdZXzJwcVNDTTI2blJuQXc?oc=5",
@@ -183,6 +192,15 @@
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNV9XSmotNV84ODB4ZUlESkhsWGNSb0hnZWNRTFJzMkFvakgzbU9uamRZUF9aRjB4Y2JFa3o3LWc4aVVNLWowNDZlY2ZqcG02ckd6d2ViNS1xTDlKdDR1Sk9HczhyUVA4cENHY0h4a2c5bWd5M083S0ttM2tDWUJEVjBSbWdfNzR5cGNTeDZLZks1Zw?oc=5",
       "date": "2026-12-22T18:01:27+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "ZDF heute Sendung vom 22. Dezember 2026",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQc0pSTlN2NXdpbU9USGtBeVhnbnlrVGZEY2lhbVFqS3JSSjFGU0RKRDZ1MlI3ODlEc05FUXBkVDA5V0JzZU5MTFhld2pNUUxnNWlubV95cS05Q1kzQ3lSdFRSdlZyTEFlMFJqVVNLOHRHUXlQckQ2YVY4dlVWeU0yc05lQjdfQWdYelpydGs1amtpcEp6?oc=5",
+      "date": "2026-12-22T18:00:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -238,7 +256,8 @@
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWGhtQXljU0JYQTFUenhoY24wZUwtb0pnSTVzTU45MEZmR05GU3FkbUQtVnpwQWpZOW5keDBTLWpIYWhwYWRPRGhHeUxXVHB4aTlKd1Zwa3dsbjQ0OWtuSzlwR0lMMzd6dGEzTldMMDZnV2pyVk9oVWFDbHRxY0Y3cVBUSE5NVi1jNm12NnpqNFJGRGk5VEFIQ3RiTTFWb2xTTld1YWhnX3RGWVMzRmIyVXU3MlJKZw?oc=5",
       "date": "2026-12-22T17:32:00+00:00",
       "categories": [
-        "Wirtschaft"
+        "Wirtschaft",
+        "Welt"
       ]
     },
     {
@@ -560,6 +579,51 @@
       ]
     },
     {
+      "title": "Umfrage sieht große Zustimmung zu Social-Media-Verbot bei Kindern",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbzNRUFVTZ1NoVnRhbDV6S09OSmVHT3U5XzJsZFYxT0tBQ01wZGluZEV6dWJ1VkpMa3RtTE1qTTNVZVRldDZzMW5WR1pacFhWZ0hpN1FoQ21RcVVpTGg5aWptWUhETUJmU3c1Y1JXT3dlanFwYUlYbmtnakNFQWFUQ1VFaWl6bFdmcFJ5ajBQaktQZDNUQ01nc1FXbVdCcHhWOE91eFpTczJhemk1dDRZWFpkckpZMjQ?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Erstmals werden beide Raketenstufen bei Starship-Test aufgefangen",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOV0J0a0lrbVZQZE5mVlNwT3VtU1FWZWNyY0lheWxLRXdickxOSTl5T2dTWl9VMkpQbUF3d245ZWRONk1iS19NVUdzbWNiN3BfWGRuVFR3elE3SXZCSHd6ZHFmTncxUU1Ucy1LbTZQX01YZFFTZzFYVWxsZVMzUkp0QWtXX1puZ1NReVNOenZqeU9TTElDYjBUdmlYNTl0U2pEYVBnRGdZZEdPWG5JTEUwbFJkbUlGUQ?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Trump und Eisenkot planen vorerst keine weitere Militäraktion gegen Iran",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd0tuNHFaWWZhUDB0ajdwVGNSeElFbG9fMWJ4X3hXdGNRM1JhZFIzcnd5VEZ5YmNyVTFCNzhJNVc1Z1dWRUFOcWxReU53ZmdtSUY3Wjc0NEM2UzBhcjZ5cGdnOVBaM2ttZ0dkYkU4UUpvekZjWjNpUW5pRy00T1hZVVhTZU41SXdkcTI3R2hLWkxQS2pmUHdwazUwQ0l1RkFjMWFjNXFiWXdOUlozQWhHODdxYVZ6QkdZUUJDWXktYmg?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Kiew ist nach russischen Angriffen teils ohne Strom und Wasser",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSXVqNWZ0Q3RBZ1dmdUZXdkVFejBRUWxKNjd4RXIzeGctYm5EMUh4OWtWSkJCSW5sZlN4U2lCSDNPejF2ZVNuRzNDODFtRF9UZHY1dWtMYVpZdWFuV2hYclZEUl9FQWlqbXg3Z3phLWZEMmh1R3F0REEyWmEtVndlaDhxYmhxalFCWS1IWnhfWm9FazJOa3hYX085MDFYMF84Qm9DZThiM0hZM2xwMGpHbHVR?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Polizei nimmt zwei Männer fest wegen möglicher Anschlagspläne",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNclhmZ0V6MkFhZXZsQ0dVZzdvbzZ2cVNTTlVzd2Y3UGpGOW13RWNMQVlzTVlHLTU3cmxNMnVUb2JKUHljV0xyZ0VsSm5ud3NyalR0RUk3bmZnT2pPUE5UQmlCRDVvcHd1R3JLelNfYWpQUzVDRVpqQXV0N3ZnSHZnbk53Q3Vya3c5YVVEcUN6Wm9QMUdpU2ktTGoxN3oyaFFNVWxTLXJrLXQ5SXRWVWhKOVptcFc?oc=5",
+      "date": "2026-12-22T14:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Warken will mit Ländern über AfD-Prüfung sprechen",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPc0tGXzFjY25JcG9Xc0R1SVZtalloMEJwVmNNM2l1dnVHTmNqeHVDTVBZV1hMeHlhMGxYaGc5RHBBRHZaaFNJaUZoMWNBYXhVWHJwMXRWalBCOTF6ajFETmVua0tfLXpsUnFNLWF2LU9mOEJZZTBEcExabnBRNll2c2RYYl9hZ3J0NXVpTzNDelJvNEJxMmdNb29MTWNEVC1xQ21YTA?oc=5",
@@ -795,6 +859,15 @@
       ]
     },
     {
+      "title": "Türkei: Hunderte Jahre Haft für Ekrem İmamoğlu gefordert",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSFdWSG9xSHhqUWJOSTgySnItYUZpM3l1T3lMRXZCLWRfbDFSZjR6d01rS2loSEpmSHdmS3pQb0paYzFZNHZwbl9tMm5YOTUxVXphSVJvUjRKVERTODg4UWJVaENhLVRYdGtiQlkyU1hPQWFlZmxoZW0zMU54dGpOYXhNOU0ycEwwTnU4WVBlaFd6MndBYUtqd3VPNVBfanRhMk0zTTR3?oc=5",
+      "date": "2026-12-22T12:12:07+00:00",
+      "categories": [
+        "Welt"
+      ]
+    },
+    {
       "title": "Stresstest auf hoher See: Ist die \"Hamburg\" gegen Drohnen gerüstet?",
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcmY3TzloVjlMZS13TGRXU283SnExcWZoNS1Nb2NIampHbTdKVG0wTV9sTnlTZGpUVnNEa3FZWndsNGtTa3AzQ29wbjFlTHBucEpyTlhuVmRRYk8xZFFBcWxmSHRENTJfQVU3cU1wVklYamR2U0ZwUWo2UUlteDAwcU1MRGc0SFVyM3dZUjEyM2I4YVp5WXFhWk9uclhtbHFHdU5VVTRQUG1nMzVCdHdIajRSOEhFcmR3dXJUcmZrLTNKdw?oc=5",
@@ -822,18 +895,18 @@
       ]
     },
     {
-      "title": "Emma Aicher fährt bei Weltcup-Slalom auf Platz vier",
+      "title": "Männer aus Lettland sollen Anschlag auf deutsche Firma geplant haben",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdThDWFo3TVYzRTFHZTFHa2dOYW1HcXoxY0JoNU84QUNYbHJSQUNZQUg4cFlVUGtlRnVqM0VHaHd2eEJjb2RTS2VwcEIxRU4wcFcyeTFsV1lfTWtESk81OFNKNWRweE1ZYlBVZ1hLTHo2SU9RQTdadlZKeHpqbGp4MW9oVjVuSkpZRmlqZzZRbV82MzhEZU5wTzB6YmdXQ21YR2c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeWR0VmdVbTdfTGxLY25PY0lLQ1lMQy1pYURCZXZpRHVzcFNMWlNGVk5IZkxMQTNuaFItdUFTVllfYjJaanA4amUyM0VVZWVzMGpfY2d5R04ySnZrNlZ1YzNYUGZ1ZlF6d1dubGJBRlhXd0xHdlNqMmMwV19UeUdDbDU3RU1lQ0JVWmV0aTNvTmVmdFkybzA5TTZtc0dYNVNRQ0VzRjN2TGlWeUNvVVZqUEExd3Jadzds?oc=5",
       "date": "2026-12-22T12:07:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
     },
     {
-      "title": "Männer aus Lettland sollen Anschlag auf deutsche Firma geplant haben",
+      "title": "Emma Aicher fährt bei Weltcup-Slalom auf Platz vier",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeWR0VmdVbTdfTGxLY25PY0lLQ1lMQy1pYURCZXZpRHVzcFNMWlNGVk5IZkxMQTNuaFItdUFTVllfYjJaanA4amUyM0VVZWVzMGpfY2d5R04ySnZrNlZ1YzNYUGZ1ZlF6d1dubGJBRlhXd0xHdlNqMmMwV19UeUdDbDU3RU1lQ0JVWmV0aTNvTmVmdFkybzA5TTZtc0dYNVNRQ0VzRjN2TGlWeUNvVVZqUEExd3Jadzds?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdThDWFo3TVYzRTFHZTFHa2dOYW1HcXoxY0JoNU84QUNYbHJSQUNZQUg4cFlVUGtlRnVqM0VHaHd2eEJjb2RTS2VwcEIxRU4wcFcyeTFsV1lfTWtESk81OFNKNWRweE1ZYlBVZ1hLTHo2SU9RQTdadlZKeHpqbGp4MW9oVjVuSkpZRmlqZzZRbV82MzhEZU5wTzB6YmdXQ21YR2c?oc=5",
       "date": "2026-12-22T12:07:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1179,6 +1252,15 @@
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTVBGRzBLZjdFMWlEUXJQeWU5eG5MdFpZX1F0SUV1N0pXLXVpcTNnYVBhVDNjSDZ3SS1LZXlSMktCcUU0b0FqVzVsS25kSWlUT2U3MWZPMlRMZkh2QUVQZGlmV3J0UHQyYnpGa2JvbHc1ZV9aT2JwaG80WTVjYXZVSm14UmE?oc=5",
       "date": "2026-12-22T10:07:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Starbuck Turbo L 50.6601 open end (JPM) Kurs aktuell",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBnQ1JTN0w1X19MQVlXLWFOWlJXOG8xc1NONms2WGhOYVJkdE5ySGZPRG5hQXo2TGlFVVN4QWpNZHFmVVdYOFBrakcwVFZjT3BlZW5HX21fVkxESmg5RmJHZ1c5a2JSVVFwVkFxcEJPNHhHQVJVcHBjRDVKc2lFQQ?oc=5",
+      "date": "2026-12-22T10:01:22+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -1626,6 +1708,15 @@
       "categories": [
         "Wirtschaft",
         "Welt"
+      ]
+    },
+    {
+      "title": "Merz erteilt Bund-Länder-AG zur AfD eine Absage",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVHMtdmxPTnRSSnJOd1JoNklGcF9VWms3cS1ieXdvRkFIN05HalM2dzMwbFo0eG03akNOc3BrdHdRTWI3VkJDQjQzSG16VXhLVHBaUkIxWjB2ZHNGSTY0bzJoT3M2TFJ6UTN3UjBrMENxOHBFRGVSc3MxcHo1aUN0SDVITEE3eXNTSlpSNFFxaGxVQzZCdmlPRlI1dFRPNmM?oc=5",
+      "date": "2026-12-22T05:48:02+00:00",
+      "categories": [
+        "Wirtschaft"
       ]
     },
     {
@@ -2143,15 +2234,6 @@
       ]
     },
     {
-      "title": "Merz erteilt Bund-Länder-AG zur AfD eine Absage",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRHlYdDNIU0RUbDNjSWNnOVkwX0hhelVLZi1YYzVvTE1uMVF1SlVxWmg3TDlRMEV4alE4b01MTzZGeW50N1NfUXlxTzlzSUFCYVBwVGszcE9Lb3E4WTRBaVRQOW91TnZjLW00bVB0REx2cG8tR3BDRklVbV9NMUdnamEwZ013aEN4NEx1aGhJXzBFVWZtNUx1eXM3TVY?oc=5",
-      "date": "2026-12-21T20:17:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Flughafen Rostock-Laage: Keine Abflüge mehr, Insolvenzantrage gestellt",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObHhsWUY4Wmp6YmZERWxfemlQSjFFQU40d3Y1TlpoYjQwUXU5eTBLenFPUi1rR2hSdTZsZno3VnZ2ZlBkLWxxbDgyNGVrVzloZktkbUcyM0x4WTQyb1N6STJvU0FKeTNKVExBMERHSFFmN0VWS1pXSV81amRTQXJOUmswWWNHTXB2MDkzaDJGd251X0tTdGdHV0FBU1RMWk9p?oc=5",
@@ -2589,94 +2671,12 @@
       ]
     },
     {
-      "title": "Teure Pflege, KI-\"Hochzeit\" und trübes Weihnachtsgeschäft",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWmVtRS1idzJqYTNPdEJVeHA3THhXWXgxVUZRNlZqdXBsYUVsb2xYWVJuYThPNGtVS00wWEJpWGpjNGlPc3A2UHFiZlQ1UGxjdmYybzJZS25YMGh0b1Z4SkxHOWd0QWR5Vy1PcXNmT0FKN0c3Nl85SnhKUDBCMzBvYnphcTZoRXRDTFNteVd3ZGg5RW9ubFV3WHBUS3NkWXdjSEtHdnJvRjQxNno0eXNPVFpJMGdYeUk?oc=5",
-      "date": "2026-12-21T16:07:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "Gefährliche Wintertour: Erschöpfter Radfahrer im Allgäu gerettet",
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQU0NHMFAxRU9pdzMzRzl0SDlRQ0ZkVFlaZy1rSVA2cGEycGJVUm02WFVEWVZwTm5veWhzbmwtcDh6eFNMZDdkZjR0TEhJVjFydkwzMER6MEU2NkpYR1NScVV1ZTNXMm80bkVNOEwyZUw2dGRHLTY5TlZUajRoNjlMN0NueWRla2NFXzI1T2tLeDJreFpwbUxXdXNLT3cyY3RRY255ZU5ZWXZRUG5XcGRQTw?oc=5",
       "date": "2026-12-21T16:01:03+00:00",
       "categories": [
         "Bayern"
-      ]
-    },
-    {
-      "title": "ZDF heute Sendung vom 21.12.2026",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUUZwNkI4YjZERnNKMnVVU3Z5N25Ba1UtaEZRMkJiNVB4RjJYRmRkYUZWX09VRUZVMmd0OFBaNlZ0VHV0MGlxQ1Fkc0xOaGtpeGFSMFlEZlpvakoxVEl5V1drSGprUDhGdGk3MXlQX1pFcmFleko5clpXNkpIQVZrTGVZdlBDZlBVVG1BVw?oc=5",
-      "date": "2026-12-21T16:00:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "\"Unternehmen planen weiter, Stellen abzubauen\"",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSGdUZFZwOXYyaWlTbDJxT3V1VnNSMXpZTGRuSzUwN0ZKZUhvOUFEOEFWOUozWnZGeG91cW9LV1puNndJZGh6dUd5MmljZF96NXQzSHpfSWhndzEtaFpLekVtdmMxT3MwaVpKdmR2RG1DbWlKUDVkNUhPY3R1bzRXODAyMXpqLWxKUEtVZDUzR0dUVDRQQjUwRGNfUVQ3SWNmc3BRR21R?oc=5",
-      "date": "2026-12-21T16:00:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "\"Wir sind kein Traumlos mehr\": Klopp über die Entwicklung des DFB-Teams",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVkxQcEZMSUtHRXNqeFRUOWVqamFiOW9Nb0FRT29pOTZ5dURMNG1rR0dtVXN6LVVOTm1SSldWU0VLdC1Pc2UtbFZRdnFJaTVkRjcxcU1kVldheTctcEZ4X1ZSX3F3dmd1VklqbWZpb2ttckdCY3VSVjl3anhvZ1J2akRNeEpZbWFNZE1DQXMwazgzdmJ1RTZJbS1JczB1SWxMYzhF?oc=5",
-      "date": "2026-12-21T16:00:00+00:00",
-      "categories": [
-        "Welt"
-      ]
-    },
-    {
-      "title": "Bundestrainer zieht Bilanz: Klopp mit \"Riesenspaß\" am Bundestrainer-Job",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUlkyX2c0Sm1QM0xqZkFvbndsRUE2NWhNb0JZcDZhLXJjQkl5ZzJRWFR5b1hXck9wR3lwZHd2Z1VZY1hGWWJiWWdXXy1DaEF6QWNCczZlNmx3OXNobndVUUtySjJMeDdiUTU1MllOX05SSmdqMG9VUGs3Yko4S0lYVE1sU2xYcDZRLTh6bUgxakE2MlBFTXdILUhvNTJ5RGl1OVRjR21SQk5SZi1m?oc=5",
-      "date": "2026-12-21T16:00:00+00:00",
-      "categories": [
-        "Welt"
-      ]
-    },
-    {
-      "title": "Streit um Krankenhausfinanzierung eskaliert",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdWxGX29KVzNKcFRTM2tiZWEydXRmX25UcURKbHg2UTJ2WlJyYVNJWDB2emdDWXpNa0RNWGY0VXdfRzc3ODZmZFVFNEM1V1VrUkgtRi1wbGZ3MTk2WHdNLWg3ZmdLLW9wakNZOUdqanVOdkVCZ3FyWlV6VVItQ3QtTW1vb3lwYjYzNktZM2ZMd1U3amdLQUE?oc=5",
-      "date": "2026-12-21T15:45:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Medikamentenhersteller und Rüstung sind immer wichtiger im Saarland",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcDFnQTJCcHFoU2EtcmVIWV9MWmdPNmRfNkZNS05oZ3MtUGtDclplWDhMTnIwVkp3cTV0QmZ1aE1ocTlDdnBCMVpnYzB0dXk4dTY1NWR5Z08tbFhMbjMwSXRsOEloTVhMWWVTblduQjQyU1gxeDNMc0xMOFN2clBFeWRpeE1RQnVtVTE2dkEwaDZUSGJaQVlQWUNuSzNZRzBTMWNlSTlVRXE3Q21Nb0pEOEh3czdxMGhXa1dkTHJpVWRVdU53LXhUV0xGUQ?oc=5",
-      "date": "2026-12-21T15:38:02+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Geplante China-Reisen von Alice Weidel: BR-Recherchen werfen Fragen zu möglicher Einflussnahme auf",
-      "source": "Tagesschau",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1vWXdacUgzc3BRblNDUG9SN1dYc1dZbDBKZl94N09hM2ZSNTk0NTZoQ3lyNEVMcDVUdzVRMmZqUENqMTBEQXJjSnVPcW83REFvOXdEZ2oycEpkTkxjSnZUOFF3eEw2eG1UQmpRRl9TRGc2VmE0MUVaVkpLU1p6dw?oc=5",
-      "date": "2026-12-21T15:33:00+00:00",
-      "categories": [
-        "Welt"
-      ]
-    },
-    {
-      "title": "Arbeitskampf bei VW: IG Metall ruft zu Warnstreiks 2027 auf",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcXJYWmFOSXJHaFFXay00ZWw5anZFallOdkxzalFTbUM3c0Z1bWlHalFxbkRwekNGVW83d1VRM3VpTkRmaVJWRnR3Q3ZoN0U4bjBUZXo2cGxGZ3d6bFZuLTN1RTNZaWFPZDFNTUJndzZIU1lzcThrVXVrUXRlUEphNFJsMWlSNmowTXlGTWlnanlBTG5FSjJ2XzlZNA?oc=5",
-      "date": "2026-12-21T15:25:00+00:00",
-      "categories": [
-        "Wirtschaft",
-        "Welt"
       ]
     },
     {
