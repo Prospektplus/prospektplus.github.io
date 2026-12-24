@@ -48,7 +48,7 @@ for day,(_,items) in sorted(days.items()):
     if day<now.date(): continue
     for time,title in dict.fromkeys(items):
         stamp=f"{day}T{time}"
-        events.append(dict(id="moritz-"+stamp,start=stamp,title=title,place="St. Moritz",denomination="Katholisch"))
+        events.append(dict(id="moritz-"+stamp,start=stamp,title=re.split(r"[;:]",title)[0].strip(),place="St. Anna" if re.search(r"St\.\s*Anna",title,re.I) else "St. Moritz",denomination="Ökumenisch" if re.search(r"ökumenisch",title,re.I) else "Katholisch"))
 if not events: raise ValueError("No future services")
 p=Path("gottesdienste-moritz.json")
 tmp=p.with_suffix(".tmp")
