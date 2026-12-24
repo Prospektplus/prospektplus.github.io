@@ -1,0 +1,789 @@
+{
+  "updated": "24.12.2026 22:04",
+  "live": true,
+  "failed": [],
+  "sources": {
+    "max": {
+      "updated": "24.12.2026 22:04",
+      "events": [
+        {
+          "id": "dfappointment-2025963@bistum-augsburg-portal.de",
+          "start": "2026-12-24T16:00",
+          "title": "Kindermette mit Krippenspiel, musikalische Gestaltung durch den Kinder- und Jugendchor",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025964@bistum-augsburg-portal.de",
+          "start": "2026-12-24T21:30",
+          "title": "Musikalische Einstimmung durch den Chor und die Schola St. Georg",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025965@bistum-augsburg-portal.de",
+          "start": "2026-12-24T22:00",
+          "title": "Christmette - musikalische Gestaltung mit Querflöte und Orgel",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025925@bistum-augsburg-portal.de",
+          "start": "2026-12-25T11:00",
+          "title": "Hochamt zu Weihnachten - musikalische Gestaltung durch den Kirchenchor St. Max: Pastoralmesse in G von Karl Kempter",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025926@bistum-augsburg-portal.de",
+          "start": "2026-12-26T11:00",
+          "title": "Hochamt",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025927@bistum-augsburg-portal.de",
+          "start": "2026-12-27T08:30",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025928@bistum-augsburg-portal.de",
+          "start": "2026-12-27T11:00",
+          "title": "Pfarrgottesdienst",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025936@bistum-augsburg-portal.de",
+          "start": "2026-12-28T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025937@bistum-augsburg-portal.de",
+          "start": "2026-12-29T09:00",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025943@bistum-augsburg-portal.de",
+          "start": "2026-12-31T17:00",
+          "title": "Hochamt zum Jahresabschluss mit Te Deum",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025944@bistum-augsburg-portal.de",
+          "start": "2027-01-01T11:00",
+          "title": "Hochamt zum Hochfest der Muttergottes",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025892@bistum-augsburg-portal.de",
+          "start": "2027-01-03T08:30",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2026993@bistum-augsburg-portal.de",
+          "start": "2027-01-03T11:00",
+          "title": "Pfarrgottesdienst",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2026994@bistum-augsburg-portal.de",
+          "start": "2027-01-04T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2026996@bistum-augsburg-portal.de",
+          "start": "2027-01-05T09:00",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2026997@bistum-augsburg-portal.de",
+          "start": "2027-01-06T11:00",
+          "title": "Hochamt zu Epiphanie - musikalische Gestaltung durch den Jugendchor St Max",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2026995@bistum-augsburg-portal.de",
+          "start": "2027-01-07T09:00",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2026998@bistum-augsburg-portal.de",
+          "start": "2027-01-08T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027188@bistum-augsburg-portal.de",
+          "start": "2027-01-10T08:30",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027081@bistum-augsburg-portal.de",
+          "start": "2027-01-10T11:00",
+          "title": "Pfarrgottesdienst",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027087@bistum-augsburg-portal.de",
+          "start": "2027-01-11T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027082@bistum-augsburg-portal.de",
+          "start": "2027-01-12T09:00",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027083@bistum-augsburg-portal.de",
+          "start": "2027-01-14T09:00",
+          "title": "Heilige Messe, anschl. Pfarrfrühstück",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027084@bistum-augsburg-portal.de",
+          "start": "2027-01-17T08:30",
+          "title": "Heilige Messe",
+          "place": "St. Maximilian",
+          "denomination": "Katholisch"
+        }
+      ]
+    },
+    "georg": {
+      "updated": "24.12.2026 22:04",
+      "events": [
+        {
+          "id": "dfappointment-2025922@bistum-augsburg-portal.de",
+          "start": "2026-12-24T16:00",
+          "title": "Kindermette mit Krippenspiel",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025938@bistum-augsburg-portal.de",
+          "start": "2026-12-24T22:00",
+          "title": "Christmette - Musik von G. F. Händel, F. Mendelssohn u. a. - Chor und Schola St. Georg",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025939@bistum-augsburg-portal.de",
+          "start": "2026-12-25T09:00",
+          "title": "St. Simpert: Hochamt zu Weihnachten",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025942@bistum-augsburg-portal.de",
+          "start": "2026-12-25T10:00",
+          "title": "Hochamt zu Weihnachten mit festilicher Musik mit Bläser und Orgel",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025945@bistum-augsburg-portal.de",
+          "start": "2026-12-26T10:00",
+          "title": "Hochamt, Pastoralmesse in C von Ignaz Reimann - Chor St. Georg, Orchester, Soli",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025947@bistum-augsburg-portal.de",
+          "start": "2026-12-27T09:00",
+          "title": "St. Simpert: Heilige Messe",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025948@bistum-augsburg-portal.de",
+          "start": "2026-12-27T09:30",
+          "title": "Beichtgelegenheit",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025949@bistum-augsburg-portal.de",
+          "start": "2026-12-27T10:00",
+          "title": "Pfarrgottesdienst",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025950@bistum-augsburg-portal.de",
+          "start": "2026-12-27T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025951@bistum-augsburg-portal.de",
+          "start": "2026-12-29T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025946@bistum-augsburg-portal.de",
+          "start": "2026-12-31T17:00",
+          "title": "Hochamt zum Jahresabschluss mit Te Deum und festlicher Musik mit Bläser und Orgel",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025912@bistum-augsburg-portal.de",
+          "start": "2027-01-01T09:00",
+          "title": "St. Simpert: Hochamt zum Hochfest der Muttergottes",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2025913@bistum-augsburg-portal.de",
+          "start": "2027-01-01T10:00",
+          "title": "Hochamt zum Hochfest der Muttergottes",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027041@bistum-augsburg-portal.de",
+          "start": "2027-01-02T18:00",
+          "title": "St. Sebastian: Heilige Messe der PG Augsburg Mitte",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027042@bistum-augsburg-portal.de",
+          "start": "2027-01-03T09:30",
+          "title": "Beichtgelegenheit",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027043@bistum-augsburg-portal.de",
+          "start": "2027-01-03T10:00",
+          "title": "Pfarrgottesdienst",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027044@bistum-augsburg-portal.de",
+          "start": "2027-01-05T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027017@bistum-augsburg-portal.de",
+          "start": "2027-01-06T09:00",
+          "title": "Hochamt zu Epiphanie",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027018@bistum-augsburg-portal.de",
+          "start": "2027-01-06T10:00",
+          "title": "Hochamt zu Epiphanie mit den Sternsingern - Gregorianischer Choral und Deutscher Liturgiegesang -  Schola St. Georg",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027019@bistum-augsburg-portal.de",
+          "start": "2027-01-07T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027020@bistum-augsburg-portal.de",
+          "start": "2027-01-09T18:00",
+          "title": "St. Sebastian: Heilige Messe der PG Augsburg Mitte",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027024@bistum-augsburg-portal.de",
+          "start": "2027-01-10T09:30",
+          "title": "Beichtgelegenheit",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027028@bistum-augsburg-portal.de",
+          "start": "2027-01-10T10:00",
+          "title": "Pfarrgottesdienst",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027027@bistum-augsburg-portal.de",
+          "start": "2027-01-10T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027021@bistum-augsburg-portal.de",
+          "start": "2027-01-12T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027022@bistum-augsburg-portal.de",
+          "start": "2027-01-14T18:00",
+          "title": "Heilige Messe",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027029@bistum-augsburg-portal.de",
+          "start": "2027-01-16T18:00",
+          "title": "St. Sebastian: Liturgie im byzantinischen Ritus",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027023@bistum-augsburg-portal.de",
+          "start": "2027-01-17T10:30",
+          "title": "St. Sebastian: Festgottesdienst zur Eröffnung der Sebastianioktav",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027046@bistum-augsburg-portal.de",
+          "start": "2027-01-18T15:00",
+          "title": "St. Sebastian: Krankenwallfahrt mit Auflegung der Sebastiansreliquie",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027050@bistum-augsburg-portal.de",
+          "start": "2027-01-19T19:00",
+          "title": "St. Sebastian: Taize-Andacht mit Aussetzung des Allerheiligsten",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2027049@bistum-augsburg-portal.de",
+          "start": "2027-01-20T18:00",
+          "title": "St. Sebastian: Hochamt zum Fest des heiligen Sebastian",
+          "place": "St. Georg",
+          "denomination": "Katholisch"
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "dfappointment-2025922@bistum-augsburg-portal.de",
+      "start": "2026-12-24T16:00",
+      "title": "Kindermette mit Krippenspiel",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025963@bistum-augsburg-portal.de",
+      "start": "2026-12-24T16:00",
+      "title": "Kindermette mit Krippenspiel, musikalische Gestaltung durch den Kinder- und Jugendchor",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025964@bistum-augsburg-portal.de",
+      "start": "2026-12-24T21:30",
+      "title": "Musikalische Einstimmung durch den Chor und die Schola St. Georg",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025938@bistum-augsburg-portal.de",
+      "start": "2026-12-24T22:00",
+      "title": "Christmette - Musik von G. F. Händel, F. Mendelssohn u. a. - Chor und Schola St. Georg",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025965@bistum-augsburg-portal.de",
+      "start": "2026-12-24T22:00",
+      "title": "Christmette - musikalische Gestaltung mit Querflöte und Orgel",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025939@bistum-augsburg-portal.de",
+      "start": "2026-12-25T09:00",
+      "title": "St. Simpert: Hochamt zu Weihnachten",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025942@bistum-augsburg-portal.de",
+      "start": "2026-12-25T10:00",
+      "title": "Hochamt zu Weihnachten mit festilicher Musik mit Bläser und Orgel",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025925@bistum-augsburg-portal.de",
+      "start": "2026-12-25T11:00",
+      "title": "Hochamt zu Weihnachten - musikalische Gestaltung durch den Kirchenchor St. Max: Pastoralmesse in G von Karl Kempter",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025945@bistum-augsburg-portal.de",
+      "start": "2026-12-26T10:00",
+      "title": "Hochamt, Pastoralmesse in C von Ignaz Reimann - Chor St. Georg, Orchester, Soli",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025926@bistum-augsburg-portal.de",
+      "start": "2026-12-26T11:00",
+      "title": "Hochamt",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025927@bistum-augsburg-portal.de",
+      "start": "2026-12-27T08:30",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025947@bistum-augsburg-portal.de",
+      "start": "2026-12-27T09:00",
+      "title": "St. Simpert: Heilige Messe",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025948@bistum-augsburg-portal.de",
+      "start": "2026-12-27T09:30",
+      "title": "Beichtgelegenheit",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025949@bistum-augsburg-portal.de",
+      "start": "2026-12-27T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025928@bistum-augsburg-portal.de",
+      "start": "2026-12-27T11:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025950@bistum-augsburg-portal.de",
+      "start": "2026-12-27T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025936@bistum-augsburg-portal.de",
+      "start": "2026-12-28T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025937@bistum-augsburg-portal.de",
+      "start": "2026-12-29T09:00",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025951@bistum-augsburg-portal.de",
+      "start": "2026-12-29T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025946@bistum-augsburg-portal.de",
+      "start": "2026-12-31T17:00",
+      "title": "Hochamt zum Jahresabschluss mit Te Deum und festlicher Musik mit Bläser und Orgel",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025943@bistum-augsburg-portal.de",
+      "start": "2026-12-31T17:00",
+      "title": "Hochamt zum Jahresabschluss mit Te Deum",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025912@bistum-augsburg-portal.de",
+      "start": "2027-01-01T09:00",
+      "title": "St. Simpert: Hochamt zum Hochfest der Muttergottes",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025913@bistum-augsburg-portal.de",
+      "start": "2027-01-01T10:00",
+      "title": "Hochamt zum Hochfest der Muttergottes",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025944@bistum-augsburg-portal.de",
+      "start": "2027-01-01T11:00",
+      "title": "Hochamt zum Hochfest der Muttergottes",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027041@bistum-augsburg-portal.de",
+      "start": "2027-01-02T18:00",
+      "title": "St. Sebastian: Heilige Messe der PG Augsburg Mitte",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2025892@bistum-augsburg-portal.de",
+      "start": "2027-01-03T08:30",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027042@bistum-augsburg-portal.de",
+      "start": "2027-01-03T09:30",
+      "title": "Beichtgelegenheit",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027043@bistum-augsburg-portal.de",
+      "start": "2027-01-03T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2026993@bistum-augsburg-portal.de",
+      "start": "2027-01-03T11:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2026994@bistum-augsburg-portal.de",
+      "start": "2027-01-04T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2026996@bistum-augsburg-portal.de",
+      "start": "2027-01-05T09:00",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027044@bistum-augsburg-portal.de",
+      "start": "2027-01-05T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027017@bistum-augsburg-portal.de",
+      "start": "2027-01-06T09:00",
+      "title": "Hochamt zu Epiphanie",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027018@bistum-augsburg-portal.de",
+      "start": "2027-01-06T10:00",
+      "title": "Hochamt zu Epiphanie mit den Sternsingern - Gregorianischer Choral und Deutscher Liturgiegesang -  Schola St. Georg",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2026997@bistum-augsburg-portal.de",
+      "start": "2027-01-06T11:00",
+      "title": "Hochamt zu Epiphanie - musikalische Gestaltung durch den Jugendchor St Max",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2026995@bistum-augsburg-portal.de",
+      "start": "2027-01-07T09:00",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027019@bistum-augsburg-portal.de",
+      "start": "2027-01-07T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2026998@bistum-augsburg-portal.de",
+      "start": "2027-01-08T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027020@bistum-augsburg-portal.de",
+      "start": "2027-01-09T18:00",
+      "title": "St. Sebastian: Heilige Messe der PG Augsburg Mitte",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027188@bistum-augsburg-portal.de",
+      "start": "2027-01-10T08:30",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027024@bistum-augsburg-portal.de",
+      "start": "2027-01-10T09:30",
+      "title": "Beichtgelegenheit",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027028@bistum-augsburg-portal.de",
+      "start": "2027-01-10T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027081@bistum-augsburg-portal.de",
+      "start": "2027-01-10T11:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027027@bistum-augsburg-portal.de",
+      "start": "2027-01-10T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027087@bistum-augsburg-portal.de",
+      "start": "2027-01-11T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027082@bistum-augsburg-portal.de",
+      "start": "2027-01-12T09:00",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027021@bistum-augsburg-portal.de",
+      "start": "2027-01-12T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027083@bistum-augsburg-portal.de",
+      "start": "2027-01-14T09:00",
+      "title": "Heilige Messe, anschl. Pfarrfrühstück",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027022@bistum-augsburg-portal.de",
+      "start": "2027-01-14T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027029@bistum-augsburg-portal.de",
+      "start": "2027-01-16T18:00",
+      "title": "St. Sebastian: Liturgie im byzantinischen Ritus",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027084@bistum-augsburg-portal.de",
+      "start": "2027-01-17T08:30",
+      "title": "Heilige Messe",
+      "place": "St. Maximilian",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027023@bistum-augsburg-portal.de",
+      "start": "2027-01-17T10:30",
+      "title": "St. Sebastian: Festgottesdienst zur Eröffnung der Sebastianioktav",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027046@bistum-augsburg-portal.de",
+      "start": "2027-01-18T15:00",
+      "title": "St. Sebastian: Krankenwallfahrt mit Auflegung der Sebastiansreliquie",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027050@bistum-augsburg-portal.de",
+      "start": "2027-01-19T19:00",
+      "title": "St. Sebastian: Taize-Andacht mit Aussetzung des Allerheiligsten",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "dfappointment-2027049@bistum-augsburg-portal.de",
+      "start": "2027-01-20T18:00",
+      "title": "St. Sebastian: Hochamt zum Fest des heiligen Sebastian",
+      "place": "St. Georg",
+      "denomination": "Katholisch"
+    }
+  ]
+}
