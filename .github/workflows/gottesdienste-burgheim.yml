@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/gottesdienste-burgheim.yml'
+      - 'scripts/update-burgheim.py'
   schedule:
     - cron: '0 5 * * *'
 permissions:
