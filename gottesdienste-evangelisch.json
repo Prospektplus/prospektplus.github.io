@@ -18,59 +18,10 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8316540",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Mutterhauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8251525",
-        "start": "2026-12-26T10:30",
-        "title": "Gottesdienst",
-        "place": "St. Ulrich Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7878477",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "Heilig Kreuz Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8067217",
         "start": "2026-12-27T10:00",
         "title": "Gottesdienst",
         "place": "St. Anna Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8316550",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst mit Weihnachtslieder-Singen",
-        "place": "Mutterhauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7878479",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst",
-        "place": "Heilig Kreuz Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8247756",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst zum Altjahresabend",
-        "place": "St. Ulrich Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8316551",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst zum Altjahresabend",
-        "place": "Mutterhauskirche",
         "denomination": "Evangelisch"
       },
       {
@@ -81,13 +32,6 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8256875",
-        "start": "2027-01-01T18:00",
-        "title": "Gottesdienst mit Segnung zum Neuen Jahr",
-        "place": "Zu den Barfüßern Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8067218",
         "start": "2027-01-03T10:00",
         "title": "Gottesdienst",
@@ -95,38 +39,33 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8247759",
-        "start": "2027-01-03T10:30",
-        "title": "Gottesdienst",
-        "place": "St. Ulrich Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8365397",
-        "start": "2027-01-06T10:00",
-        "title": "Gottesdienst zu Epiphanias",
-        "place": "Mutterhauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8299202",
-        "start": "2027-01-08T15:30",
-        "title": "Gottesdienst",
-        "place": "Paritätisches Hospitalstift St. Margareth",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8256970",
-        "start": "2027-01-10T09:30",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Zu den Barfüßern Gemeindesaal Große Sakristei",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8067219",
         "start": "2027-01-10T10:00",
         "title": "Gottesdienst",
         "place": "St. Anna Kirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8067220",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "St. Anna Kirche",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86153": [
+      {
+        "id": "ev-7878477",
+        "start": "2026-12-27T10:00",
+        "title": "Gottesdienst",
+        "place": "Heilig Kreuz Kirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7878479",
+        "start": "2026-12-31T17:00",
+        "title": "Gottesdienst",
+        "place": "Heilig Kreuz Kirche",
         "denomination": "Evangelisch"
       },
       {
@@ -144,279 +83,14 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8251496",
-        "start": "2027-01-10T18:00",
-        "title": "Abendgottesdienst",
-        "place": "St. Ulrich Heilig-Geist Kapelle",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8008728",
-        "start": "2027-01-12T18:00",
-        "title": "Taizé-Gebet",
-        "place": "Zu den Barfüßern Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8365766",
-        "start": "2027-01-16T18:30",
-        "title": "Wochenschlussgottesdienst",
-        "place": "Mutterhauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8256972",
-        "start": "2027-01-17T09:30",
-        "title": "Gottesdienst mit anschließender Gemeindeversammlung",
-        "place": "Zu den Barfüßern Gemeindesaal Große Sakristei",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8067220",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "St. Anna Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8365770",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "Mutterhauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8250622",
-        "start": "2027-01-17T10:30",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "St. Ulrich Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8089558",
         "start": "2027-01-17T11:00",
         "title": "Gottesdienst",
         "place": "Heilig Kreuz Kirche",
         "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8008729",
-        "start": "2027-01-19T18:00",
-        "title": "Taizé-Gebet",
-        "place": "Zu den Barfüßern Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8365792",
-        "start": "2027-01-21T16:00",
-        "title": "Wortgottesfeier mit Predigt und Kommunionausteilung",
-        "place": "Mutterhauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8299359",
-        "start": "2027-01-22T16:00",
-        "title": "Gottesdienst",
-        "place": "Caritas Seniorenzentrum St. Verena",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8365798",
-        "start": "2027-01-23T18:30",
-        "title": "Wochenschlussgottesdienst",
-        "place": "Mutterhauskirche",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86153": [
-      {
-        "id": "ev-7728338",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst am 1. Weihnachtsfeiertag gemeinsam mit der Koreanischen  Evangelischen Gemeinde",
-        "place": "Evang. Kirche St. Jakob",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254333",
-        "start": "2027-01-01T17:00",
-        "title": "Winterkirche-Gottesdienst",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254334",
-        "start": "2027-01-06T18:00",
-        "title": "Salbungsgottesdienst an Epiphanias",
-        "place": "Evang. Kirche St. Jakob",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254336",
-        "start": "2027-01-10T10:00",
-        "title": "Winterkirche-Gottesdienst",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8308300",
-        "start": "2027-01-14T10:00",
-        "title": "Bibelandacht am Morgen mit Pfarrer i.R. Johannes Repky",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254338",
-        "start": "2027-01-17T19:00",
-        "title": "Winterkirche-Himmelsleitergottesdienst",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8308302",
-        "start": "2027-01-21T10:00",
-        "title": "Bibelandacht am Morgen mit Diakon Marcus Schirmer",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86152-jakobervorstadt": [
-      {
-        "id": "ev-7728338",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst am 1. Weihnachtsfeiertag gemeinsam mit der Koreanischen  Evangelischen Gemeinde",
-        "place": "Evang. Kirche St. Jakob",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254333",
-        "start": "2027-01-01T17:00",
-        "title": "Winterkirche-Gottesdienst",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254334",
-        "start": "2027-01-06T18:00",
-        "title": "Salbungsgottesdienst an Epiphanias",
-        "place": "Evang. Kirche St. Jakob",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254336",
-        "start": "2027-01-10T10:00",
-        "title": "Winterkirche-Gottesdienst",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8308300",
-        "start": "2027-01-14T10:00",
-        "title": "Bibelandacht am Morgen mit Pfarrer i.R. Johannes Repky",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254338",
-        "start": "2027-01-17T19:00",
-        "title": "Winterkirche-Himmelsleitergottesdienst",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8308302",
-        "start": "2027-01-21T10:00",
-        "title": "Bibelandacht am Morgen mit Diakon Marcus Schirmer",
-        "place": "Evang. Gemeinde St. Jakob-Gemeindesaal",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86199": [
-      {
-        "id": "ev-7983714",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983717",
-        "start": "2026-12-25T16:00",
-        "title": "Gottesdienst mit alkoholfr. Abendmahl",
-        "place": "Hessingkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983743",
-        "start": "2026-12-27T10:00",
-        "title": "Liedergottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983748",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst mit Beichte und Abendmahl",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983753",
-        "start": "2027-01-01T16:00",
-        "title": "Segnen und Salben",
-        "place": "Johanneskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983336",
-        "start": "2027-01-03T10:00",
-        "title": "Predigtgottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983784",
-        "start": "2027-01-06T18:00",
-        "title": "Dreikönigsandacht",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983314",
-        "start": "2027-01-09T16:00",
-        "title": "Gottesdienst mit alkoholfr. Abendmahl",
-        "place": "Hessingkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8265349",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8265371",
-        "start": "2027-01-17T10:00",
-        "title": "Tansaniagottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8265589",
-        "start": "2027-01-17T17:00",
-        "title": "BimBamBino-Gottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
       }
     ],
     "86156": [
-      {
-        "id": "ev-8155871",
-        "start": "2026-12-25T16:00",
-        "title": "Weihnachtsgottesdienst mit Abendmahl",
-        "place": "Universitätsklinikum - Kapelle 1. OG",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8348664",
         "start": "2026-12-26T00:00",
@@ -429,13 +103,6 @@
         "start": "2026-12-27T00:00",
         "title": "kein Gottesdienst in der",
         "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8155872",
-        "start": "2026-12-31T16:00",
-        "title": "Segnungsgottesdienst zum Jahresabschluss",
-        "place": "Universitätsklinikum - Kapelle 1. OG",
         "denomination": "Evangelisch"
       },
       {
@@ -453,13 +120,6 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8327075",
-        "start": "2027-01-03T09:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "St. Thomas - Gemeindezentrum",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-7893398",
         "start": "2027-01-03T10:00",
         "title": "Gottesdienst mit alkoholfr. Abendmahl",
@@ -474,13 +134,6 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8315360",
-        "start": "2027-01-07T19:00",
-        "title": "Meditative Abendandacht",
-        "place": "Universitätsklinikum - Kapelle 1. OG",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-7893399",
         "start": "2027-01-10T10:00",
         "title": "Gottesdienst",
@@ -488,31 +141,10 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8315362",
-        "start": "2027-01-14T19:00",
-        "title": "Meditative Abendandacht",
-        "place": "Universitätsklinikum - Kapelle 1. OG",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8327076",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "St. Thomas - Gemeindezentrum",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-7893400",
         "start": "2027-01-17T18:30",
         "title": "Abendgottesdienst",
         "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8315363",
-        "start": "2027-01-21T19:00",
-        "title": "Meditative Abendandacht",
-        "place": "Universitätsklinikum - Kapelle 1. OG",
         "denomination": "Evangelisch"
       }
     ],
@@ -558,12 +190,151 @@
         "title": "Gottesdienst",
         "place": "St. Petrus",
         "denomination": "Evangelisch"
+      }
+    ],
+    "86199": [
+      {
+        "id": "ev-7983714",
+        "start": "2026-12-25T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8342163",
-        "start": "2027-01-21T15:30",
-        "title": "Gottesdienst im Haus Lechrain",
-        "place": "Haus am Lechrain",
+        "id": "ev-7983743",
+        "start": "2026-12-27T10:00",
+        "title": "Liedergottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983748",
+        "start": "2026-12-31T17:00",
+        "title": "Gottesdienst mit Beichte und Abendmahl",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983336",
+        "start": "2027-01-03T10:00",
+        "title": "Predigtgottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983784",
+        "start": "2027-01-06T18:00",
+        "title": "Dreikönigsandacht",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265349",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265371",
+        "start": "2027-01-17T10:00",
+        "title": "Tansaniagottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265589",
+        "start": "2027-01-17T17:00",
+        "title": "BimBamBino-Gottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86316": [
+      {
+        "id": "ev-8304634",
+        "start": "2026-12-25T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304635",
+        "start": "2026-12-26T10:00",
+        "title": "Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304637",
+        "start": "2026-12-27T10:00",
+        "title": "Sing-Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304640",
+        "start": "2026-12-31T15:30",
+        "title": "Jugendgottesdienst mit Abendmahl",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304642",
+        "start": "2027-01-03T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304644",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304646",
+        "start": "2027-01-17T10:00",
+        "title": "Offener Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86356": [
+      {
+        "id": "ev-8310181",
+        "start": "2026-12-27T19:00",
+        "title": "Weihnachtslieder-Sing-Gottesdienst",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8310180",
+        "start": "2026-12-31T17:00",
+        "title": "Jahresschlussgottesdienst mit Abendmahl und Einzelsegnungsmöglichkeit im Anschluss",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8341568",
+        "start": "2027-01-06T10:00",
+        "title": "Gottesdienst",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8341641",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8341645",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst mit Kindergottesdienst",
+        "place": "Philippuskirche",
         "denomination": "Evangelisch"
       }
     ],
@@ -604,194 +375,27 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8361912",
-        "start": "2027-01-12T10:00",
-        "title": "Gottesdienst",
-        "place": "Betreutes Wohnen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8361932",
-        "start": "2027-01-12T14:30",
-        "title": "Gottesdienst",
-        "place": "Johanniter Quartier Tagespflege",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8081136",
-        "start": "2027-01-13T18:30",
-        "title": "Ökumenisches Friedensgebet",
-        "place": "Gersthofen",
-        "denomination": "Ökumenisch"
-      },
-      {
         "id": "ev-8363255",
         "start": "2027-01-17T10:00",
         "title": "Gottesdienst",
         "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8361860",
-        "start": "2027-01-19T10:45",
-        "title": "Gottesdienst",
-        "place": "AWO-Seniorenheim",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8361880",
-        "start": "2027-01-19T15:30",
-        "title": "Gottesdienst",
-        "place": "Paul-Gerhardt-Haus",
-        "denomination": "Evangelisch"
       }
     ],
-    "86356": [
+    "86666": [],
+    "86152-jakobervorstadt": [
       {
-        "id": "ev-7656673",
+        "id": "ev-7728338",
         "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Emmauskirche",
+        "title": "Gottesdienst am 1. Weihnachtsfeiertag gemeinsam mit der Koreanischen  Evangelischen Gemeinde",
+        "place": "Evang. Kirche St. Jakob",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8295739",
-        "start": "2026-12-25T11:00",
-        "title": "gemeinsamer Gottesdienst zum 1. Weihnachtstag",
-        "place": "Kath. Pfarrkirche, Täfertingen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8348663",
-        "start": "2026-12-25T11:00",
-        "title": "Gottesdienst mit alkoholfr. Abendmahl",
-        "place": "kath. Pfarrkirche Täfertingen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8348664",
-        "start": "2026-12-26T00:00",
-        "title": "kein Gottesdienst in der",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7893397",
-        "start": "2026-12-27T00:00",
-        "title": "kein Gottesdienst in der",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8310181",
-        "start": "2026-12-27T19:00",
-        "title": "Weihnachtslieder-Sing-Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8347435",
-        "start": "2026-12-27T19:00",
-        "title": "gemeinsamer Singgottesdienst in Westheim",
-        "place": "Philippuskirche Westheim",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8310180",
-        "start": "2026-12-31T17:00",
-        "title": "Jahresschlussgottesdienst mit Abendmahl und Einzelsegnungsmöglichkeit im Anschluss",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8348665",
-        "start": "2026-12-31T17:00",
-        "title": "Jahresschlussgottesdienst mit Abendmahl",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8348666",
-        "start": "2027-01-01T00:00",
-        "title": "kein Gottesdienst in der",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7656679",
-        "start": "2027-01-01T16:00",
-        "title": "Neujahrsgottesdienst",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7644012",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7893398",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst mit alkoholfr. Abendmahl",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8348669",
-        "start": "2027-01-06T00:00",
-        "title": "kein Gottesdienst in der",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341568",
-        "start": "2027-01-06T10:00",
-        "title": "Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7644013",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7893399",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341641",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8130775",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341645",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst mit Kindergottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7893400",
-        "start": "2027-01-17T18:30",
-        "title": "Abendgottesdienst",
-        "place": "Erlöserkirche",
+        "id": "ev-8254334",
+        "start": "2027-01-06T18:00",
+        "title": "Salbungsgottesdienst an Epiphanias",
+        "place": "Evang. Kirche St. Jakob",
         "denomination": "Evangelisch"
       }
     ],
@@ -804,41 +408,6 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8295739",
-        "start": "2026-12-25T11:00",
-        "title": "gemeinsamer Gottesdienst zum 1. Weihnachtstag",
-        "place": "Kath. Pfarrkirche, Täfertingen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8348663",
-        "start": "2026-12-25T11:00",
-        "title": "Gottesdienst mit alkoholfr. Abendmahl",
-        "place": "kath. Pfarrkirche Täfertingen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8310181",
-        "start": "2026-12-27T19:00",
-        "title": "Weihnachtslieder-Sing-Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8347435",
-        "start": "2026-12-27T19:00",
-        "title": "gemeinsamer Singgottesdienst in Westheim",
-        "place": "Philippuskirche Westheim",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8310180",
-        "start": "2026-12-31T17:00",
-        "title": "Jahresschlussgottesdienst mit Abendmahl und Einzelsegnungsmöglichkeit im Anschluss",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-7656679",
         "start": "2027-01-01T16:00",
         "title": "Neujahrsgottesdienst",
@@ -853,24 +422,10 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8341568",
-        "start": "2027-01-06T10:00",
-        "title": "Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-7644013",
         "start": "2027-01-10T10:00",
         "title": "Gottesdienst",
         "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341641",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Philippuskirche",
         "denomination": "Evangelisch"
       },
       {
@@ -879,73 +434,7 @@
         "title": "Gottesdienst",
         "place": "Emmauskirche",
         "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341645",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst mit Kindergottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
       }
-    ],
-    "86316": [
-      {
-        "id": "ev-8304634",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304635",
-        "start": "2026-12-26T10:00",
-        "title": "Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304637",
-        "start": "2026-12-27T10:00",
-        "title": "Sing-Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8332841",
-        "start": "2026-12-31T14:30",
-        "title": "Ökumenischer Gottesdienst",
-        "place": "St. Michael, Ottmaring",
-        "denomination": "Ökumenisch"
-      },
-      {
-        "id": "ev-8304640",
-        "start": "2026-12-31T15:30",
-        "title": "Jugendgottesdienst mit Abendmahl",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304642",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304644",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304646",
-        "start": "2027-01-17T10:00",
-        "title": "Offener Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86666": []
+    ]
   }
 }
