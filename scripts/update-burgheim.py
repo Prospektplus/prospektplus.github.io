@@ -35,7 +35,13 @@ async def main():
      data=None
     except Exception: pass
    if data: break
-  if not data: raise RuntimeError("No valid calendar download found")
+  if not data:
+   print("PAGE",page.url,await page.title())
+   for frame in page.frames:
+    print("FRAME",frame.url)
+    print((await frame.locator("body").inner_text())[:2500])
+    print(await frame.locator("a,button,[onclick],svg").evaluate_all("""els=>els.filter(e=>/kalender|calendar|ical|ics|export|download/i.test(e.outerHTML.slice(0,600))).slice(0,50).map(e=>e.outerHTML.slice(0,700))"""))
+   raise RuntimeError("No valid calendar download found")
   cal=Calendar.from_ical(data)
   tz=ZoneInfo("Europe/Berlin")
   events=[]
