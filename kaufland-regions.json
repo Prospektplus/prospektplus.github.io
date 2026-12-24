@@ -11,6 +11,18 @@
       "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_3380_WW53/ar/3380"
     }
   ],
+  "86152-jakobervorstadt": [
+    {
+      "end": "2026-12-24",
+      "start": "2026-12-20",
+      "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D52-P/ar/6150"
+    },
+    {
+      "end": "2026-12-31",
+      "start": "2026-12-29",
+      "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6150_WW53/ar/6150"
+    }
+  ],
   "86153": [
     {
       "end": "2026-12-24",
@@ -83,6 +95,18 @@
       "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_2520_WW53/ar/2520"
     }
   ],
+  "86356-neusaess": [
+    {
+      "end": "2026-12-24",
+      "start": "2026-12-20",
+      "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_2520_D52-P/ar/2520"
+    },
+    {
+      "end": "2026-12-31",
+      "start": "2026-12-29",
+      "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_2520_WW53/ar/2520"
+    }
+  ],
   "86462": [
     {
       "end": "2026-12-24",
@@ -105,30 +129,6 @@
       "end": "2026-12-31",
       "start": "2026-12-29",
       "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_4490_WW53/ar/4490"
-    }
-  ],
-  "86356-neusaess": [
-    {
-      "end": "2026-12-24",
-      "start": "2026-12-20",
-      "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_2520_D52-P/ar/2520"
-    },
-    {
-      "end": "2026-12-31",
-      "start": "2026-12-29",
-      "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_2520_WW53/ar/2520"
-    }
-  ],
-  "86152-jakobervorstadt": [
-    {
-      "end": "2026-12-24",
-      "start": "2026-12-20",
-      "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D52-P/ar/6150"
-    },
-    {
-      "end": "2026-12-31",
-      "start": "2026-12-29",
-      "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6150_WW53/ar/6150"
     }
   ]
 }
