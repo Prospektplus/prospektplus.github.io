@@ -1,1 +1,378 @@
-{"updated":"24.12.2026","live":false,"events":[{"start":"2026-12-24T22:00","title":"Christmette (Chor)","place":"St. Cosmas und Damian"},{"start":"2026-12-25T10:00","title":"Festgottesdienst mit Kindersegnung","place":"St. Ottilia"},{"start":"2026-12-25T10:00","title":"Festgottesdienst mit Kindersegnung","place":"St. Georg"},{"start":"2026-12-25T19:00","title":"Festgottesdienst (Chor)","place":"St. Cosmas und Damian"},{"start":"2026-12-26T08:45","title":"Festgottesdienst zum Patrozinium mit Kindersegnung","place":"St. Stephan"},{"start":"2026-12-26T08:45","title":"Festgottesdienst mit Kindersegnung","place":"Mariä Himmelfahrt"},{"start":"2026-12-26T10:00","title":"Festgottesdienst mit Kindersegnung","place":"St. Johannes Baptist"},{"start":"2026-12-26T10:00","title":"Festgottesdienst mit Kindersegnung","place":"St. Cosmas und Damian"},{"start":"2026-12-27T08:45","title":"Pfarrgottesdienst","place":"St. Johannes Baptist"},{"start":"2026-12-27T08:45","title":"Pfarrgottesdienst","place":"St. Georg"},{"start":"2026-12-27T10:00","title":"Festgottesdienst zum Patrozinium in Eschling","place":"St. Ottilia"},{"start":"2026-12-27T10:00","title":"Pfarrgottesdienst","place":"St. Cosmas und Damian"},{"start":"2026-12-29T18:30","title":"Abendmesse","place":"St. Georg"},{"start":"2026-12-30T08:00","title":"Heilige Messe","place":"St. Cosmas und Damian"},{"start":"2026-12-30T18:30","title":"Abendmesse","place":"St. Johannes Baptist"},{"start":"2026-12-31T16:30","title":"Rosenkranz","place":"St. Cosmas und Damian"},{"start":"2026-12-31T17:00","title":"Festgottesdienst zum Jahresschluss","place":"St. Cosmas und Damian"},{"start":"2027-01-01T17:30","title":"Rosenkranz","place":"St. Cosmas und Damian"},{"start":"2027-01-01T18:00","title":"Festgottesdienst mit Aussendung aller Sternsinger","place":"St. Cosmas und Damian"},{"start":"2027-01-02T08:00","title":"Herz-Mariä-Messe","place":"St. Cosmas und Damian"},{"start":"2027-01-02T18:00","title":"Vorabendmesse","place":"St. Ottilia"},{"start":"2027-01-02T18:00","title":"Vorabendmesse","place":"Mariä Himmelfahrt"},{"start":"2027-01-03T08:45","title":"Pfarrgottesdienst","place":"St. Johannes Baptist"},{"start":"2027-01-03T08:45","title":"Pfarrgottesdienst","place":"St. Georg"},{"start":"2027-01-03T10:00","title":"Pfarrgottesdienst","place":"St. Cosmas und Damian"},{"start":"2027-01-03T10:00","title":"Pfarrgottesdienst","place":"St. Stephan"}]}
+{
+  "updated": "24.12.2026 21:56",
+  "live": true,
+  "events": [
+    {
+      "id": "dfappointment-2018783@www2.bistum-augsburg.de",
+      "start": "2026-12-24T14:00",
+      "title": "Andacht (Schloß Straß)",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2018788@www2.bistum-augsburg.de",
+      "start": "2026-12-24T16:30",
+      "title": "Kindermette",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2018573@www2.bistum-augsburg.de",
+      "start": "2026-12-24T16:30",
+      "title": "Kindermette",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018633@www2.bistum-augsburg.de",
+      "start": "2026-12-24T19:00",
+      "title": "Christmette",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2018865@www2.bistum-augsburg.de",
+      "start": "2026-12-24T19:00",
+      "title": "Christmette",
+      "place": "St. Johannes Baptist"
+    },
+    {
+      "id": "dfappointment-2018784@www2.bistum-augsburg.de",
+      "start": "2026-12-24T20:30",
+      "title": "Christmette",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2018925@www2.bistum-augsburg.de",
+      "start": "2026-12-24T20:30",
+      "title": "Christmette",
+      "place": "St. Stephan"
+    },
+    {
+      "id": "dfappointment-2018598@www2.bistum-augsburg.de",
+      "start": "2026-12-24T22:00",
+      "title": "Christmette (Chor)",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018923@www2.bistum-augsburg.de",
+      "start": "2026-12-25T10:00",
+      "title": "Festgottesdienst mit Kindersegnung",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2018601@www2.bistum-augsburg.de",
+      "start": "2026-12-25T10:00",
+      "title": "Festgottesdienst mit Kindersegnung",
+      "place": "St. Ottilia"
+    },
+    {
+      "id": "dfappointment-2018599@www2.bistum-augsburg.de",
+      "start": "2026-12-25T19:00",
+      "title": "Festgottesdienst (Chor)",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018668@www2.bistum-augsburg.de",
+      "start": "2026-12-26T08:45",
+      "title": "Festgottesdienst mit Kindersegnung",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2018665@www2.bistum-augsburg.de",
+      "start": "2026-12-26T08:45",
+      "title": "Festgottesdienst zum Patrozinium \"St. Stephanus\" mit Kindersegnung",
+      "place": "St. Stephan"
+    },
+    {
+      "id": "dfappointment-2018785@www2.bistum-augsburg.de",
+      "start": "2026-12-26T10:00",
+      "title": "Festgottesdienst mit Kindersegnung",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018635@www2.bistum-augsburg.de",
+      "start": "2026-12-26T10:00",
+      "title": "Festgottesdienst mit Kindersegnung",
+      "place": "St. Johannes Baptist"
+    },
+    {
+      "id": "dfappointment-2018638@www2.bistum-augsburg.de",
+      "start": "2026-12-27T08:45",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2018636@www2.bistum-augsburg.de",
+      "start": "2026-12-27T08:45",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Johannes Baptist"
+    },
+    {
+      "id": "dfappointment-2018807@www2.bistum-augsburg.de",
+      "start": "2026-12-27T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018629@www2.bistum-augsburg.de",
+      "start": "2026-12-27T10:00",
+      "title": "Festgottesdienst zum Patrozinium \"St. Johannes der Evangelist\" in Eschling mit Segnung und Austeilung des Johannisweins",
+      "place": "St. Ottilia"
+    },
+    {
+      "id": "dfappointment-2018639@www2.bistum-augsburg.de",
+      "start": "2026-12-29T18:30",
+      "title": "Abendmesse",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2018808@www2.bistum-augsburg.de",
+      "start": "2026-12-30T08:00",
+      "title": "Heilige Messe",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018637@www2.bistum-augsburg.de",
+      "start": "2026-12-30T18:30",
+      "title": "Abendmesse",
+      "place": "St. Johannes Baptist"
+    },
+    {
+      "id": "dfappointment-2018809@www2.bistum-augsburg.de",
+      "start": "2026-12-31T16:30",
+      "title": "Rosenkranz",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018810@www2.bistum-augsburg.de",
+      "start": "2026-12-31T17:00",
+      "title": "Festgottesdienst der Pfarreiengemeinschaft zum Jahresschluss für die Wohltäter der Pfarreien mit anschl. Aussetzung des Allerheiligsten, Segen und Te deum",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018811@www2.bistum-augsburg.de",
+      "start": "2027-01-01T17:30",
+      "title": "Rosenkranz",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2018812@www2.bistum-augsburg.de",
+      "start": "2027-01-01T18:00",
+      "title": "Festgottesdienst mit Aussendung aller Sternsinger der Pfarreiengemeinschaft (Chor)",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2036501@www2.bistum-augsburg.de",
+      "start": "2027-01-02T08:00",
+      "title": "Herz-Mariä-Messe",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2036408@www2.bistum-augsburg.de",
+      "start": "2027-01-02T18:00",
+      "title": "Vorabendmesse",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2036407@www2.bistum-augsburg.de",
+      "start": "2027-01-02T18:00",
+      "title": "Vorabendmesse",
+      "place": "St. Ottilia"
+    },
+    {
+      "id": "dfappointment-2038198@www2.bistum-augsburg.de",
+      "start": "2027-01-03T08:45",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2038195@www2.bistum-augsburg.de",
+      "start": "2027-01-03T08:45",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Johannes Baptist"
+    },
+    {
+      "id": "dfappointment-2038172@www2.bistum-augsburg.de",
+      "start": "2027-01-03T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2038201@www2.bistum-augsburg.de",
+      "start": "2027-01-03T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Stephan"
+    },
+    {
+      "id": "dfappointment-2038206@www2.bistum-augsburg.de",
+      "start": "2027-01-05T10:00",
+      "title": "Heilige Messe (Schloß Straß)",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2038197@www2.bistum-augsburg.de",
+      "start": "2027-01-05T18:00",
+      "title": "Vorabendfestgottesdienst mit den Sternsingern und Segnung der Drei-Königs-Gaben",
+      "place": "St. Johannes Baptist"
+    },
+    {
+      "id": "dfappointment-2038202@www2.bistum-augsburg.de",
+      "start": "2027-01-05T18:00",
+      "title": "Vorabendfestgottesdienst mit den Sternsingern und Segnung der Drei-Königs-Gaben",
+      "place": "St. Stephan"
+    },
+    {
+      "id": "dfappointment-2038200@www2.bistum-augsburg.de",
+      "start": "2027-01-06T08:45",
+      "title": "Festgottesdienst  mit den Sternsingern und Segnung der Drei-Königs-Gaben",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2038194@www2.bistum-augsburg.de",
+      "start": "2027-01-06T08:45",
+      "title": "Festgottesdienst  mit den Sternsingern und Segnung der Drei-Königs-Gaben",
+      "place": "St. Ottilia"
+    },
+    {
+      "id": "dfappointment-2038208@www2.bistum-augsburg.de",
+      "start": "2027-01-06T10:00",
+      "title": "Festgottesdienst  mit den Sternsingern und Segnung der Drei-Königs-Gaben",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2038173@www2.bistum-augsburg.de",
+      "start": "2027-01-06T10:00",
+      "title": "Festgottesdienst (Chor) mit den Sternsingern und Segnung der Drei-Königs-Gaben",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2038204@www2.bistum-augsburg.de",
+      "start": "2027-01-07T18:00",
+      "title": "Andacht (Hl. Stunde)",
+      "place": "St. Stephan"
+    },
+    {
+      "id": "dfappointment-2038205@www2.bistum-augsburg.de",
+      "start": "2027-01-07T18:30",
+      "title": "Abendmesse",
+      "place": "St. Stephan"
+    },
+    {
+      "id": "dfappointment-2038174@www2.bistum-augsburg.de",
+      "start": "2027-01-08T00:00",
+      "title": "Krankenkommunion",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2038175@www2.bistum-augsburg.de",
+      "start": "2027-01-08T19:00",
+      "title": "Gottesdienst für Trauernde Angehörige",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2040056@www2.bistum-augsburg.de",
+      "start": "2027-01-09T18:00",
+      "title": "Vorabendmesse",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2039441@www2.bistum-augsburg.de",
+      "start": "2027-01-10T08:45",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2039409@www2.bistum-augsburg.de",
+      "start": "2027-01-10T08:45",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Stephan"
+    },
+    {
+      "id": "dfappointment-2039412@www2.bistum-augsburg.de",
+      "start": "2027-01-10T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2039413@www2.bistum-augsburg.de",
+      "start": "2027-01-10T10:00",
+      "title": "KikiGo (Wort-Gottes-Feier für Kindergartenkinder und Schüler bis zur 2. Klasse) im Pfarrzentrum",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2039439@www2.bistum-augsburg.de",
+      "start": "2027-01-10T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Johannes Baptist"
+    },
+    {
+      "id": "dfappointment-2039435@www2.bistum-augsburg.de",
+      "start": "2027-01-10T14:00",
+      "title": "Aussetzung zur Ewigen Anbetung, anschl. Betstunde",
+      "place": "St. Ottilia"
+    },
+    {
+      "id": "dfappointment-2039436@www2.bistum-augsburg.de",
+      "start": "2027-01-10T15:30",
+      "title": "Rosenkranz",
+      "place": "St. Ottilia"
+    },
+    {
+      "id": "dfappointment-2039437@www2.bistum-augsburg.de",
+      "start": "2027-01-10T16:00",
+      "title": "Heilige Messe in den Anliegen der Pfarrgemeinde, anschl. Schlusssegen mit dem Allerheiligsten und Te deum",
+      "place": "St. Ottilia"
+    },
+    {
+      "id": "dfappointment-2039442@www2.bistum-augsburg.de",
+      "start": "2027-01-12T18:30",
+      "title": "Abendmesse",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2039432@www2.bistum-augsburg.de",
+      "start": "2027-01-13T08:00",
+      "title": "Heilige Messe",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2039440@www2.bistum-augsburg.de",
+      "start": "2027-01-13T18:30",
+      "title": "Abendmesse",
+      "place": "St. Johannes Baptist"
+    },
+    {
+      "id": "dfappointment-2039411@www2.bistum-augsburg.de",
+      "start": "2027-01-14T18:30",
+      "title": "Abendmesse",
+      "place": "Mariä Himmelfahrt"
+    },
+    {
+      "id": "dfappointment-2039410@www2.bistum-augsburg.de",
+      "start": "2027-01-14T18:30",
+      "title": "Abendmesse",
+      "place": "St. Stephan"
+    },
+    {
+      "id": "dfappointment-2039433@www2.bistum-augsburg.de",
+      "start": "2027-01-15T18:00",
+      "title": "Rosenkranz und Beichtgelegenheit",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2039434@www2.bistum-augsburg.de",
+      "start": "2027-01-15T18:30",
+      "title": "Jugendgottesdienst mitgestaltet von den Firmlingen",
+      "place": "St. Cosmas und Damian"
+    },
+    {
+      "id": "dfappointment-2039408@www2.bistum-augsburg.de",
+      "start": "2027-01-16T18:00",
+      "title": "Vorabendmesse",
+      "place": "St. Georg"
+    },
+    {
+      "id": "dfappointment-2039438@www2.bistum-augsburg.de",
+      "start": "2027-01-16T18:00",
+      "title": "Vorabendmesse",
+      "place": "St. Ottilia"
+    }
+  ]
+}
