@@ -1,31 +1,12 @@
-name: PromiPlus news
+name: PromiPlus (deaktiviert)
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - scripts/update-promiplus.py
-      - .github/workflows/promiplus.yml
-  schedule:
-    - cron: '0 6,18 * * *'
-      timezone: 'Europe/Berlin'
-permissions:
-  contents: write
-concurrency:
-  group: promiplus-news
+    inputs:
+      confirmation:
+        description: Deaktivierter Feed
+        required: false
 jobs:
-  refresh:
+  disabled:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 scripts/update-promiplus.py
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ ! -f promiplus-news.json ]; then exit 0; fi
-          git add promiplus-news.json
-          git diff --cached --quiet || git commit -m "Refresh PromiPlus news"
-          for attempt in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
-            sleep 5
-          done
-          exit 1
+      - run: echo 'Feed deaktiviert'
