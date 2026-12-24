@@ -1,5 +1,5 @@
 {
-  "updated": "24.12.2026 22:16",
+  "updated": "24.12.2026 22:29",
   "live": true,
   "regions": {
     "86150": [
@@ -87,6 +87,80 @@
         "start": "2027-01-17T11:00",
         "title": "Gottesdienst",
         "place": "Heilig Kreuz Kirche",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86152-jakobervorstadt": [
+      {
+        "id": "ev-7728338",
+        "start": "2026-12-25T10:00",
+        "title": "Gottesdienst am 1. Weihnachtsfeiertag gemeinsam mit der Koreanischen  Evangelischen Gemeinde",
+        "place": "Evang. Kirche St. Jakob",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8254334",
+        "start": "2027-01-06T18:00",
+        "title": "Salbungsgottesdienst an Epiphanias",
+        "place": "Evang. Kirche St. Jakob",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86199": [
+      {
+        "id": "ev-7983714",
+        "start": "2026-12-25T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983743",
+        "start": "2026-12-27T10:00",
+        "title": "Liedergottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983748",
+        "start": "2026-12-31T17:00",
+        "title": "Gottesdienst mit Beichte und Abendmahl",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983336",
+        "start": "2027-01-03T10:00",
+        "title": "Predigtgottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983784",
+        "start": "2027-01-06T18:00",
+        "title": "Dreikönigsandacht",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265349",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265371",
+        "start": "2027-01-17T10:00",
+        "title": "Tansaniagottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265589",
+        "start": "2027-01-17T17:00",
+        "title": "BimBamBino-Gottesdienst",
+        "place": "Dreifaltigkeitskirche",
         "denomination": "Evangelisch"
       }
     ],
@@ -192,61 +266,121 @@
         "denomination": "Evangelisch"
       }
     ],
-    "86199": [
+    "86462": [
       {
-        "id": "ev-7983714",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Dreifaltigkeitskirche",
+        "id": "ev-8363240",
+        "start": "2026-12-25T17:00",
+        "title": "Weihnachtliche Gedanken mit Orgelmusik",
+        "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-7983743",
+        "id": "ev-8363242",
         "start": "2026-12-27T10:00",
-        "title": "Liedergottesdienst",
-        "place": "Dreifaltigkeitskirche",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-7983748",
+        "id": "ev-8363243",
         "start": "2026-12-31T17:00",
-        "title": "Gottesdienst mit Beichte und Abendmahl",
-        "place": "Dreifaltigkeitskirche",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-7983336",
+        "id": "ev-8363245",
         "start": "2027-01-03T10:00",
-        "title": "Predigtgottesdienst",
-        "place": "Dreifaltigkeitskirche",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-7983784",
-        "start": "2027-01-06T18:00",
-        "title": "Dreikönigsandacht",
-        "place": "Dreifaltigkeitskirche",
+        "id": "ev-8363254",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8265349",
+        "id": "ev-8363255",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86356": [
+      {
+        "id": "ev-8310181",
+        "start": "2026-12-27T19:00",
+        "title": "Weihnachtslieder-Sing-Gottesdienst",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8310180",
+        "start": "2026-12-31T17:00",
+        "title": "Jahresschlussgottesdienst mit Abendmahl und Einzelsegnungsmöglichkeit im Anschluss",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8341568",
+        "start": "2027-01-06T10:00",
+        "title": "Gottesdienst",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8341641",
         "start": "2027-01-10T10:00",
         "title": "Gottesdienst mit Abendmahl",
-        "place": "Dreifaltigkeitskirche",
+        "place": "Philippuskirche",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8265371",
+        "id": "ev-8341645",
         "start": "2027-01-17T10:00",
-        "title": "Tansaniagottesdienst",
-        "place": "Dreifaltigkeitskirche",
+        "title": "Gottesdienst mit Kindergottesdienst",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86356-neusaess": [
+      {
+        "id": "ev-7656673",
+        "start": "2026-12-25T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Emmauskirche",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8265589",
-        "start": "2027-01-17T17:00",
-        "title": "BimBamBino-Gottesdienst",
-        "place": "Dreifaltigkeitskirche",
+        "id": "ev-7656679",
+        "start": "2027-01-01T16:00",
+        "title": "Neujahrsgottesdienst",
+        "place": "Emmauskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7644012",
+        "start": "2027-01-03T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Emmauskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7644013",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst",
+        "place": "Emmauskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8130775",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "Emmauskirche",
         "denomination": "Evangelisch"
       }
     ],
@@ -301,140 +435,6 @@
         "denomination": "Evangelisch"
       }
     ],
-    "86356": [
-      {
-        "id": "ev-8310181",
-        "start": "2026-12-27T19:00",
-        "title": "Weihnachtslieder-Sing-Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8310180",
-        "start": "2026-12-31T17:00",
-        "title": "Jahresschlussgottesdienst mit Abendmahl und Einzelsegnungsmöglichkeit im Anschluss",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341568",
-        "start": "2027-01-06T10:00",
-        "title": "Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341641",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341645",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst mit Kindergottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86462": [
-      {
-        "id": "ev-8363240",
-        "start": "2026-12-25T17:00",
-        "title": "Weihnachtliche Gedanken mit Orgelmusik",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363242",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363243",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363245",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363254",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363255",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86666": [],
-    "86152-jakobervorstadt": [
-      {
-        "id": "ev-7728338",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst am 1. Weihnachtsfeiertag gemeinsam mit der Koreanischen  Evangelischen Gemeinde",
-        "place": "Evang. Kirche St. Jakob",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8254334",
-        "start": "2027-01-06T18:00",
-        "title": "Salbungsgottesdienst an Epiphanias",
-        "place": "Evang. Kirche St. Jakob",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86356-neusaess": [
-      {
-        "id": "ev-7656673",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7656679",
-        "start": "2027-01-01T16:00",
-        "title": "Neujahrsgottesdienst",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7644012",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7644013",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8130775",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      }
-    ]
+    "86666": []
   }
 }
