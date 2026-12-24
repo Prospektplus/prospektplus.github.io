@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.request import urlopen, Request
 from icalendar import Calendar
 
-URL = "https://www2.bistum-augsburg.de/vList/search-appointment4506?filter_parish%5B0%5D=1801330&filter_parish%5B1%5D=1801210"
+URL = "https://www2.bistum-augsburg.de/vList/search-appointment4506?filter_parish%5B0%5D=1801210"
 tz = ZoneInfo("Europe/Berlin")
 with urlopen(Request(URL, headers={"Accept":"text/calendar, */*;q=0.1","User-Agent":"ProspektPlus calendar subscription"}), timeout=45) as response:
     print("HTTP", response.status, response.headers.get("Content-Type"))
