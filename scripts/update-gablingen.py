@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.request import urlopen, Request
 from icalendar import Calendar
 
-URL = "https://bistum-augsburg-portal.de/vList/search-appointment4711?filter_parish%5B0%5D=1801010&filter_parish%5B1%5D=1801210&filter_parish%5B2%5D=1801330&filter_parish%5B3%5D=1801370&filter_parish%5B4%5D=1801490"
+URL = "https://www2.bistum-augsburg.de/vList/search-appointment4506?filter_parish%5B0%5D=1801330"
 tz = ZoneInfo("Europe/Berlin")
 with urlopen(Request(URL, headers={"Accept":"text/calendar, */*;q=0.1","User-Agent":"ProspektPlus calendar subscription"}), timeout=45) as response:
     print("HTTP", response.status, response.headers.get("Content-Type"))
@@ -26,6 +26,7 @@ for e in cal.walk("VEVENT"):
     if not isinstance(dt,datetime): continue
     dt = dt.astimezone(tz) if dt.tzinfo else dt.replace(tzinfo=tz)
     place = str(e.get("LOCATION","")).split(",")[0].strip()
+    print("Calendar location:",place)
     if dt.date()<now.date() or not any(place==c or place.startswith(c+" ") for c in churches): continue
     place = "St. Martin Gablingen" if place.startswith("St. Martin") else "St. Georg Lützelburg"
     events[uid] = dict(id=uid,start=dt.strftime("%Y-%m-%dT%H:%M"),title=str(e.get("SUMMARY","Gottesdienst")).splitlines()[0],place=place)
