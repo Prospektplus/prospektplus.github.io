@@ -1,0 +1,156 @@
+{
+  "updated": "24.12.2026 22:48",
+  "live": true,
+  "events": [
+    {
+      "id": "dfappointment-1995003@www2.bistum-augsburg.de",
+      "start": "2026-12-24T16:00",
+      "title": "Kindermette",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-1995004@www2.bistum-augsburg.de",
+      "start": "2026-12-24T18:00",
+      "title": "Christmette",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-1995005@www2.bistum-augsburg.de",
+      "start": "2026-12-25T10:00",
+      "title": "Festgottesdienst Musik. Gestaltung: Pastoralmesse von K. Kempter mit Chor, Solisten, Streichquartett und Bläser",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-1995006@www2.bistum-augsburg.de",
+      "start": "2026-12-27T09:45",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-1995007@www2.bistum-augsburg.de",
+      "start": "2026-12-29T18:30",
+      "title": "Rosenkranz",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-1995008@www2.bistum-augsburg.de",
+      "start": "2026-12-29T19:00",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-1995009@www2.bistum-augsburg.de",
+      "start": "2026-12-31T16:00",
+      "title": "Jahresschlussandacht",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-1995010@www2.bistum-augsburg.de",
+      "start": "2027-01-01T10:00",
+      "title": "Hochfest der Gottesmutter Maria",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005522@www2.bistum-augsburg.de",
+      "start": "2027-01-02T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005523@www2.bistum-augsburg.de",
+      "start": "2027-01-05T18:30",
+      "title": "Rosenkranz",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005524@www2.bistum-augsburg.de",
+      "start": "2027-01-05T19:00",
+      "title": "Festgottesdienst mit Dreikönigsweihe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005525@www2.bistum-augsburg.de",
+      "start": "2027-01-08T08:00",
+      "title": "Laudes mit Heiliger Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005526@www2.bistum-augsburg.de",
+      "start": "2027-01-08T19:00",
+      "title": "Bibelteilen im Pfarrheim Gablingen/Obergemach",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005527@www2.bistum-augsburg.de",
+      "start": "2027-01-10T08:30",
+      "title": "Pfarrgottesdienst (für die Lebenden und Verstorbenen der Pfarrei), anschließend Konvent der Marianischen Männerkongregation",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005528@www2.bistum-augsburg.de",
+      "start": "2027-01-12T18:30",
+      "title": "Rosenkranz",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005529@www2.bistum-augsburg.de",
+      "start": "2027-01-12T19:00",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2005532@www2.bistum-augsburg.de",
+      "start": "2027-01-15T08:00",
+      "title": "Laudes mit Heiliger Messe anschließend Frauen- und Seniorenfrühstück",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2015001@www2.bistum-augsburg.de",
+      "start": "2027-01-16T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2015002@www2.bistum-augsburg.de",
+      "start": "2027-01-19T18:30",
+      "title": "Rosenkranz",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2015003@www2.bistum-augsburg.de",
+      "start": "2027-01-19T19:00",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2015004@www2.bistum-augsburg.de",
+      "start": "2027-01-22T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2031589@www2.bistum-augsburg.de",
+      "start": "2027-01-24T09:45",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2031590@www2.bistum-augsburg.de",
+      "start": "2027-01-26T18:30",
+      "title": "Rosenkranz",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2031591@www2.bistum-augsburg.de",
+      "start": "2027-01-26T19:00",
+      "title": "Heilige Messe",
+      "place": "St. Martin Gablingen"
+    },
+    {
+      "id": "dfappointment-2031592@www2.bistum-augsburg.de",
+      "start": "2027-01-29T08:00",
+      "title": "Laudes mit Heiliger Messe",
+      "place": "St. Martin Gablingen"
+    }
+  ]
+}
