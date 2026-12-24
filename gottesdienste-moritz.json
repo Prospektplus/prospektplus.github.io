@@ -1,5 +1,5 @@
 {
-  "updated": "24.12.2026 22:10",
+  "updated": "24.12.2026 22:20",
   "live": true,
   "events": [
     {
@@ -13,13 +13,13 @@
       "id": "moritz-2026-12-24T13:30",
       "start": "2026-12-24T13:30",
       "title": "St.Anna, ökumenische Andacht zum Beginn",
-      "place": "St. Moritz",
-      "denomination": "Katholisch"
+      "place": "St. Anna",
+      "denomination": "Ökumenisch"
     },
     {
       "id": "moritz-2026-12-24T17:00",
       "start": "2026-12-24T17:00",
-      "title": "Christmette; Sonja Drexler, Harfe und",
+      "title": "Christmette",
       "place": "St. Moritz",
       "denomination": "Katholisch"
     },
@@ -33,7 +33,7 @@
     {
       "id": "moritz-2026-12-25T18:00",
       "start": "2026-12-25T18:00",
-      "title": "Festgottesdienst:",
+      "title": "Festgottesdienst",
       "place": "St. Moritz",
       "denomination": "Katholisch"
     },
@@ -105,7 +105,7 @@
       "start": "2026-12-31T17:00",
       "title": "Ökumenische Jahresschlussandacht",
       "place": "St. Moritz",
-      "denomination": "Katholisch"
+      "denomination": "Ökumenisch"
     },
     {
       "id": "moritz-2027-01-01T18:00",
