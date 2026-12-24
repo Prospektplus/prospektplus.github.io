@@ -1,3 +1,4 @@
+import time, urllib.error
 import json, datetime as dt, urllib.request, urllib.parse, xml.etree.ElementTree as ET, re
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -18,7 +19,13 @@ for category,topic in categories.items():
         else: query=f"{topic} site:{domain} when:2d"
         url="https://news.google.com/rss/search?"+urllib.parse.urlencode({"q":query,"hl":"de","gl":"DE","ceid":"DE:de"})
         try:
-            with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=20) as res: root=ET.fromstring(res.read())
+            for attempt in range(2):
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=15) as res: root=ET.fromstring(res.read())
+                    break
+                except (urllib.error.URLError, TimeoutError):
+                    if attempt: raise
+                    time.sleep(3)
             success+=1
         except Exception as exc:
             print(source,category,exc); continue
@@ -42,12 +49,16 @@ for category,topic in categories.items():
             if key in items:
                 if category not in items[key]["categories"]: items[key]["categories"].append(category)
             else: items[key]={"title":title,"source":source,"url":link,"date":date.isoformat(),"categories":[category]}
-if not success or not items: raise SystemExit("No fresh news; preserving previous feed")
+if not success or not items:
+    if old:
+        print("::warning::News provider unavailable or empty; preserving previous feed and timestamp")
+        raise SystemExit(0)
+    raise SystemExit("No fresh news and no previous feed available")
 for e in old:
     try:
         if dt.datetime.fromisoformat(e["date"])>=now-dt.timedelta(days=2):
             key=(e["source"],re.sub(r"\W+"," ",e["title"].casefold()).strip())
-            e["categories"]=[c for c in e["categories"] if c!="Bayern"]
+            e["categories"]=[c for c in e["categories"] if c!="Bayern" or not any("Bayern" in v["categories"] for v in items.values())]
             if e["categories"]: items.setdefault(key,e)
     except Exception: pass
 regional=sorted((e for e in items.values() if "Bayern" in e["categories"]),key=lambda e:e["date"],reverse=True)[:60]
