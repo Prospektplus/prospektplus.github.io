@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from playwright.async_api import async_playwright
 from icalendar import Calendar
-URL="https://www2.bistum-augsburg.de/vList/search-appointment4506?filter_parish%5B0%5D=8101110&filter_parish%5B1%5D=8101119&filter_parish%5B2%5D=8101270&filter_parish%5B3%5D=8101330&filter_parish%5B4%5D=8101470&filter_parish%5B5%5D=8101630&filter_parish%5B6%5D=8101119"
+URL="https://bistum-augsburg-portal.de/gottesdienste?filter_full_text=&filter_location=86666+Burgheim%2C+Deutschland&filter_radius=5&filter_date_till="
 async def main():
  async with async_playwright() as p:
   browser=await p.chromium.launch()
