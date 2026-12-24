@@ -4,12 +4,13 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from playwright.async_api import async_playwright
 from icalendar import Calendar
-URL="https://bistum-augsburg.de/Pfarreiengemeinschaften/Burgheim/Gottesdienste2"
+URL="https://www2.bistum-augsburg.de/vList/search-appointment4506?filter_parish%5B0%5D=8101110&filter_parish%5B1%5D=8101119&filter_parish%5B2%5D=8101270&filter_parish%5B3%5D=8101330&filter_parish%5B4%5D=8101470&filter_parish%5B5%5D=8101630&filter_parish%5B6%5D=8101119"
 async def main():
  async with async_playwright() as p:
   browser=await p.chromium.launch()
   page=await browser.new_page(accept_downloads=True)
-  await page.goto(URL,wait_until="domcontentloaded",timeout=60000)
+  response=await page.goto(URL,wait_until="domcontentloaded",timeout=60000)
+  print("HTTP",response.status if response else "unknown")
   await page.wait_for_timeout(3000)
   candidates=page.locator('a,button,input[type=button]').filter(has_not_text=re.compile(r'^$'))
   selectors=['a[href*="ics" i]','a[href*="ical" i]','[title*="Kalender" i]','[title*="iCal" i]','[aria-label*="Kalender" i]','[class*="calendar-plus" i]','[class*="calendar-o" i]','[class*="calendar" i] a']
