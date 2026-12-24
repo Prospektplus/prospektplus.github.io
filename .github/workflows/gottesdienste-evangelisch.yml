@@ -1,0 +1,29 @@
+name: Gottesdienste Evangelisch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gottesdienste-evangelisch.yml'
+      - 'scripts/update-evangelische-services.py'
+  schedule:
+    - cron: '0 5 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: evangelisch-calendar
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/update-evangelische-services.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gottesdienste-evangelisch.json
+          git diff --cached --quiet || (git commit -m "Update Evangelisch church calendar" && git push)
