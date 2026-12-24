@@ -49,17 +49,9 @@ try:
     for key,slugs in candidates.items():
         preferred=["op-mp","op","vop"][wanted[key]]
         ordered=sorted(slugs,key=lambda slug:(not slug.endswith("-"+preferred),slug))
-        for slug in ordered:
-            try:
-                url="https://prospekt.aldi-sued.de/"+slug+"/spreads.json"
-                with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=10) as response:
-                    data=json.loads(response.read(12000000))
-                if not isinstance(data,(dict,list)) or not data:
-                    continue
-                weeks[key]="https://prospekt.aldi-sued.de/"+slug+"/page/1"
-                break
-            except Exception as e:
-                print("ALDI validation",slug,e)
+        # Official overview is authoritative; viewer internals may change.
+        weeks[key]="https://prospekt.aldi-sued.de/"+ordered[0]
+
 except Exception as e:
     print("ALDI overview",e)
 aldi_path.write_text(json.dumps({"weeks":weeks},indent=2)+"\n")
