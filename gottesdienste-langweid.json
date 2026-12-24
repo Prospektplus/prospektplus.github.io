@@ -1,0 +1,186 @@
+{
+  "updated": "24.12.2026 22:53",
+  "live": true,
+  "events": [
+    {
+      "id": "dfappointment-1995039@www2.bistum-augsburg.de",
+      "start": "2026-12-24T10:30",
+      "title": "Heilige Messe im Lechauenhof in Langweid",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995041@www2.bistum-augsburg.de",
+      "start": "2026-12-24T16:00",
+      "title": "Kindermette",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995042@www2.bistum-augsburg.de",
+      "start": "2026-12-24T22:00",
+      "title": "Christmette",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995043@www2.bistum-augsburg.de",
+      "start": "2026-12-26T10:00",
+      "title": "Festgottesdienst",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995044@www2.bistum-augsburg.de",
+      "start": "2026-12-27T17:00",
+      "title": "Heilige Messe im Pfarrheim Langweid mit Johannis-Wein Segnung und anschl. Verkostung   Musik. Gest.: Edenberger Musikanten",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995045@www2.bistum-augsburg.de",
+      "start": "2026-12-29T06:00",
+      "title": "Laudes (kirchliches Morgengebet)",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995040@www2.bistum-augsburg.de",
+      "start": "2026-12-29T17:30",
+      "title": "Rosenkranz",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995046@www2.bistum-augsburg.de",
+      "start": "2026-12-29T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995047@www2.bistum-augsburg.de",
+      "start": "2026-12-31T16:00",
+      "title": "Jahresschlussandacht mit festlicher musikalischer Gestaltung",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-1995048@www2.bistum-augsburg.de",
+      "start": "2027-01-01T18:00",
+      "title": "Hochfest der Gottesmutter Maria",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005533@www2.bistum-augsburg.de",
+      "start": "2027-01-03T11:00",
+      "title": "Heilige Messe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005534@www2.bistum-augsburg.de",
+      "start": "2027-01-05T06:00",
+      "title": "Laudes (kirchliches Morgengebet)",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005535@www2.bistum-augsburg.de",
+      "start": "2027-01-05T17:30",
+      "title": "Rosenkranz",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005536@www2.bistum-augsburg.de",
+      "start": "2027-01-05T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005530@www2.bistum-augsburg.de",
+      "start": "2027-01-06T10:00",
+      "title": "Festgottesdienst mit Dreikönigsweihe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005531@www2.bistum-augsburg.de",
+      "start": "2027-01-07T17:30",
+      "title": "Rosenkranz um geistliche Berufe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005537@www2.bistum-augsburg.de",
+      "start": "2027-01-09T17:30",
+      "title": "Rosenkranz",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005538@www2.bistum-augsburg.de",
+      "start": "2027-01-09T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005571@www2.bistum-augsburg.de",
+      "start": "2027-01-12T06:00",
+      "title": "Laudes (kirchliches Morgengebet)",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005572@www2.bistum-augsburg.de",
+      "start": "2027-01-12T17:30",
+      "title": "Rosenkranz",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2005573@www2.bistum-augsburg.de",
+      "start": "2027-01-12T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2015005@www2.bistum-augsburg.de",
+      "start": "2027-01-17T11:00",
+      "title": "Pfarrgottesdienst (für die Lebenden und Verstorbenen der Pfarrei)",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2015006@www2.bistum-augsburg.de",
+      "start": "2027-01-19T06:00",
+      "title": "Laudes (kirchliches Morgengebet)",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2015037@www2.bistum-augsburg.de",
+      "start": "2027-01-19T17:30",
+      "title": "Rosenkranz",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2015038@www2.bistum-augsburg.de",
+      "start": "2027-01-19T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2031593@www2.bistum-augsburg.de",
+      "start": "2027-01-23T17:30",
+      "title": "Rosenkranz",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2031594@www2.bistum-augsburg.de",
+      "start": "2027-01-23T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2031595@www2.bistum-augsburg.de",
+      "start": "2027-01-26T06:00",
+      "title": "Laudes (kirchliches Morgengebet)",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2031596@www2.bistum-augsburg.de",
+      "start": "2027-01-26T17:30",
+      "title": "Rosenkranz",
+      "place": "St. Vitus"
+    },
+    {
+      "id": "dfappointment-2031597@www2.bistum-augsburg.de",
+      "start": "2027-01-26T18:00",
+      "title": "Heilige Messe",
+      "place": "St. Vitus"
+    }
+  ]
+}
