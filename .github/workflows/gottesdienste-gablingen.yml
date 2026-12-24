@@ -1,0 +1,32 @@
+name: Gottesdienste Gablingen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gottesdienste-gablingen.yml'
+      - 'scripts/update-gablingen.py'
+  schedule:
+    - cron: '10 5 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: gablingen-calendar
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install icalendar
+      - run: python scripts/update-gablingen.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gottesdienste-gablingen.json
+          git diff --cached --quiet || (git commit -m "Update Gablingen church calendar" && (git push || (git pull --rebase && git push)))
