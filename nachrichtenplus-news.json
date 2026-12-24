@@ -1,6 +1,33 @@
 {
-  "updated": "2026-12-24T02:08:07.378034+00:00",
+  "updated": "2026-12-24T03:55:25.880701+00:00",
   "items": [
+    {
+      "title": "UN-Vollversammlung bestätigt Pollard als Übergangs-Generalsekretärin",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pdGQ3cThsQUwyYVlmeFp6Tk5aMUdxcUlEb2M2OFZ0UVBnRXAyZE1HeEkwR2g4QkdwbWJMTUxsd2J4Ui1FOEdfU0gzSzhHUDJlS2J2QTRFeEdOLXA3YXJtZkFTWHd1eS1DdElXaXJB?oc=5",
+      "date": "2026-12-24T03:52:05+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Krieg in der Ukraine: Zweitägige Weihnachts-Waffenruhe in Kraft",
+      "source": "ZDFheute",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQlk5TkNuS05hT01lYkNpcEE4QllPX0FMWUR1bVdHZ1VaczUxaVNvVjFtSGlKX2JrWDNmMGJhN0VXbGpoSXhRTHh6WVlNa0ZQOTNDTHZfeHNsUlE1NzhxS2xKZzdybUVnUkFGbXBwQkpaRkhUWXlRbEw4S3ByeUVBblRnVGtLNDBLVGZ1eDZ5RHptVjNCTkFfZDJzS3p5QVl5RUJ6R0tR?oc=5",
+      "date": "2026-12-24T02:20:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "USA kündigen weitere Pause im Handelsstreit mit China an",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBYZnZ5VHFpTnFqVTJBV1J5VUhQNk1PZTJMT3FtZGhrVE04SGpzV1NMZktaa1lwQmNDT2RlZmN0bVJQSEQyMUlaRzFDZkVPMDZfM1Rwbkd6bEIzYm43LS1jaWY2MVVWOGRmTm1ERGtLYWR5V2lm?oc=5",
+      "date": "2026-12-24T00:16:20+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
     {
       "title": "Platz im Pflegeheim wird immer teurer",
       "source": "BR24",
@@ -14,7 +41,7 @@
       "title": "Nachrichten-Sendungen im ZDF - Livestream und Videos",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFB2dVprMnZ0bG5nQ3pSaTJ5VkRZZ0hSM1NQZUNDRmxuX3B4b0JrYTFEYXVXbjhWb3JJbGktZFpWTHBLUUU?oc=5",
-      "date": "2026-12-23T23:39:10+00:00",
+      "date": "2026-12-23T23:26:49+00:00",
       "categories": [
         "Politik",
         "Wirtschaft",
@@ -154,6 +181,15 @@
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1XTV8wb05VWmY2MW5Tc1o3S09LTmttam5rTGxVUnBNMEIwUVVzMHBiWWJEWmpReVFrTXZQWkpQUGVBa2Q4YUxxSUNyOFdrTEdTSWJfLWUzeWxqRzBTai1DclE2aEJoZXFF?oc=5",
       "date": "2026-12-23T20:04:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Großes ARD-Weihnachtssingen bringt Menschen zusammen",
+      "source": "Tagesschau",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1NYVBlTjBLY002UFdmRjhaeWtuOXdYQ2h3N0daOXJRdkoxZDFOcXI2eVEyRjBGTm5heFdxeVZKLXJ5RURySk9lNlZscTd5Qks0Umwwc3RfY2c3WEVaa3duQ2lsN0lzQk1JdUhBY2VKVQ?oc=5",
+      "date": "2026-12-23T19:44:40+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -392,7 +428,6 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQa2VtUlg0cHAydDU3aUdaZzZ5QnVqT3VFTVh1bXQ5N0J0dXhrRHBDSGllV1BJcTlDU0VHU0RHVnZkcW9TSDZCNF9RRmRnQUxHUTFFWkp2eERDTE1HRktkdExVSHEtdWJiZ0xHNEhZd1VsN3U3cmFhLWM1azJwczRIRHMtWV9HNFplU3FyZ1dybW1iQUE1X3JpS3ZB?oc=5",
       "date": "2026-12-23T16:35:00+00:00",
       "categories": [
-        "Wirtschaft",
         "Welt"
       ]
     },
@@ -714,9 +749,45 @@
       ]
     },
     {
+      "title": "OpenAI-Chef fordert US-Behörde zur KI-Regulierung",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNc3h3aUtrdHN1S0xPcVk2Q0J0NVRzLVlwYzNaam13dE9MWThranBvTEdqcjZQb1FGRExwSklmUHNFMzJNNnhvQkhNR09Ubm9hNl8wZS15aG8xXzJ5bExGaDhoVGhoR2hJa1ByUTJhbGM0N1hDOGE5WkJUNE1MbkswcDdKNXlWVnhfb0tlWDU3Tk02VVBENXNFVnRuMEVUd2F5U1E?oc=5",
+      "date": "2026-12-23T14:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Zentralkomitee der Katholiken warnt vor Anpassung an rechten Zeitgeist",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNUhSekJFVTZnZGo3VmI2b2UxWWlveS1LWWRyV0RLVHRtWU1pOWdZa3ZmZkk0YWc1RXBkVXhWc3p0T1R4ZHlMYm1XQXliR01vVWlMYnVxR2hGc2xmQ3Ixa0N4X2NIUGM5VnF1TVJrZHdKZ3hrMERTS3VzSEtqMThrUHhESnlLZTN1Z2h0SUxIN0drU05fc0swSFJrTnFnR2FhYXBqNHlPcnFmcHdBWTRqRzFndDY4aElKajc0VQ?oc=5",
+      "date": "2026-12-23T14:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
       "title": "Catherine Pollard ist vorrübergehend UN-Generalsekretärin",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdUJqMVN6OFhLN0Z4RGUtQTFFUldwMi1Qc3lKSGZDeHhleDNibDQ2OGdPMHFSNDFtUmVCOVhGRlAtX2xhQm5mSDZ1T0RvNGJ5WXdXT1ZZaTZ3TjUzbEZUR1NHNWhTUjdZTUVla1Y3eWRobzdTR09iZXcxQzQtT0RLME9OZnhzQXB0NF9WM3BLZVV2NWZLMVVUQTJVSWx6VUFJWXVHaF92VjlLU1VwSmc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORFNXdHlZSUx6OVFEa01lb0NPdmpQNHVjWEdWb1ZSaC1aR2poTVBHdnpXdER5WVZtd3JDVndydjkzVnRBZXZ2NUJjVFZUamFtMkJTcUJTT3pfVUF1dzZOVVpHM1dVVnpIZ1FobC1abkVuazQ5QVRSQlpRYWRoOUg5VU1qUXV3RFhxX2daMUUwMjgtWWU3aWpkMzhwSk1sbW5nRFZFZUdQQVJFbjA?oc=5",
+      "date": "2026-12-23T14:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Weihnachts-Waffenruhe hat in der Ukraine begonnen",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUGJnZjV5MGtCUTV5ekkzX2lGVGV3RFFaRGdHNnQxN0d0MzlJX0YtbkpZV1ViV0NPT2F5NUJZWVBDWGJ0TE5YckM0Qnhtb1FuY0R0T2FjdklST0dXUG1TWVRfSnlpQldMSlFrNUhGLU9QLUpTTENxLWxhTENrRlJmYXpMV0dCNWxIMFZGMWMxdU1ULUQ5Mm01bFY1eVU3S1o0?oc=5",
+      "date": "2026-12-23T14:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Das Wetter in Bayern: Am Alpenrand Unwetterwarnung vor Starkregen",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTC1taG95Z0NuWlplR1dEQ0RvZlF5dzJSQTVDczdVU2M4RURsc1JBVV8tUUFja1Y0YUpubzBQeUpqUXd3S2wxZGdZSmJ2VWJoWUhGelhZTHNrOG1vZm1TX1hiTURJTV9leXhSWGlJendDWmg4aDFzYkU3aGo1MGpWSkEwdWdGNm43R2F1WmozOWw2N0RTemhodnBKZkRnUWkxQVZuZzNjc1FKaUFHSDJQMVNlc1Y?oc=5",
       "date": "2026-12-23T14:06:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -725,7 +796,25 @@
     {
       "title": "USA verlängern Handelsstreit-Pause mit China",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMjFmeTZ6VDJVYlNUaTR6OHMyNGI3UVV3YlhiTWg0UnRzZURISF92ZDgtSlJtZFNvMndlMVI4aG9qOUVFTG5ORkZETklKdEdnMlVUdWZBUDN2WERFS2dkNVRoOWZ6YVhSWHFtT2hyb2Z0Q2x3Rk91NFA5VEpoVEtHeHVJaTVVMWRwYU8zNHB0cjVkQjNRNzBnQnNzMA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNS1A5VDRXVzlyaGVRNGJtVm1DUUlQVWRNY1Ayb3otclc4VGQ1dTd1cTdWeDBFM2FZSWxtdFc0alR4SDBMZGhBOVhuTkd3T2h1Y180RURHQjFNVTZac1FDY0RwSndsRURTSTNQT1Rlb1VzVVAwWXFiZWpVWXdfbjF3QWJ0T3FZd0VqeE95QlhRSjNxUFhtN3lidw?oc=5",
+      "date": "2026-12-23T14:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Chefin der Wirtschaftsweisen erwartet höhere Spritpreise",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZ19EbVNKYjlJMU55R3BUSEZIcmQtNlE5cDgzLUNxMFEtMHBqcmJYMVp5ak9NVDBYX2ZMdjhOb0I0cXZFTlBkMDdJZUNsbjhldk1GWWlHaXIxS1p3T0VnMS0zV0phWUllc1ZTbUswZmV3Y2N4WXllRzhJYnBYV3Fmd1R5SlJzNUZQckhqZ0dxd0RIUGt4T3JKM2llbV9UVWJTTTFEVVpCTXpBdXM?oc=5",
+      "date": "2026-12-23T14:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Bilger freut sich über Erfolg des digitalen Führerscheins",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbnp2dzRBUkJjMjZQalVtMXJ0WWRxRzlFdUxHOVFKMVZoaDBBUW14WmRVSmNzMUpRZ0xtOVNINWI3OVhjYjVNQzBXZXRUY3poNFZjWjNxRzNFRFJNNWNoOXpSZWhHdWJIY3BYa0drcEwtRlp1b0M3NFlKTXZQakpORmVocFgxVWJmMzRPUUxXSmNCREV2S3ZDT2d6MURTM2ZpSGNqQ3RHb3ZYRHMxWmc?oc=5",
       "date": "2026-12-23T14:06:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -741,9 +830,9 @@
       ]
     },
     {
-      "title": "Frankreich zieht Präsidentschaftswahl vor",
+      "title": "Bund will Grenzkontrollen zurückfahren",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRjdZUjBZME1NTm1lSkJRWlEyZDdYdGthSVUxb0ZRMGtvbTRwalFsMTBtdGpLakRtcFQyNUtaX2VqenptVzdtOXRiS0ZZVklMenJRZ21FdE5UNGtCaW1fOE8yYU9TZm0yZkhOVDZrOGRoanMtelN0TTZZVE5PQkozLVo1ck1pRk5QSjdNbW13Q0VaSm9jNURR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQeW5CUi1aTUJTQk5CR0ppMlBnUEhMMUhLOTV0aVRKek10d29nVV9IZXFDSk5UM01OM2RRaWYwRndCMzhuV0RpMzFqQ0x1N3A2RkFhWldNWWotN0tqMWJnZEwwZEYxX3d4RHk0WDN5djctT0YwcGhfZ1ZHMDNUck50Ykdid1VvSHhBRzVIc3F6ckh0bXc?oc=5",
       "date": "2026-12-23T14:06:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -752,7 +841,16 @@
     {
       "title": "Geheimdienste vermuten offenbar russische Sabotage bei Explosionen in Serbien",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNYXNSNFNHQi1QX0dwLVBadkJraVZCMzVYdzZmaURQNWpvbTE3ak1iaFFDWGdqazBabmxYSUdjNnBsT2tSS2FBc2t5WHBXd1EwLXozRXFrUDg4ZXBScWNFeVFSdFBIbkRhMTJVVDQzbG1ITFMtVEhWSkFpbDNHYnV5Y3Y5alltNnNHX2tZaWl1VnRmX1ZhQTI2Z1FSdEw3N0NtSjRmb0Rxd2NvbjBwWnhyMGlfcGZONTRTMjJJRlZWUEMxRnlNNVE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVUxLQ2JVazczcGdvc2tHS21pdFpibDdGdFphY1hIWnJSYUVKQTc3Z1VKVW5JbENLS1dpQUx2RDllSnNKbUZ1cGNaNTZrbWhJLTZ1UTZ6ZUkwUk14R0VPZGF5X01kczExc05XbmpNZkxoLTd6RUpCcWExMXNGVlBBbGZ6Uk9xNEotWHlRcVhRaWw1OVlkamJod2hDNzZad29OUGU4ankyM3pBOG8zQ2lNSG1oQk5HdnRscGtocE42RG95V3M?oc=5",
+      "date": "2026-12-23T14:06:00+00:00",
+      "categories": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "title": "Frankreich zieht Präsidentschaftswahl vor",
+      "source": "BR24",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRjdZUjBZME1NTm1lSkJRWlEyZDdYdGthSVUxb0ZRMGtvbTRwalFsMTBtdGpLakRtcFQyNUtaX2VqenptVzdtOXRiS0ZZVklMenJRZ21FdE5UNGtCaW1fOE8yYU9TZm0yZkhOVDZrOGRoanMtelN0TTZZVE5PQkozLVo1ck1pRk5QSjdNbW13Q0VaSm9jNURR?oc=5",
       "date": "2026-12-23T14:06:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -1037,24 +1135,6 @@
       "source": "BR24",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSHA3SGcwcldwaWEzY2NJZVBVNVZxLURPOTlwdXhiWm1WZGY0ODRrOTZIdmQwaHVHMm5TVENnX3Q4cXc3WjkxSWdFNEljLVN4ZENwRGxmenhyb3JOMFFKd3VXWi12aWtxRUR3Ym9MZE9DLWNfYm9jRmNVLUZpeWMwTWYzaXl5aWxYSHBZb0tQdGdEaFhqV0ptc0FrczRLQldyeHZNMUdR?oc=5",
       "date": "2026-12-23T11:11:54+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Bilger freut sich über Erfolg des digitalen Führerscheins",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbnp2dzRBUkJjMjZQalVtMXJ0WWRxRzlFdUxHOVFKMVZoaDBBUW14WmRVSmNzMUpRZ0xtOVNINWI3OVhjYjVNQzBXZXRUY3poNFZjWjNxRzNFRFJNNWNoOXpSZWhHdWJIY3BYa0drcEwtRlp1b0M3NFlKTXZQakpORmVocFgxVWJmMzRPUUxXSmNCREV2S3ZDT2d6MURTM2ZpSGNqQ3RHb3ZYRHMxWmc?oc=5",
-      "date": "2026-12-23T11:06:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Bund will Grenzkontrollen zurückfahren",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQeW5CUi1aTUJTQk5CR0ppMlBnUEhMMUhLOTV0aVRKek10d29nVV9IZXFDSk5UM01OM2RRaWYwRndCMzhuV0RpMzFqQ0x1N3A2RkFhWldNWWotN0tqMWJnZEwwZEYxX3d4RHk0WDN5djctT0YwcGhfZ1ZHMDNUck50Ykdid1VvSHhBRzVIc3F6ckh0bXc?oc=5",
-      "date": "2026-12-23T11:06:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
@@ -2114,15 +2194,6 @@
       ]
     },
     {
-      "title": "Treffen zwischen Trump und Eisenkot hat begonnen",
-      "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQk0yejk0ZVBpZ0ljOTk0VWg5cDAwdWxFRkRFQXRqMS1IbGFCbmhaQ0JRR2llUHkyZHNYTTF3WDBpWVNsMS1WMk44cmlFT05YTXkzMWRGNHNPUGlqeEI1TUNPVGJIdy1fSGFVNmJCRkVUdjhqS3d3ZlR6ZF9KX2NCMmNyaTQ5RG9XWHlfZXltWC1pc18xR1I0VVotTE12cnc?oc=5",
-      "date": "2026-12-22T23:58:25+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
       "title": "heute journal update vom 22. Dezember 2026",
       "source": "ZDFheute",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWjdOUUloc0ZwT1VlV2pxQXRKZlRsb3RtZlFKZkNwUDVxUTJYcktEVUhucTVRX29kX1NDbFBMVUlQUkU4SklsLVFDUDhWdWlVZ2V6N096QXA1UTRwQkdrTldXbk94QVVCeG5kbC1uQXBiSkszYUZtbnhNU3Zub2E4RlJpRUNXRDJwN25SSmw5MjJxd2RyY2t6YWNEQk1VZ21wTFJV?oc=5",
@@ -2327,7 +2398,7 @@
     {
       "title": "Ministerium plant weniger feste Kontrollen an deutschen Grenzen",
       "source": "BR24",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUXhGaEZnWUx3N3pPRHJXSmlkM1FSd3NCVkkxNHdBbllSZFNZVHBFaE9tZk5fSUNZYnFMU1hkTElfWXUtSV9UVEtYTzlpbklNMTdrZjNfT0dza3NUNG8xWTNSa1ZrcGphQ1ZrNlB5b3dzZlFvanIzUllySDFCNzluSWxHWEx4U3ZORFVkSU9LVDBrUDd6dk9MMEFaN2RrYTJUdU1hZE10cW5MUjN3cnNRMWdaZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMEF0R2RNRGwxQ2phZ2p0bzA4NzJROUkyQjVKOHh4RFp1STFfYnFOaTg5OWRIS1N6UXVnSUtRdzFDVGdSenJQTWlzNTZON2dUT1ZvdU5oZUJobENsR0h0ZWdaUmdMMmEtQm9PT0NXVUNKcGxrczVyY3NmZDBIdWxzUnBMWm13cGZxZXVXb2kyNVR5ZWtTcHhDam9hS19DX0hJVDdsUnRFbm5PWkU3SU04Qg?oc=5",
       "date": "2026-12-22T18:45:00+00:00",
       "categories": [
         "Wirtschaft"
@@ -2357,7 +2428,8 @@
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVl9paGl2TTVIVkQ2WmZoTFdhdEZVMlJNYU5Fb0JtbmZjNENPWjFMeGs4Vm1tdzhVNzBhbVQ3WGNSTlpSeTNXV0F0OWNzM01vbTdKcmUxMjRza2tOblNYNFp4ZFljM0wteVFNeU01dzlzdDgzamdfUC01eWx4cDNkcjBLRE9nNHhwUnVMUzBtdEszTDc1eUFvZUFyMEZ6NTN4ZXRNUThVdUJCUkdaREg5a2R5cDR6YlUzcHdR?oc=5",
       "date": "2026-12-22T18:40:00+00:00",
       "categories": [
-        "Politik"
+        "Politik",
+        "Wirtschaft"
       ]
     },
     {
@@ -2608,78 +2680,6 @@
       "source": "Tagesschau",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBtRTIwNzBvMV9WMmxLNDF4UkpXVDdKanBXSEhMb0F2VDRGYkozWDBnTmNJTzZoQk1Vd01jRkY2NDc1OFhzQXU3LVJVM1VoelFaLU9DTjNQRmZQQ3A2RU5j?oc=5",
       "date": "2026-12-22T16:18:48+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "hallo deutschland vom 22. Dezember 2026",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPOG9tMzd4Sk9TeGZ6d3cwNmlCbTc1R0ZVbU1qWjBTclhsZmZ3ZjFOS19oUFRKRnlPM0VDa25CR00xY1dQMzZZamtmMER2SmNLM2Z1RHdzYmMwbWQ5ams1UnlZek5KWkZoUUJyR3M3dThXa01nYUd5MDBqS3BsSlJfYm9Tek1VLVNRRFNWU3BDTXpiYWg0dlRteXJRYw?oc=5",
-      "date": "2026-12-22T16:10:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Explosion in Serbien: Kreml sieht \"haltlose Anschuldigungen\"",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPS0dYS1lNcXJBNVBrTnQ2UkZ5Ql9Sa01TNy1ONEE5cFIza3ZObU9mTjJQMGF5dUZQdUlSSEU4LUhNaXEwYm9BTm0zUk5mcl9nMHRjVkpIcGxvTlVBckhOSl9TLWF0ck5VeFBpdDRJT0toeGwyQmd5WGdvaWZ0NWRKei1HODJWdU04S25QN2c0Z1RJUzZV?oc=5",
-      "date": "2026-12-22T16:09:08+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Wintersonnenwende: Tausende feiern in Stonehenge",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZGs1eldrdzFQdjdQcTZrVHNNVDhJWW5NWVR1MWw0ZUZGZnR6bDNMWU1Iei02MWl0dHo3dVJpZ1R1TGpoelpTd1JWV09MMEt2NzZ2MVNHVTVkd25zWUhUWTFQUGJrYThiVC1fblppSk1YUlFteWU0SFNTTGd6Um9Pc0hNYzh4QUw4ZlV3RFRFbw?oc=5",
-      "date": "2026-12-22T16:04:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "ZDF heute Sendung vom 22.12.2026",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOVhNdW9fV1R0ZUI3NE45NHRIZmpmalEtaWZadnh3NUFfV3ljdW9RQzZMLXE3RExyRlRpTmFNWG5XS3Y4MzJiWmFPbTVRekVEQ0RDcDZGYlNyX2JPOERzVXpfVzJKQkJ1WEJPalRMTkg5RW5yaFpxMk1LMkdzSXlQejVyaGtCMWxjM2otUQ?oc=5",
-      "date": "2026-12-22T16:00:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "\"Fachkräfte mit digitalen Kompetenzen fehlen\"",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOVhsQ0tDSEZpS0xvYndMbmV4clFMclVYa283X1hmVlROb1M1SHJEUDdtdENHWVRzUWZFa3V6TnJ3MnA1SlRIcTFwM0Zrc2k0dm1hWUdsTmNoVDM5RGFaX2YwdTZBS2pqX2RLVE95M0NwUl9QWUUxZm9oeE5ZUUtka0g5OWFkV09iUzJnbE0tQnlXZ1ZNNXc3d01KX2E4WjNUNXRlN0JMSDl2TmcyU2tkZkUwdnd4V0E?oc=5",
-      "date": "2026-12-22T16:00:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "Deutscher Mittelstand pessimistisch für 2027",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaVliWGtnVTRuQzRVXzlJbXFidkgteFZuZUJKeVVLSDktUVFQR0dUVTdvQUpOeFY4ZVpoUkpWQmtnSWVjUmNjVVA3ODJuSTVJZTdfWlpxRElMbTU3RHp5eFBGVXZuOG5JVkFJeVdVMmZUN2d0dC1UV1NJeUtRYmJBcHhYNy1wd2JtMkZwUmVyLUstMFNza09fdkZjSGNYSGM?oc=5",
-      "date": "2026-12-22T16:00:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "\"Fraglicher geworden, ob es überhaupt kommt\"",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeVNQLUtfVjlScTJrN1hndXFCM0dnRUM3b3V6S0lZaWhpdUJRY0lEQjVsRm80ekh4TU04MkdrczZTY3ZtR2w1YXNWMUlyYVByem53QnR5NzdyZUdONi1sWFpqUzlIT0h3Rks2eDNzV0VRd2FuUTNEeEU5NUFBTUR4eC0yMFNsczJqc3gwUGJOYmI1UUV0cnpoWURBaEJZTHM?oc=5",
-      "date": "2026-12-22T16:00:00+00:00",
-      "categories": [
-        "Wirtschaft"
-      ]
-    },
-    {
-      "title": "AfD-Prüfung: Schwesig kündigt Gespräche von Merz und Ländern an",
-      "source": "ZDFheute",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOb09Qak1VTnZ5ZC1zMVBIcFVWTjJfT1dTTGszYjhzaTRZSFRWWDBJaGprVnpNRV91WS0yR3NDbXJ3a2NEdHFCb2p3X0pyV1dxQjA3TlRmekZQTVhfbDJjekw0bC1kSFNJcmdWX1Q0ZW8wQUUwNlowZEdtN2p5RWFDUEZOaWpTMjlpZl9Tbi1TTWJ4MTAtWG02MGo5X1oydHJ3VTkxTUpjMkcxNmRD?oc=5",
-      "date": "2026-12-22T15:58:00+00:00",
       "categories": [
         "Wirtschaft"
       ]
