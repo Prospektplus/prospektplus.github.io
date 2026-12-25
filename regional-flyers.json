@@ -20,6 +20,12 @@
         "end": "2026-12-26",
         "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=4473",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/05230eae-0d55-4da7-b2ee-2cef73fa5f37?page=1",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -132,6 +138,12 @@
         "end": "2026-12-26",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_461903_v2/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/3459c5f5-d62a-44ad-8699-ee697934fe85?page=1",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -139,7 +151,7 @@
         "start": "2026-12-28",
         "end": "2027-01-02",
         "url": "https://www.kaufda.de/contentViewer/static/5e919f5c-910c-4d25-90e9-3ec4b593af3b?page=1",
-        "name": "Regionalprospekt"
+        "name": "Wochenprospekt"
       }
     ]
   },
@@ -163,6 +175,12 @@
         "start": "2026-12-21",
         "end": "2026-12-26",
         "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=4473",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/05230eae-0d55-4da7-b2ee-2cef73fa5f37?page=1",
         "name": "Wochenprospekt"
       }
     ],
@@ -210,6 +228,12 @@
         "end": "2026-12-26",
         "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=4473",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/05230eae-0d55-4da7-b2ee-2cef73fa5f37?page=1",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -255,6 +279,12 @@
         "start": "2026-12-21",
         "end": "2026-12-26",
         "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=4473",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/05230eae-0d55-4da7-b2ee-2cef73fa5f37?page=1",
         "name": "Wochenprospekt"
       }
     ],
@@ -316,6 +346,12 @@
         "end": "2026-12-26",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_431080_v2/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/47bd2d44-0f20-4dd1-a85a-e333d6835b66?page=1",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -362,6 +398,12 @@
         "end": "2026-12-26",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_562341_v2/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/49e50001-696c-4d34-864a-9d2d55d5cded?page=1",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -407,6 +449,12 @@
         "start": "2026-12-21",
         "end": "2026-12-26",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_865730_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/f5f2a557-df30-44bd-a74c-1f5b7cfdc3df?page=1",
         "name": "Wochenprospekt"
       }
     ],
@@ -557,6 +605,12 @@
         "start": "2026-12-21",
         "end": "2026-12-26",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_440810_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/bef3f48c-ab05-46b4-a97e-6f7dbda116cc?page=1",
         "name": "Wochenprospekt"
       }
     ],
