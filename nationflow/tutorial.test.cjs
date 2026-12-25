@@ -51,3 +51,17 @@ click(old,'tab:foreign');assert(old.el('#main').innerHTML.includes('Automatische
 click(old,'mode:detail');assert.equal(old.read().autoProcurement,false);click(old,'tab:foreign');click(old,'foreignmode:trade');assert(old.el('#main').innerHTML.includes('Handelskontor'));click(old,'mode:simple');assert.equal(old.read().autoProcurement,true);
 const resumed=harness(old.read());frames(resumed,20);assert.equal(timeOf(resumed),timeOf(old),'no time on start screen');click(resumed,'resume');assert.equal(resumed.read().viewMode,'simple');assert.equal(timeOf(resumed),timeOf(old),'no offline progress on resume');
 console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden and modal pause, no offline progress, policy preview and implementation, construction, automation, save migration.');
+// Approve even with no timber or stone; the queue shows automatic supply and
+// the controller does not disable a project merely for lack of materials.
+{
+ const w=N.createWorld({seed:71});w.viewMode='simple';w.autoProcurement=true;w.tutorial={status:'done'};
+ w.states[0].stock.wood=w.states[0].stock.stone=w.states[0].reserve.wood=w.states[0].reserve.stone=0;
+ const h=harness(w);click(h,'resume');click(h,'speed:0');click(h,'government:construction');click(h,'government:living');
+ click(h,'simple-build:water');const dialog=h.el('#dialog').innerHTML;
+ assert(dialog.includes('Maximaler Gesamtpreis'));assert(dialog.includes('während der Bauzeit automatisch eingekauft'));
+ assert(!/data-action="build-confirm:water"[^>]*disabled/.test(dialog));
+ click(h,'build-confirm:water');assert(h.read().states[0].projects[0].materials.wood>0);
+ click(h,'government:construction');assert(h.el('#main').innerHTML.includes('Wartet auf Material'));
+ click(h,'mode:detail');click(h,'mode:simple');assert(h.read().states[0].projects[0].materials.wood>0);
+ console.log('PASS: empty warehouse orders remain enabled; automatic supply status and existing save.');
+}

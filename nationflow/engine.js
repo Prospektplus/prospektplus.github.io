@@ -15,6 +15,7 @@ const GOODS=[
  ['luxury','Luxusgüter','💎',5200,.0007,16,85,'industry','Luxusgüterindustrie']
 ].map(([id,name,icon,price,need,output,jobs,site,plant])=>({id,name,icon,price,need,output,jobs,site,plant}));
 const G=Object.fromEntries(GOODS.map(g=>[g.id,g]));
+const MATERIALS=['wood','stone'],MAX_PRICE=2.7;
 // cost, construction duration (months), capacity, upkeep, jobs, land category, capacity kind, image label
 const PROJECTS=[
  ['solar','Solarpark','energy',320000,3,14,3500,12,'land','power','Sonne'],
@@ -110,7 +111,7 @@ function event(s,w,message,type='info'){s.events.unshift({month:w.month,day:w.da
 function cap(s,kind){return sum(PROJECTS.filter(p=>p.kind===kind).map(p=>p.capacity*(s.buildings[p.id]||0)))}
 function usedSites(s,site){return sum(PROJECTS.filter(p=>p.site===site).map(p=>(s.buildings[p.id]||0)))+sum(GOODS.filter(g=>g.site===site).map(g=>(s.firms[g.id]||0)+(s.publicFirms[g.id]||0)))+s.projects.filter(p=>p.site===site).length+(site==='land'?Math.ceil(s.housingBase/700):0)+(site==='industry'?s.serviceFirms:0)}
 function available(s,site){return Math.max(0,island(s).sites[site]-usedSites(s,site))}
-function demand(s,g){const wealth=s.stats?.classes?.high||.18;return s.pop*g.need*(g.id==='luxury'?.55+wealth*2:g.id==='consumer'?.85+wealth:g.id==='wood'||g.id==='stone'?1+Math.min(.6,s.projects.length*.035):1)}
+function demand(s,g){const wealth=s.stats?.classes?.high||.18;return s.pop*g.need*(g.id==='luxury'?.55+wealth*2:g.id==='consumer'?.85+wealth:1)}
 // Existing companies can expand within their premises instead of consuming
 // one new plot per 150 jobs. Old saves have no expansion yet.
 function serviceJobs(s){return s.serviceFirms*150+clamp(Number(s.serviceExtraJobs)||0,0,s.serviceFirms*450)}
@@ -166,7 +167,12 @@ function laborPlan(w,s,d=derive(w,s)){
 }
 function goodsOpportunities(w,s,d){
  const p=s.policies;
- return GOODS.map(g=>({g,score:(d.demand[g.id]-d.production[g.id])/Math.max(1,d.demand[g.id])*1.15+clamp(.65-s.stock[g.id]/Math.max(1,d.demand[g.id]),-.25,.65)*.55+(w.prices[g.id]/g.price-1)*.5+(g.site==='farm'?p.farmAid*.012:0)})).sort((a,b)=>b.score-a.score);
+ return GOODS.map(g=>{
+   // Actual public orders form additional demand for material producers.
+   // Household consumption is not increased artificially.
+   const need=d.demand[g.id]+(MATERIALS.includes(g.id)?pendingMaterial(s,g.id)*1.5:0);
+   return {g,score:(need-d.production[g.id])/Math.max(1,need)*1.15+clamp(.65-s.stock[g.id]/Math.max(1,need),-.25,.65)*.55+(w.prices[g.id]/g.price-1)*.5+(g.site==='farm'?p.farmAid*.012:0)};
+ }).sort((a,b)=>b.score-a.score);
 }
 function investInJobs(w,s){
  const d=derive(w,s),plan=laborPlan(w,s,d),before=privateJobs(s);
@@ -228,20 +234,73 @@ function deposit(s,amount){amount=Math.floor(Number(amount));if(!Number.isFinite
 function setPolicy(s,key,value){const p=POLICIES[key];value=Number(value);if(!p||!Number.isFinite(value))return false;s.policies[key]=clamp(Math.round(value/p.step)*p.step,p.min,p.max);return true}
 function setOrder(s,g,key,value){if(!G[g]||!['buy','sell'].includes(key)||!Number.isFinite(Number(value)))return false;s.orders[g][key]=clamp(Math.round(Number(value)),0,1000000);if(s.orders[g].sell&&s.orders[g].buy>=s.orders[g].sell){if(key==='buy')s.orders[g].sell=s.orders[g].buy+1;else s.orders[g].buy=Math.max(0,s.orders[g].sell-1)}return true}
 function projectDef(id){if(P[id])return P[id];if(id.startsWith('firm:')&&G[id.slice(5)]){const g=G[id.slice(5)];return {id,name:'Staatsbetrieb · '+g.name,section:g.site==='industry'?'economy':'farm',cost:230000+g.jobs*2600,months:3,capacity:g.output,upkeep:g.jobs*200,jobs:g.jobs,site:g.site,kind:'firm',good:g.id,label:g.name}}return null}
-function build(w,s,id){const d=projectDef(id);if(!d)return 'Unbekanntes Projekt.';if(s.crisis)return 'Während der Haushaltssanierung sind neue Projekte gesperrt.';if(s.treasury<d.cost)return 'Nicht genug Staatsvermögen.';if(available(s,d.site)<1)return 'Keine geeignete Fläche verfügbar.';
- // Construction consumes physical building materials from public reserves; unmet quantities procured at market price from domestic stock.
- const wood=Math.ceil(d.cost/40000),stone=Math.ceil(d.cost/26000);
- const needW=Math.max(0,wood-s.reserve.wood),needS=Math.max(0,stone-s.reserve.stone);
- if(s.stock.wood<needW||s.stock.stone<needS)return 'Baustoffe fehlen. Importiere Holz und Stein oder fördere die Produktion.';
- const extra=needW*w.prices.wood+needS*w.prices.stone;if(s.treasury<d.cost+extra)return 'Nicht genug Mittel für die Baustoffe.';
- s.reserve.wood=Math.max(0,s.reserve.wood-wood);s.reserve.stone=Math.max(0,s.reserve.stone-stone);s.stock.wood-=needW;s.stock.stone-=needS;s.privateCash+=extra;
- s.treasury-=d.cost+extra;s.projects.push({id,site:d.site,left:d.months,total:d.months,cost:d.cost});event(s,w,d.name+' in Auftrag gegeben.');return null}
-function cancelProject(s,index){const p=s.projects[index];if(!p)return false;s.treasury+=p.cost*(p.left/p.total)*.6;s.projects.splice(index,1);return true}
+// Construction contracts are prepaid. The material budget covers the highest
+// possible market price; actual unused gold is automatically returned.
+// Old projects have no pending materials: they were already fully supplied.
+function materialsFor(d){return {wood:Math.ceil(d.cost/40000),stone:Math.ceil(d.cost/26000)}}
+function pendingMaterial(s,g){return sum(s.projects.map(p=>Math.max(0,p.materials?.[g]||0)))}
+function constructionQuote(s,d){
+ const required=materialsFor(d),missing=Object.fromEntries(MATERIALS.map(g=>[g,Math.max(0,required[g]-s.reserve[g])]));
+ const budget=sum(MATERIALS.map(g=>missing[g]*G[g].price*MAX_PRICE));
+ return {required,missing,budget,total:d.cost+budget};
+}
+function projectNeedsMaterial(p){return MATERIALS.some(g=>(p.materials?.[g]||0)>1e-6)}
+function projectCanAdvance(p){
+ if(!projectNeedsMaterial(p))return true;
+ const required=materialsFor(projectDef(p.id)),next=Math.max(0,p.left-DT);
+ return MATERIALS.every(g=>(p.materials[g]||0)<=required[g]*next/p.total+1e-6);
+}
+// Deliver to projects with the least material for the next ten workdays first,
+// then fill remaining orders. Quantity and gold always come from real inventories.
+function deliverMaterial(s,g,qty,price){
+ const original=qty;
+ for(const nearTerm of [true,false]){
+  for(const p of s.projects){
+   if(qty<=1e-8)break;if(!p.materials||p.materials[g]<=1e-8)continue;
+   const required=materialsFor(projectDef(p.id))[g];
+   const needed=nearTerm?Math.max(0,p.materials[g]-required*Math.max(0,p.left-10*DT)/p.total):p.materials[g];
+   const affordable=price>0?(p.materialBudget||0)/price:Infinity;
+   const n=Math.min(qty,needed,affordable);
+   if(n<=0)continue;
+   p.materials[g]=Math.max(0,p.materials[g]-n);p.materialBudget=Math.max(0,(p.materialBudget||0)-n*price);qty-=n;
+   if(!projectNeedsMaterial(p)){s.treasury+=p.materialBudget;p.materialBudget=0;p.materials.wood=0;p.materials.stone=0;}
+  }
+ }
+ return original-qty;
+}
+function procureLocal(w,s,need,c){
+ for(const g of MATERIALS){
+  const reserved=deliverMaterial(s,g,Math.min(s.reserve[g],pendingMaterial(s,g)),0);
+  s.reserve[g]=Math.max(0,s.reserve[g]-reserved);
+  // Buy excess inventory, or up to half of today's local output when
+  // inventories are low. Household food and consumer goods are unaffected.
+  const available=Math.max(0,s.stock[g]-need[g]*2*DT,c?Math.min(s.stock[g],c.production[g]*.5):0);
+  const purchased=deliverMaterial(s,g,Math.min(available,pendingMaterial(s,g)),w.prices[g]);
+  const value=purchased*w.prices[g];s.stock[g]=Math.max(0,s.stock[g]-purchased);s.privateCash+=value;
+  if(c){c.privateIn+=value;c.sales+=value;}
+ }
+}
+function build(w,s,id){const d=projectDef(id);if(!d)return 'Unbekanntes Projekt.';if(s.crisis)return 'Während der Haushaltssanierung sind neue Projekte gesperrt.';
+ if(available(s,d.site)<1)return 'Keine geeignete Fläche verfügbar.';
+ const quote=constructionQuote(s,d);if(s.treasury<quote.total)return 'Nicht genug Staatsvermögen.';
+ s.treasury-=quote.total;
+ for(const g of MATERIALS)s.reserve[g]=Math.max(0,s.reserve[g]-quote.required[g]);
+ s.projects.push({id,site:d.site,left:d.months,total:d.months,cost:d.cost,materials:quote.missing,materialBudget:quote.budget});
+ procureLocal(w,s,derive(w,s).demand);
+ event(s,w,d.name+' in Auftrag gegeben.');return null
+}
+function cancelProject(s,index){const p=s.projects[index];if(!p)return false;
+ s.treasury+=p.cost*(p.left/p.total)*.6+(p.materialBudget||0);
+ if(p.materials){const required=materialsFor(projectDef(p.id));
+  for(const g of MATERIALS)s.reserve[g]+=Math.max(0,required[g]*p.left/p.total-p.materials[g]);
+ }
+ s.projects.splice(index,1);return true
+}
 function retire(w,s,id){const d=projectDef(id);if(!d)return 'Unbekannte Anlage.';if(d.kind==='firm'){if(!s.publicFirms[d.good])return 'Kein Staatsbetrieb.';s.publicFirms[d.good]--;}else{if(!s.buildings[id])return 'Keine Anlage vorhanden.';s.buildings[id]--;}s.treasury+=d.cost*.17;event(s,w,d.name+' veräußert.');return null}
 function agreement(w,s,id,kind){const o=w.states.find(x=>x.id===id);if(!o||id===s.id)return 'Unbekannter Staat.';if(kind==='embargo'){s.relations[id].embargo=!s.relations[id].embargo;if(s.relations[id].embargo){s.relations[id].agreement=false;o.relations[s.id].agreement=false;}return null}if(kind==='agreement'){if(s.relations[id].embargo||o.relations[s.id].embargo)return 'Handelsabkommen bei Embargo nicht möglich.';const next=!s.relations[id].agreement;s.relations[id].agreement=next;o.relations[s.id].agreement=next;event(s,w,(next?'Freihandelsabkommen mit ':'Abkommen beendet: ')+o.name);return null}return 'Unbekannte Maßnahme.'}
 function record(s,w){s.history.push({month:w.month,cash:s.treasury,balance:s.balance,pop:s.pop,gdp:s.stats.gdp,happy:s.wellbeing,debt:debt(s),unemployment:s.stats.unemployment});if(s.history.length>120)s.history.shift()}
 function financeRows(s){return s.lastFinance.rows||[]}
-function finishProjects(w,s){for(const p of s.projects)p.left=Math.max(0,Math.round((p.left-DT)*DAYS)/DAYS);for(const p of s.projects.filter(p=>p.left<=0)){const d=projectDef(p.id);if(d.kind==='firm')s.publicFirms[d.good]++;else s.buildings[p.id]=(s.buildings[p.id]||0)+1;event(s,w,d.name+' fertiggestellt.','good')}s.projects=s.projects.filter(p=>p.left>0)}
+function finishProjects(w,s){for(const p of s.projects)if(projectCanAdvance(p))p.left=Math.max(0,Math.round((p.left-DT)*DAYS)/DAYS);for(const p of s.projects.filter(p=>p.left<=0)){const d=projectDef(p.id);if(d.kind==='firm')s.publicFirms[d.good]++;else s.buildings[p.id]=(s.buildings[p.id]||0)+1;event(s,w,d.name+' fertiggestellt.','good')}s.projects=s.projects.filter(p=>p.left>0)}
 function tradeBlocked(a,b){return a.relations[b.id]?.embargo||b.relations[a.id]?.embargo}
 // Automatic reserve management for the streamlined government. Private trade
 // stays independent. Custom player orders remain stored for the detailed view.
@@ -254,39 +313,59 @@ function automaticOrder(s,g,need){
 }
 function market(w,ctx,newMonth){
  if(newMonth){w.market={};w.tradeLog=[];for(const s of w.states){s.lastTrade=blank();s.lastPublicTrade=blank();s.tradeTotals={imports:0,exports:0}}}
- for(const g of GOODS){
+ // Separate construction shipments from ordinary trade so regular material
+ // orders never jump ahead of food. Only a limited share of a real port's
+ // capacity can be used, with alternating material priority each day.
+ const urgent=ctx.some(c=>MATERIALS.some(g=>pendingMaterial(c.s,g)>1e-6));
+ const constructionVolume={},constructionWanted={};
+ const materialOrder=(w.month*DAYS+w.day)%2?MATERIALS:[...MATERIALS].reverse();
+ const phases=[...(urgent?materialOrder.map(id=>({g:G[id],construction:true})):[]),...GOODS.map(g=>({g,construction:false}))];
+ for(const {g,construction} of phases){
  const asks=[],bids=[],price=w.prices[g.id];
  for(const c of ctx){const s=c.s,need=c.need[g.id],o=(w.autoProcurement===true&&s.id===0)?automaticOrder(s,g,need):s.orders[g.id];
- const surplus=Math.max(0,s.stock[g.id]-need*1.0),short=Math.max(0,need*1.05-s.stock[g.id]);
- if(surplus>0)asks.push({c,qty:surplus,public:false});if(short>0&&s.privateCash>price*short*.1)bids.push({c,qty:short,public:false});
+ const surplus=Math.max(0,s.stock[g.id]-need*(construction?.45:1.0)),short=Math.max(0,need*1.05-s.stock[g.id]);
+ if(construction){
+  const pending=pendingMaterial(s,g.id);
+  if(pending>1e-6)bids.push({c,qty:pending,public:true});
+ }else{
+  if(short>0&&s.privateCash>price*short*.1)bids.push({c,qty:short,public:false});
+  if(o.buy>0&&s.reserve[g.id]<o.buy&&!s.crisis)bids.push({c,qty:o.buy-s.reserve[g.id],public:true});
+ }
+ if(surplus>0)asks.push({c,qty:surplus,public:false});
  if(o.sell>0&&s.reserve[g.id]>o.sell)asks.push({c,qty:s.reserve[g.id]-o.sell,public:true});
- if(o.buy>0&&s.reserve[g.id]<o.buy&&!s.crisis)bids.push({c,qty:o.buy-s.reserve[g.id],public:true});
  }
  const offered=sum(asks.map(x=>x.qty)),wanted=sum(bids.map(x=>x.qty));
- // Rotate buyers by month to avoid permanent first-nation priority.
  bids.sort((a,b)=>((a.c.s.id+w.month*DAYS+w.day)%9)-((b.c.s.id+w.month*DAYS+w.day)%9)||Number(a.public)-Number(b.public));
  let volume=0;
  for(const b of bids){
  const buyer=b.c.s;for(const a of asks){
- const seller=a.c.s;if(buyer.id===seller.id||tradeBlocked(buyer,seller)||a.qty<.01||b.qty<.01)continue;
+ const seller=a.c.s,epsilon=construction?1e-6:.01;if(buyer.id===seller.id||tradeBlocked(buyer,seller)||a.qty<epsilon||b.qty<epsilon)continue;
  const tax=b.public||buyer.relations[seller.id]?.agreement?0:buyer.policies.tariff/100;
- const unit=price*(1+tax),availableMoney=b.public?buyer.treasury:buyer.privateCash;
- const sold=Math.min(a.qty,b.qty,availableMoney/unit,a.c.port,b.c.port);
- if(sold<.01)continue;
+ const unit=price*(1+tax),availableMoney=construction?sum(buyer.projects.map(p=>p.materialBudget||0)):b.public?buyer.treasury:buyer.privateCash;
+ let sold=Math.min(a.qty,b.qty,availableMoney/unit,a.c.port,b.c.port,construction?Math.min(a.c.constructionPort,b.c.constructionPort):Infinity);
+ if(sold<epsilon)continue;
+ if(construction){sold=deliverMaterial(buyer,g.id,sold,price);if(sold<=1e-8)continue;a.c.constructionPort-=sold;b.c.constructionPort-=sold;}
  const val=sold*price,tariff=val*tax;
- (a.public?seller.reserve:seller.stock)[g.id]-=sold;(b.public?buyer.reserve:buyer.stock)[g.id]+=sold;
- if(b.public){buyer.treasury-=val;b.c.tradeOut+=val;}else{buyer.privateCash-=val+tariff;b.c.privateOut+=val+tariff;b.c.tariffs+=tariff;}
+ (a.public?seller.reserve:seller.stock)[g.id]-=sold;
+ if(!construction){
+  (b.public?buyer.reserve:buyer.stock)[g.id]+=sold;
+  if(b.public){buyer.treasury-=val;b.c.tradeOut+=val;}else{buyer.privateCash-=val+tariff;b.c.privateOut+=val+tariff;b.c.tariffs+=tariff;}
+ }
+ // Construction imports were prepaid as part of the project contract.
  if(a.public){seller.treasury+=val;a.c.tradeIn+=val;}else{seller.privateCash+=val;a.c.privateIn+=val;a.c.sales+=val;}
  buyer.lastTrade[g.id]+=sold;seller.lastTrade[g.id]-=sold;if(b.public)buyer.lastPublicTrade[g.id]+=sold;if(a.public)seller.lastPublicTrade[g.id]-=sold;
  buyer.tradeTotals.imports+=val;seller.tradeTotals.exports+=val;
  a.qty-=sold;b.qty-=sold;a.c.port-=sold;b.c.port-=sold;volume+=sold;
- if(w.tradeLog.length<180)w.tradeLog.push({good:g.id,from:seller.id,to:buyer.id,qty:sold,value:val,public:a.public||b.public});
+ if(w.tradeLog.length<180)w.tradeLog.push({good:g.id,from:seller.id,to:buyer.id,qty:sold,value:val,public:a.public||b.public,construction});
  }}
- const pressure=(wanted-offered)/Math.max(1,wanted+offered),noise=(rand(w)-.5)*.045*Math.sqrt(DT)*DIFFICULTY[w.difficulty].volatility;
- w.prices[g.id]=clamp(price*(1+pressure*.11*DT+noise)+.06*DT*(g.price-price),g.price*.45,g.price*2.7);
- w.market[g.id]={offered,wanted,volume:volume+(w.market[g.id]?.volume||0),price:w.prices[g.id]};
+ if(construction){constructionVolume[g.id]=volume;constructionWanted[g.id]=wanted;continue;}
+ const totalWanted=wanted+Math.max(0,(constructionWanted[g.id]||0)-(constructionVolume[g.id]||0));
+ const pressure=(totalWanted-offered)/Math.max(1,totalWanted+offered),noise=(rand(w)-.5)*.045*Math.sqrt(DT)*DIFFICULTY[w.difficulty].volatility;
+ w.prices[g.id]=clamp(price*(1+pressure*.11*DT+noise)+.06*DT*(g.price-price),g.price*.45,g.price*MAX_PRICE);
+ w.market[g.id]={offered,wanted:totalWanted,volume:volume+(constructionVolume[g.id]||0)+(w.market[g.id]?.volume||0),price:w.prices[g.id]};
  }
 }
+
 function ai(w,s){
  const d=derive(w,s),p=s.policies, q=s.projects;
  if(s.balance<0&&s.treasury<2200000){setPolicy(s,'taxMid',p.taxMid+1);setPolicy(s,'corp',p.corp+1);setPolicy(s,'subsidy',p.subsidy-1);if(s.treasury<900000){setPolicy(s,'pension',p.pension-50);setPolicy(s,'benefits',p.benefits-50)}}
@@ -316,9 +395,9 @@ function advanceDay(w){
  if(monthEnd){w.day=0;w.month++;}
  const cs=[];
  for(const s of w.states){finishProjects(w,s);if(s.id&&newMonth)ai(w,s);const d=derive(w,s);s.stats=d;
- const c={s,d,need:d.demand,production:blank(),sales:0,privateIn:0,privateOut:0,tariffs:0,tradeIn:0,tradeOut:0,port:cap(s,'port')*DT,govSales:0,consumed:blank(),privateProduction:0,publicProduction:0};
+ const c={s,d,need:d.demand,production:blank(),sales:0,privateIn:0,privateOut:0,tariffs:0,tradeIn:0,tradeOut:0,port:cap(s,'port')*DT,constructionPort:cap(s,'port')*DT*.45,govSales:0,consumed:blank(),privateProduction:0,publicProduction:0};
  for(const g of GOODS){const prod=d.production[g.id]*DT,share=s.publicFirms[g.id]/Math.max(1,s.publicFirms[g.id]+s.firms[g.id]);s.reserve[g.id]+=prod*share;s.stock[g.id]+=prod*(1-share);c.production[g.id]=prod;c.privateProduction+=prod*(1-share)*w.prices[g.id];c.publicProduction+=prod*share*w.prices[g.id]}
- cs.push(c)}
+ procureLocal(w,s,c.need,c);cs.push(c)}
  market(w,cs,newMonth);
  for(const c of cs){
  const {s,d}=c,p=s.policies,oldPop=s.pop,oldGDP=s.history[s.history.length-1]?.gdp||s.stats.gdp;
@@ -399,5 +478,5 @@ function advanceDay(w){
 }
 function tick(w){for(let i=0;i<DAYS;i++)advanceDay(w);return w;}
 function validate(w){return !!w&&w.version===VERSION&&Array.isArray(w.states)&&w.states.length===9&&w.states.every((s,i)=>s.id===i&&validName(s.name)&&validName(s.capital)&&s.stats&&s.policies&&s.stock&&s.reserve&&s.projects&&s.history&&s.relations&&Number.isFinite(s.treasury))&&Number.isInteger(w.month)&&w.month>=0&&(w.day===undefined||(Number.isInteger(w.day)&&w.day>=0&&w.day<DAYS))}
-return {VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setOrder,build,cancelProject,retire,projectDef,agreement,demand,financeRows,clamp,round};
+return {VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,demand,financeRows,clamp,round};
 });

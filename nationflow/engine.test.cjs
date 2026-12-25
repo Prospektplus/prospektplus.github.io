@@ -122,3 +122,62 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  assert(Object.values(s.firms).reduce((a,b)=>a+b,0)>35,'commodity businesses also develop');
  console.log('PASS: 10-year growth with maintained infrastructure:',s.pop+' inhabitants, '+d.unemployment.toFixed(1)+'% unemployment, '+Math.round(d.food*100)+'% food supply.');
 }
+
+// A growing state can approve all financially affordable infrastructure at
+// once, even with no stock. Deliveries are real, and projects cannot finish
+// without the necessary quantities.
+{
+ const w=N.createWorld({seed:77});w.autoProcurement=true;const s=w.states[0];
+ s.pop=35000;s.housingBase=40000;s.treasury=25000000;s.privateCash=25000000;
+ Object.assign(s.buildings,{gas:3,wind:2,water:5,sewage:5,road:8,digital:4,clinic:8,school:7,recycle:5});
+ for(const g of ['wood','stone']){s.stock[g]=s.reserve[g]=0;s.firms[g]=1;}
+ for(const [k,v] of Object.entries({corp:8,energyPrice:70,subsidy:6}))N.setPolicy(s,k,v);
+ const ids=['water','road','gas','clinic','school','housing','sewage','water'];
+ const pre=JSON.stringify(s.orders),before=JSON.parse(JSON.stringify(s.buildings));
+ let quoted=0;
+ for(const id of ids){const quote=N.constructionQuote(s,N.projectDef(id));quoted+=quote.total;assert.equal(N.build(w,s,id),null);}
+ assert.equal(s.projects.length,8);assert.equal(s.treasury,25000000-quoted);
+ assert(N.pendingMaterial(s,'wood')>0&&N.pendingMaterial(s,'stone')>0);
+ assert(s.projects.every(p=>!N.projectCanAdvance(p)));
+ let materialImports=0,firstProgress=null,fullySupplied=null;
+ for(let day=1;day<=180;day++){
+  N.advanceDay(w);invariant(w);
+  if(day===1)assert.equal(s.projects[0].left,s.projects[0].total);
+  if(firstProgress===null&&s.projects[0]?.left<s.projects[0]?.total)firstProgress=day;
+  if(fullySupplied===null&&N.pendingMaterial(s,'wood')+N.pendingMaterial(s,'stone')<1e-6)fullySupplied=day;
+  if(day%30===0)materialImports+=s.lastPublicTrade.wood+s.lastPublicTrade.stone;
+  for(const p of s.projects)assert(p.materialBudget>=0&&Number.isFinite(p.materialBudget));
+ }
+ assert(fullySupplied!==null&&fullySupplied<=30,'all construction materials supplied by day '+fullySupplied);
+ assert(firstProgress!==null&&firstProgress<=10);
+ assert(materialImports>0);assert(!s.projects.length);assert.equal(s.buildings.water,before.water+2);
+ assert.equal(s.buildings.gas,before.gas+1);assert(s.firms.wood>1&&s.firms.stone>1);
+ assert.equal(JSON.stringify(s.orders),pre);assert(s.stats.food>.9);
+ console.log('PASS: 8 projects from empty warehouses; first construction progress on day '+firstProgress+', all materials on day '+fullySupplied+', all projects completed by day 180.');
+}
+// No goods and no port means no deliveries or fake construction progress.
+// Cancellation returns the unused prepaid material budget; old projects
+// continue without material being charged a second time.
+{
+ const w=fresh(),s=w.states[0];w.autoProcurement=true;s.buildings.port=0;
+ for(const g of ['wood','stone']){s.stock[g]=s.reserve[g]=0;s.firms[g]=0;s.publicFirms[g]=0;}
+ const quote=N.constructionQuote(s,N.P.solar),cash=s.treasury;
+ assert.equal(N.build(w,s,'solar'),null);assert.equal(s.treasury,cash-quote.total);
+ const cashAfter=s.treasury;assert(N.cancelProject(s,0));
+ assert(Math.abs(s.treasury-(cashAfter+N.P.solar.cost*.6+quote.budget))<.001);
+ assert.equal(N.build(w,s,'solar'),null);const p=s.projects[0];
+ for(let i=0;i<3;i++){N.advanceDay(w);assert.equal(p.left,p.total);assert.equal(p.materials.wood,quote.required.wood);assert.equal(p.materials.stone,quote.required.stone);}
+ assert(!N.projectCanAdvance(p));
+ // A delivery from existing domestic reserves unlocks work and refunds cash.
+ s.reserve.wood=quote.required.wood;s.reserve.stone=quote.required.stone;
+ N.advanceDay(w);assert(!N.projectNeedsMaterial(p));assert.equal(p.materialBudget,0);
+ N.advanceDay(w);assert(p.left<p.total);
+ const restored=JSON.parse(JSON.stringify(w));assert(N.validate(restored));
+ // In a previous version all materials were consumed when an order was made.
+ delete restored.states[0].projects[0].materials;delete restored.states[0].projects[0].materialBudget;
+ const oldLeft=restored.states[0].projects[0].left;N.advanceDay(restored);
+ assert(restored.states[0].projects[0].left<oldLeft);invariant(restored);
+ const poor=fresh();poor.states[0].treasury=N.constructionQuote(poor.states[0],N.P.solar).total-1;
+ assert(N.build(poor,poor.states[0],'solar'));assert.equal(poor.states[0].projects.length,0);
+ console.log('PASS: physical shortage stops progress, prepaid budget cancellation/refund, old project migration and funds limit.');
+}
