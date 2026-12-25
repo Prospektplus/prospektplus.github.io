@@ -202,4 +202,16 @@ const municipal=municipalities[region];if(municipal){const b=document.createElem
  }
  refresh();setInterval(()=>{if(!document.hidden&&!home.hidden)refresh()},15*60*1000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!home.hidden)refresh()});
-})();</script></body></html>
+})();</script><style id="dark-contrast-fix">
+html[data-theme=dark] body #share-picker #share-copy,html[data-theme=dark] body #share-picker #close-share{background:#30483b!important;color:#f0f3e9!important;border:1px solid #587362!important}
+html[data-theme=dark] body #share-picker #share-native{background:#b9e8d4!important;color:#173b2c!important;border:1px solid #b9e8d4!important}
+html[data-theme=dark] body a.cityflow-promo{background:linear-gradient(90deg,#102b40f5 0%,#102b40d9 35%,#102b4066 100%),url('./cityflow-cover.svg') center right/cover!important;color:#fff!important}
+html[data-theme=dark] body a.cityflow-promo small{background:#b9e8d4!important;color:#163448!important}
+html[data-theme=dark] body a.cityflow-promo .cf-tag{color:#b9e8d4!important}
+html[data-theme=dark] body .legal-footer a{background:transparent!important;border:0!important;box-shadow:none!important;color:#c5d8c8!important;min-height:0!important;padding:4px 0!important;border-radius:0!important}
+html[data-theme=dark] body #portal-home .regional-tile:after,html[data-theme=dark] body .portal-link i,html[data-theme=dark] body .region-chevron{color:#b2c7b5!important}
+html[data-theme=dark] body #feedback-open,html[data-theme=dark] body #share-open{color:#d2e2d4!important}
+html[data-theme=dark] body #bauernregel{background:#263b31!important;border-color:#435c4c!important;color:#f0f3e9!important}
+html[data-theme=dark] body #bauernregel [data-date]{color:#b2c7b5!important;opacity:1!important}
+html[data-theme=dark] body :is(button,a,input,select,textarea):focus-visible{outline:2px solid #b9e8d4!important;outline-offset:3px}
+</style></body></html>
