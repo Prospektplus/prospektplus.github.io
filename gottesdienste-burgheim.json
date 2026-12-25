@@ -1,55 +1,7 @@
 {
-  "updated": "24.12.2026 21:56",
+  "updated": "25.12.2026 06:40",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-2018783@www2.bistum-augsburg.de",
-      "start": "2026-12-24T14:00",
-      "title": "Andacht (Schloß Straß)",
-      "place": "Mariä Himmelfahrt"
-    },
-    {
-      "id": "dfappointment-2018788@www2.bistum-augsburg.de",
-      "start": "2026-12-24T16:30",
-      "title": "Kindermette",
-      "place": "Mariä Himmelfahrt"
-    },
-    {
-      "id": "dfappointment-2018573@www2.bistum-augsburg.de",
-      "start": "2026-12-24T16:30",
-      "title": "Kindermette",
-      "place": "St. Cosmas und Damian"
-    },
-    {
-      "id": "dfappointment-2018633@www2.bistum-augsburg.de",
-      "start": "2026-12-24T19:00",
-      "title": "Christmette",
-      "place": "St. Georg"
-    },
-    {
-      "id": "dfappointment-2018865@www2.bistum-augsburg.de",
-      "start": "2026-12-24T19:00",
-      "title": "Christmette",
-      "place": "St. Johannes Baptist"
-    },
-    {
-      "id": "dfappointment-2018784@www2.bistum-augsburg.de",
-      "start": "2026-12-24T20:30",
-      "title": "Christmette",
-      "place": "Mariä Himmelfahrt"
-    },
-    {
-      "id": "dfappointment-2018925@www2.bistum-augsburg.de",
-      "start": "2026-12-24T20:30",
-      "title": "Christmette",
-      "place": "St. Stephan"
-    },
-    {
-      "id": "dfappointment-2018598@www2.bistum-augsburg.de",
-      "start": "2026-12-24T22:00",
-      "title": "Christmette (Chor)",
-      "place": "St. Cosmas und Damian"
-    },
     {
       "id": "dfappointment-2018923@www2.bistum-augsburg.de",
       "start": "2026-12-25T10:00",
