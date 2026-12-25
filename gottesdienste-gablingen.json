@@ -1,19 +1,7 @@
 {
-  "updated": "24.12.2026 22:53",
+  "updated": "25.12.2026 06:56",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-1995003@www2.bistum-augsburg.de",
-      "start": "2026-12-24T16:00",
-      "title": "Kindermette",
-      "place": "St. Martin Gablingen"
-    },
-    {
-      "id": "dfappointment-1995004@www2.bistum-augsburg.de",
-      "start": "2026-12-24T18:00",
-      "title": "Christmette",
-      "place": "St. Martin Gablingen"
-    },
     {
       "id": "dfappointment-1995005@www2.bistum-augsburg.de",
       "start": "2026-12-25T10:00",
