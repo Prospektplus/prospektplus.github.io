@@ -29,3 +29,49 @@ for code,folder in codes.items():
     except Exception as exc:
         print(code,exc)
 if out: path.write_text(json.dumps(out,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+
+
+# Manchester United memorial: use provider's league table, not a reconstruction
+# from individual match results (deductions and tiebreakers are already included).
+def update_manutd():
+    leagues = {"eng.1":"Premier League", "eng.2":"Championship",
+               "eng.3":"League One", "eng.4":"League Two", "eng.5":"National League"}
+    def groups(node):
+        entries = node.get("standings", {}).get("entries", [])
+        if entries:
+            yield entries
+        for child in node.get("children", []):
+            yield from groups(child)
+    for code, league in leagues.items():
+        try:
+            url = f"https://site.api.espn.com/apis/v2/sports/soccer/{code}/standings?season={season}"
+            request = urllib.request.Request(url, headers={"User-Agent":"ProspektPlus/1.0", "Accept":"application/json"})
+            with urllib.request.urlopen(request, timeout=15) as response:
+                data = json.load(response)
+            if str(data.get("season", {}).get("year")) != str(season):
+                continue
+            for entries in groups(data):
+                if len(entries) < 10:
+                    continue
+                for index, entry in enumerate(entries, 1):
+                    team = entry.get("team", {})
+                    if str(team.get("id")) != "360":
+                        continue
+                    stats = {stat.get("name"): stat for stat in entry.get("stats", [])}
+                    rank_stat = stats.get("rank") or stats.get("position") or {}
+                    rank = rank_stat.get("value", rank_stat.get("displayValue", entry.get("rank", index)))
+                    rank = int(rank)
+                    if not 1 <= rank <= len(entries):
+                        raise ValueError("Invalid rank")
+                    target = Path("football-international-manutd.json")
+                    new = {"league":league,"rank":rank,"season":season,
+                           "updatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                           "source":"ESPN"}
+                    target.write_text(json.dumps(new, ensure_ascii=False, separators=(",",":"))+"\n", encoding="utf-8")
+                    print("Manchester United:", league, rank)
+                    return
+        except Exception as exc:
+            print("Manchester United", code, exc)
+    print("Manchester United: no matching current-season table; preserving last successful snapshot")
+
+update_manutd()
