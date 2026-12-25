@@ -4,6 +4,7 @@ from urllib.parse import urljoin,urlparse
 from playwright.sync_api import sync_playwright
 branches=json.loads("{\"86150\":\"https://www.lidl.de/s/de-DE/filialen/augsburg/reichenberger-strasse-45/\",\"86153\":\"https://www.lidl.de/s/de-DE/filialen/augsburg/heinrich-von-buz-str-4/\",\"86156\":\"https://www.lidl.de/s/de-DE/filialen/augsburg/auerstr-57/\",\"86199\":\"https://www.lidl.de/s/de-DE/filialen/augsburg/eichleitnerstr-10/\",\"86316\":\"https://www.lidl.de/s/de-DE/filialen/friedberg/augsburger-str-8/\",\"86356\":\"https://www.lidl.de/s/de-DE/filialen/neusaess/lohwaldstr-60/\",\"86462\":\"https://www.lidl.de/s/de-DE/filialen/meitingen-herbertshofen/ulrichstrasse-24/\",\"86666\":\"https://www.lidl.de/s/de-DE/filialen/rain-am-lech/unterer-kirschbaumweg/\",\"86356-neusaess\":\"https://www.lidl.de/s/de-DE/filialen/neusaess/lohwaldstr-60/\"}")
 branches["86368"]="https://www.lidl.de/s/de-DE/filialen/gersthofen/senefelder-str-14/"
+branches["86459"]="https://www.lidl.de/s/de-DE/filialen/diedorf/am-strassfeld-2/"
 output=Path("lidl-regions.json")
 try: results=json.loads(output.read_text())
 except (OSError,ValueError): results={}
