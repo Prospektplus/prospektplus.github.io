@@ -107,6 +107,18 @@
       "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6010_WW53/ar/6010"
     }
   ],
+  "86641": [
+    {
+      "end": "2027-01-02",
+      "start": "2026-12-27",
+      "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_4490_D53-P/ar/4490"
+    },
+    {
+      "end": "2026-12-31",
+      "start": "2026-12-29",
+      "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_4490_WW53/ar/4490"
+    }
+  ],
   "86666": [
     {
       "end": "2027-01-02",

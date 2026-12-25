@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 today=dt.datetime.now(ZoneInfo("Europe/Berlin")).date()
 mapping={"86150":"3380","86153":"6150","86156":"6010","86199":"3380","86316":"5030","86356":"2520","86462":"6010","86666":"4490","86356-neusaess":"2520"}
 mapping["86459"]="2520"
+mapping["86641"]="4490"
 out=Path("kaufland-regions.json")
 try: data=json.loads(out.read_text())
 except (OSError,ValueError): data={}
