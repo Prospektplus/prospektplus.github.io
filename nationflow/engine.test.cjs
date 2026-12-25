@@ -39,3 +39,42 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  for(let i=0;i<120;i++){N.tick(w);assert(N.validate(w));}
  console.log('PASS: automatic construction material procurement via real trade, custom orders preserved, 120 additional months.');
 }
+
+// Live clock: one day is real simulation, not visual interpolation.
+{
+ const w=fresh(),s=w.states[0],other=w.states[1],before=s.treasury,foreignCash=other.treasury;
+ w.autoProcurement=true;assert.equal(N.build(w,s,'solar'),null);
+ const afterBuild=s.treasury;
+ N.advanceDay(w);assert.equal(w.month,0);assert.equal(w.day,1);
+ assert.notEqual(s.treasury,afterBuild);assert.notEqual(other.treasury,foreignCash);
+ assert(s.projects[0].left<3&&s.projects[0].left>2);
+ assert(s.lastDayFinance&&s.lastDayFinance.rows.length);
+ for(let i=1;i<30;i++)N.advanceDay(w);
+ assert.equal(w.month,1);assert.equal(w.day,0);assert.equal(s.projects[0].left,2);
+ for(let i=0;i<60;i++)N.advanceDay(w);
+ assert.equal(s.buildings.solar,1);assert(!s.projects.length);invariant(w);
+ const x=fresh(),y=JSON.parse(JSON.stringify(x));N.tick(x);for(let i=0;i<30;i++)N.advanceDay(y);assert.deepEqual(x,y);
+ console.log('PASS: daily cash, foreign activity, elapsed project days, exact month rollover, tick equivalence and valid save.');
+}
+// Same initial world, distinctly different plausible strategies.
+{
+ const make=pol=>{const w=N.createWorld({seed:42});w.autoProcurement=true;for(const [k,v] of Object.entries(pol))N.setPolicy(w.states[0],k,v);return w};
+ const growth=make({taxLow:4,taxMid:9,taxHigh:15,corp:12}),fiscal=make({taxLow:24,taxMid:29,taxHigh:35,corp:32,energyPrice:130});
+ const industry=make({corp:5,energyPrice:70,subsidy:5}),standard=make({}),social=make({benefits:600,pension:500,family:100}),education=make({education:150});
+ const states=[growth,fiscal,industry,standard,social,education];
+ const d=states.map(w=>N.derive(w,w.states[0]));
+ assert(d[0].purchasingPower>d[1].purchasingPower);
+ assert(d[2].businessClimate>d[1].businessClimate);
+ assert(d[4].satisfaction>d[3].satisfaction);
+ assert(d[5].learningRate>d[3].learningRate);
+ for(let i=0;i<18;i++)for(const w of states)N.tick(w);
+ for(const w of states)invariant(w);
+ const [g,f,ind,base,soc,edu]=states.map(w=>w.states[0]);
+ assert(f.treasury>g.treasury&&g.pop>f.pop&&g.wellbeing>f.wellbeing);
+ assert(ind.stats.businessClimate>f.stats.businessClimate&&ind.stats.gdp>f.stats.gdp);
+ assert(soc.wellbeing>base.wellbeing&&soc.treasury<base.treasury);
+ assert(edu.education>base.education&&edu.treasury<base.treasury);
+ console.log('18-month strategy comparison (cash, population, satisfaction, climate, education):');
+ for(const [name,s] of [['low tax',g],['fiscal',f],['industry',ind],['standard',base],['social',soc],['education',edu]])console.log(name,Math.round(s.treasury),s.pop,s.wellbeing.toFixed(1),s.stats.businessClimate.toFixed(1),s.education.toFixed(1));
+ console.log('PASS: meaningful fiscal, growth, welfare, industry and educational tradeoffs.');
+}

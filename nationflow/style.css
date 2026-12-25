@@ -70,3 +70,19 @@
 @media(max-width:370px){.simple-time{padding:8px 10px}.simple-time .button{font-size:11px;padding:8px 7px}.simple-time-actions{gap:4px}.simple-build-list .section-icon{height:38px;width:38px}.simple-build-list .clickrow{gap:8px}}
 #flag-editor summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:650;min-height:44px;padding:12px 0}
 #flag-editor[open] summary{margin-bottom:10px}
+
+/* Live government: actual day-by-day accounting and neutral status. */
+.live-time{position:sticky;top:calc(env(safe-area-inset-top,0px) + 61px);z-index:18;background:var(--nav);backdrop-filter:blur(20px)}
+.live-speed button{min-width:43px;min-height:44px;font-size:13px;font-variant-numeric:tabular-nums}
+.live-speed button.active{background:var(--blue);color:#fff}
+.daily-cash{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff36;font-size:13px;color:#d3e2f5}
+.daily-cash strong{color:white;font-variant-numeric:tabular-nums}
+.live-gov-switch{margin:0 0 15px}
+.live-gov-switch button{min-height:44px;font-size:14px}
+.strategy-preview-card .row{padding:9px 0}
+.strategy-preview-card h3{margin:5px 0}
+.strategy-preview-card>p{margin-top:8px}
+.decision-result{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.decision-result .metric.sm{font-size:clamp(17px,5vw,25px)}
+.simple-overview .simple-status>.simple-note{margin:10px 0 3px}
+@media(max-width:370px){.live-time{padding:8px 10px;gap:4px}.live-speed{gap:1px}.live-speed button{min-width:37px;padding:7px 5px}.live-time .date strong{font-size:12px}}
