@@ -178,7 +178,7 @@ const municipal=municipalities[region];if(municipal){const b=document.createElem
 @media(max-width:350px){#mu-memorial{grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:12px}#mu-memorial strong{font-size:14px}#mu-memorial .mu-candle{font-size:24px}}
 </style><script>(()=>{
  const home=document.getElementById("portal-home");
- if(!home||document.getElementById("mu-memorial"))return;
+ const showManchesterMemorial=false; if(!showManchesterMemorial||!home||document.getElementById("mu-memorial"))return;
  const card=document.createElement("section");
  card.id="mu-memorial";card.setAttribute("aria-label","Manchester United Traueraltar");
  card.innerHTML='<span class="mu-candle" aria-hidden="true">🕯️</span><div><span class="mu-kicker">Traueraltar</span><strong>Manchester United</strong><span class="mu-league">Liga wird geladen …</span></div><div class="mu-position"><span class="mu-place">–</span><span class="mu-label">Platz</span></div><div class="mu-status" role="status">Die Hoffnung stirbt zuletzt.</div>';
