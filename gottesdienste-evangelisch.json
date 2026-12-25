@@ -564,6 +564,57 @@
         "place": "St. Michaelskirche Rain",
         "denomination": "Evangelisch"
       }
+    ],
+    "86368": [
+      {
+        "id": "ev-8363240",
+        "start": "2026-12-25T17:00",
+        "title": "Weihnachtliche Gedanken mit Orgelmusik",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363242",
+        "start": "2026-12-27T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363243",
+        "start": "2026-12-31T17:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363245",
+        "start": "2027-01-03T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363254",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363255",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363258",
+        "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      }
     ]
   }
 }

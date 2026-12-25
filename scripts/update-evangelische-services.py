@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.request import urlopen,Request
 now=datetime.now(ZoneInfo("Europe/Berlin"))
-regions={"86150":[],"86153":[],"86152-jakobervorstadt":[],"86199":[],"86156":[],"86167":[],"86462":[],"86456":[],"86356":[],"86356-neusaess":[],"86316":[],"86666":[]}
+regions={"86368":[],"86150":[],"86153":[],"86152-jakobervorstadt":[],"86199":[],"86156":[],"86167":[],"86462":[],"86456":[],"86356":[],"86356-neusaess":[],"86316":[],"86666":[]}
 for district in (201,208):
     url=f"https://www.evangelische-termine.de/json?region={district}&eventtype=1&dest=extern&exp-start=0&exp-period=30&itemsperpage=1000&highlight=all"
     with urlopen(Request(url,headers={"Accept":"application/json","User-Agent":"ProspektPlus"}),timeout=45) as r:
@@ -35,7 +35,7 @@ for district in (201,208):
             ("86316","Der Gute Hirte"): ["86316"],
             ("86356","Philippuskirche"): ["86356"],
             ("86356","Emmauskirche"): ["86356-neusaess"],
-            ("86368","Bekenntniskirche Gersthofen"): ["86462","86456"],
+            ("86368","Bekenntniskirche Gersthofen"): ["86462","86456","86368"],
         }.get((zip,place),[])
         if zip=="86666" or (zip=="86641" and place in ("St. Michaelskirche Rain","St. Georgskapelle Burgheim","Burgheim")):
             keys=["86666"]

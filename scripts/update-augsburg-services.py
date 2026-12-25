@@ -9,6 +9,7 @@ sources=[
  ("georg","Katholisch","https://bistum-augsburg-portal.de/vList/search-appointment4263"),
 ]
 regions = {
+    "86368": ["13978"],
     "86153": ["max","georg"],
     "86152-jakobervorstadt": ["max","georg"],
     "86156": ["13681"],  # St. Konrad

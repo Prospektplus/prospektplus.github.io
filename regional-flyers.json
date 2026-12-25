@@ -622,5 +622,45 @@
         "name": "Regionalprospekt"
       }
     ]
+  },
+  "86368": {
+    "Kaufland": [
+      {
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D53-P/ar/6010",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2026-12-31",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6010_WW53/ar/6010",
+        "name": "Aktionsprospekt"
+      }
+    ],
+    "Netto": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=2852",
+        "name": "Regionalprospekt"
+      }
+    ],
+    "REWE": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/0b0e3f42-2545-460c-86ef-dade67898beb?page=1",
+        "name": "Wochenprospekt"
+      }
+    ],
+    "EDEKA": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/5e919f5c-910c-4d25-90e9-3ec4b593af3b?page=1",
+        "name": "Wochenprospekt"
+      }
+    ]
   }
 }

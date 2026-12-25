@@ -3,6 +3,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.request import urlopen
 mapping=json.loads('{"86150":"830795","86153":"430246","86156":"430246","86199":"830795","86316":"830795","86356":"430246","86462":"430427","86666":"430318","86356-neusaess":"430246"}')
+mapping["86368"]="430246"
 today=dt.datetime.now(ZoneInfo("Europe/Berlin")).date()
 monday=today-dt.timedelta(days=today.weekday())
 with urlopen("https://www.penny.de/.rest/market",timeout=60) as r:

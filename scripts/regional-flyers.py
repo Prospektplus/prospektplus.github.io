@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
 branches = {
+  "86368": ["6010","2852","461833","031778"],
   "86456": [
     "2520",
     "4473",
@@ -138,7 +139,7 @@ def netto(i,start):
     y,w,_=start.isocalendar()
     mapping=routes[start]
     # Regional editions are often live before the store-specific routing file.
-    areas={"3255":"deby","4079":"desy","4473":"desy","8387":"desy",
+    areas={"2852":"desy","3255":"deby","4079":"desy","4473":"desy","8387":"desy",
            "8457":"desy","8503":"desy","9046":"desy"}
     if i not in mapping and i not in areas:return []
     slug=mapping.get(i,f"hz{w:02}_{areas.get(i,'')}")
