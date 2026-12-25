@@ -41,11 +41,15 @@ try:
     with urllib.request.urlopen(req,timeout=25) as response:
         body=html.unescape(response.read(8000000).decode("utf-8","replace")).replace("\\/","/")
     candidates={}
-    for match in re.finditer(r'https://prospekt\.aldi-sued\.de/(kw(\d{2})-(\d{2})-[a-z0-9-]+)',body,re.I):
+    # Use the actual linked issues, not old URLs embedded in page metadata.
+    anchors = re.findall(r"""href\s*=\s*["'](https://prospekt\.aldi-sued\.de/kw\d{2}-\d{2}-[a-z0-9-]+)(?:/page/1)?/?(?:[?#][^"']*)?["']""",body,re.I)
+    for match in re.finditer(r'https://prospekt\.aldi-sued\.de/(kw(\d{2})-(\d{2})-[a-z0-9-]+)'," ".join(anchors),re.I):
         slug,week,year=match.groups()
         key=f"20{year}-W{week}"
         if key in wanted:
             candidates.setdefault(key,set()).add(slug.lower())
+    if next(iter(wanted)) in candidates:
+        weeks={}
     for key,slugs in candidates.items():
         preferred=["op-mp","op","vop"][wanted[key]]
         ordered=sorted(slugs,key=lambda slug:(not slug.endswith("-"+preferred),slug))
