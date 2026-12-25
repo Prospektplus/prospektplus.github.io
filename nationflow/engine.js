@@ -163,11 +163,20 @@ function record(s,w){s.history.push({month:w.month,cash:s.treasury,balance:s.bal
 function financeRows(s){return s.lastFinance.rows||[]}
 function finishProjects(w,s){for(const p of s.projects)p.left--;for(const p of s.projects.filter(p=>p.left<=0)){const d=projectDef(p.id);if(d.kind==='firm')s.publicFirms[d.good]++;else s.buildings[p.id]=(s.buildings[p.id]||0)+1;event(s,w,d.name+' fertiggestellt.','good')}s.projects=s.projects.filter(p=>p.left>0)}
 function tradeBlocked(a,b){return a.relations[b.id]?.embargo||b.relations[a.id]?.embargo}
+// Automatic reserve management for the streamlined government. Private trade
+// stays independent. Custom player orders remain stored for the detailed view.
+function automaticOrder(s,g,need){
+ const material=g.id==='wood'||g.id==='stone';
+ const food=['grain','fish','meat','veg','fruit'].includes(g.id);
+ const target=material?Math.ceil(Math.max(need*1.6,g.id==='wood'?40:65)):Math.ceil(need*.55);
+ const affordable=!s.crisis&&s.treasury>Math.max(350000,-s.balance*2);
+ return {buy:affordable&&(material||(food&&s.stock[g.id]<need))?target:0,sell:Math.ceil(Math.max(need*1.5,target*2))};
+}
 function market(w,ctx){
  w.market={};w.tradeLog=[];for(const s of w.states){s.lastTrade=blank();s.lastPublicTrade=blank();s.tradeTotals={imports:0,exports:0}}
  for(const g of GOODS){
  const asks=[],bids=[],price=w.prices[g.id];
- for(const c of ctx){const s=c.s,need=c.need[g.id],o=s.orders[g.id];
+ for(const c of ctx){const s=c.s,need=c.need[g.id],o=(w.autoProcurement===true&&s.id===0)?automaticOrder(s,g,need):s.orders[g.id];
  const surplus=Math.max(0,s.stock[g.id]-need*1.0),short=Math.max(0,need*1.05-s.stock[g.id]);
  if(surplus>0)asks.push({c,qty:surplus,public:false});if(short>0&&s.privateCash>price*short*.1)bids.push({c,qty:short,public:false});
  if(o.sell>0&&s.reserve[g.id]>o.sell)asks.push({c,qty:s.reserve[g.id]-o.sell,public:true});

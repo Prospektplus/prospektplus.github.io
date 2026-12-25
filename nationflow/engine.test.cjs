@@ -26,3 +26,16 @@ let em=fresh();const ea=em.states[0],eb=em.states[1];ea.stock.grain=0;ea.firms.g
 let crisis=fresh(),c=crisis.states[0];for(const k of ['taxLow','taxMid','taxHigh','corp','vat'])N.setPolicy(c,k,0);c.treasury=0;for(let i=0;i<4;i++){N.tick(crisis);invariant(crisis)}assert(c.crisis);assert(N.build(crisis,c,'solar'));for(const k of ['taxLow','taxMid','taxHigh','corp','vat'])N.setPolicy(c,k,30);N.setPolicy(c,'pension',0);N.setPolicy(c,'family',0);N.setPolicy(c,'benefits',0);for(let i=0;i<60;i++){N.tick(crisis);invariant(crisis);if(!c.crisis)break}assert(!c.crisis,'recoverable bankruptcy');
 for(const difficulty of ['easy','normal','hard']){const long=N.createWorld({difficulty,seed:123});for(let i=0;i<240;i++){N.tick(long);invariant(long)}assert(long.states.slice(1).some(z=>Object.keys(z.buildings).length>14));assert(new Set(long.states.map(z=>z.pop)).size>3);console.log(difficulty+' · 240 months passed; AI populations '+long.states.slice(1).map(z=>z.pop).join(', '))}
 console.log('PASS: setup, deterministic simulation, taxes, geography, construction, bank, trade, diplomacy, recoverable bankruptcy, save and 720 simulated world-months.');
+
+// Streamlined mode: automatic state procurement really matches market supply.
+{
+ const w=N.createWorld({seed:7}),s=w.states[0];w.autoProcurement=true;
+ s.reserve.wood=0;s.reserve.stone=0;s.stock.wood=0;s.stock.stone=0;
+ for(const other of w.states.slice(1)){other.stock.wood=1000;other.stock.stone=1000;}
+ const original=JSON.stringify(s.orders);
+ N.tick(w);assert(s.lastPublicTrade.wood>0&&s.lastPublicTrade.stone>0);
+ assert.equal(JSON.stringify(s.orders),original);
+ assert.equal(N.build(w,s,'solar'),null);
+ for(let i=0;i<120;i++){N.tick(w);assert(N.validate(w));}
+ console.log('PASS: automatic construction material procurement via real trade, custom orders preserved, 120 additional months.');
+}

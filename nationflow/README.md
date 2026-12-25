@@ -11,9 +11,15 @@ NationFlow ist eine eigenständige, offlinefähige, smartphoneorientierte Staats
 - `tutorial.test.cjs`: Controller-Tests des geführten Tutorials im DOM-Testharness (`node nationflow/tutorial.test.cjs`).
 - Autosave: ausschließlich eigener LocalStorage-Schlüssel `prospektplus:nationflow:v1`. Keine Offline-Fortschreibung; App im Hintergrund oder mit offenem Dialog pausiert. Das bestehende ProspektPlus-Service-Worker-Caching ermöglicht erneutes Offline-Laden.
 
+## Einfache Regierung (Standard)
+- Vier Hauptbereiche: Übersicht, Ausbau, Finanzen und Handel. Die Übersicht zeigt Staatskasse, Einwohner, Zufriedenheit, Versorgungszustand und bei Bedarf eine priorisierte Handlungsempfehlung. Über „Nächster Monat“ lässt sich ohne Zeitdruck spielen; optional automatisch (30 Sekunden pro Monat).
+- Bauprojekte werden mit Gesamtpreis, Leistung, Bauzeit und laufenden Kosten angeboten; Materialien und Standorte werden automatisch organisiert. Die automatische Warenreserve nutzt echte Marktaufträge auf Basis des Warenbedarfs, der Staatskasse und der verfügbaren Bestände. Bei fehlendem Angebot kann ein Projekt warten müssen. Private Handels- und Produktionsmechanismen bleiben unverändert.
+- Ein gemeinsamer Einkommensteuer-Regler verschiebt alle drei Einkommenssteuersätze um dieselbe Punktzahl innerhalb ihrer Grenzen. Eine Monatsprognose zeigt den erwarteten Unterschied bei Haushaltsbilanz und Zufriedenheit. Kredite werden vereinfacht über eine feste 24-Monats-Laufzeit angeboten.
+- Die bisherige Detailansicht bleibt freiwillig im Spielmenü verfügbar. Nur in dieser Ansicht sind individuelle staatliche Handelsaufträge aktiv; deren Werte bleiben beim Wechsel unverändert gespeichert. Spielstände werden nicht zurückgesetzt.
+
 ## Geführter Einstieg
-- Ein sechsstufiges Tutorial startet beim ersten Regierungsantritt, erklärt anhand live berechneter Kennzahlen den Haushalt, Steuern, Energie, Bauprojekte, Handel und Monatswechsel. Änderungen sind freiwillig; die regulären Entscheidungsdialoge sind vollständig mit dem Spiel verbunden.
-- Die Simulation pausiert im Tutorial, außer beim expliziten Ein-Monat-Schritt. Fortschritt und Abschlussstatus werden lokal im selben Spielstand gespeichert. Überspringen ist auch innerhalb der Übungsdialoge möglich. Über das Spielmenü lässt sich die Einführung wiederholen. Bestehende Spielstände ohne Tutorialstatus werden beim nächsten Fortsetzen einmalig eingeführt, ohne ihre Spielwelt zurückzusetzen.
+- Drei kurze, überspringbare Schritte erklären Aufgabe, wichtigste Kennzahlen und den Monatswechsel. Der Spieler kann optional einen echten Spielmonat ausprobieren.
+- Die Simulation pausiert im Tutorial, außer beim expliziten Ein-Monat-Schritt. Fortschritt und Abschlussstatus werden lokal im selben Spielstand gespeichert. Alte laufende Tutorials starten im neuen, verkürzten Ablauf; abgeschlossene bleiben abgeschlossen. Über das Spielmenü lässt sich die Einführung wiederholen.
 
 ## Spielregeln
 - Jeder Staat hat eine Insel und kann alle Waren produzieren. Flachland, Gebirge, Küste haben unterschiedlich viele geeignete Standorte und Ertragsboni. Staatsbetriebe kosten Gold und verbrauchen Holz/Stein; private Unternehmen wachsen automatisch aus Nachfrage, Arbeitskräften, Steuern, Infrastruktur und Liquidität.

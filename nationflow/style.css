@@ -45,3 +45,28 @@
 @media(min-width:780px){.tutorial-main{padding:30px 26px 105px}.tutorial-footer{max-width:760px;margin:auto;border-radius:18px 18px 0 0;padding-left:28px;padding-right:28px}.tutorial-map canvas{height:220px}}
 @media(max-width:370px){.tutorial-main{padding-left:12px;padding-right:12px}.tutorial-skip{font-size:12px}.tutorial-heading p{font-size:14px}.tutorial-footer{padding-left:12px;padding-right:12px}.tutorial-footer .button{font-size:13px}.tutorial-map canvas{height:135px}}
 .tutorial-dialog-note{position:sticky;top:0;z-index:2;background:var(--panel)}
+
+/* Streamlined mode: comfortable touch targets and a clear next decision. */
+.simple-time-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.simple-time .button{min-height:44px;padding:8px 11px;font-size:12px;white-space:nowrap}
+.simple-overview{display:flex;flex-direction:column;gap:12px}
+.simple-hero{min-height:0;padding:20px 22px 23px}
+.simple-overview .metric-card{min-height:100px}
+.simple-advice{display:flex;flex-direction:column;gap:12px}
+.simple-advice>.row{padding:0}
+.simple-advice p{font-size:14px;line-height:1.55;color:var(--muted)}
+.simple-advice h2{font-size:21px}
+.simple-status .row{padding:10px 0}
+.simple-status .section-icon{height:34px;width:34px;border-radius:11px}
+.simple-status .section-icon svg{width:18px;height:18px}
+.simple-status h2{margin-bottom:8px}
+.simple-build-list .clickrow{min-height:76px}
+.simple-build-list .end{font-size:12px;max-width:28%;white-space:normal}
+.simple-note{font-size:13px;color:var(--muted);line-height:1.5;margin:16px 3px}
+.simple-finance-metrics{margin-top:12px}
+.simple-dialog-price{background:var(--panel2);box-shadow:none}
+.simple-dialog-price .metric{margin-bottom:8px}
+@media(min-width:780px){.simple-overview{max-width:700px}.simple-time-actions .button{font-size:13px}.simple-hero{min-height:128px}}
+@media(max-width:370px){.simple-time{padding:8px 10px}.simple-time .button{font-size:11px;padding:8px 7px}.simple-time-actions{gap:4px}.simple-build-list .section-icon{height:38px;width:38px}.simple-build-list .clickrow{gap:8px}}
+#flag-editor summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:650;min-height:44px;padding:12px 0}
+#flag-editor[open] summary{margin-bottom:10px}
