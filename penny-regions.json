@@ -23,6 +23,10 @@
     "2026-12-21": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1448516",
     "2026-12-28": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1451231"
   },
+  "86356-neusaess": {
+    "2026-12-21": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1448516",
+    "2026-12-28": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1451231"
+  },
   "86368": {
     "2026-12-21": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1448516",
     "2026-12-28": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1451231"
@@ -42,9 +46,5 @@
   "86666": {
     "2026-12-21": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1448507",
     "2026-12-28": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1451222"
-  },
-  "86356-neusaess": {
-    "2026-12-21": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1448516",
-    "2026-12-28": "https://penny-publish.blaetterkatalog.de/frontend/getcatalog.do?catalogId=1451231"
   }
 }
