@@ -1,32 +1,11 @@
 {
-  "updated": "24.12.2026 22:04",
+  "updated": "25.12.2026 06:39",
   "live": true,
   "failed": [],
   "sources": {
     "max": {
-      "updated": "24.12.2026 22:04",
+      "updated": "25.12.2026 06:39",
       "events": [
-        {
-          "id": "dfappointment-2025963@bistum-augsburg-portal.de",
-          "start": "2026-12-24T16:00",
-          "title": "Kindermette mit Krippenspiel, musikalische Gestaltung durch den Kinder- und Jugendchor",
-          "place": "St. Maximilian",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2025964@bistum-augsburg-portal.de",
-          "start": "2026-12-24T21:30",
-          "title": "Musikalische Einstimmung durch den Chor und die Schola St. Georg",
-          "place": "St. Maximilian",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2025965@bistum-augsburg-portal.de",
-          "start": "2026-12-24T22:00",
-          "title": "Christmette - musikalische Gestaltung mit Querflöte und Orgel",
-          "place": "St. Maximilian",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2025925@bistum-augsburg-portal.de",
           "start": "2026-12-25T11:00",
@@ -177,22 +156,8 @@
       ]
     },
     "georg": {
-      "updated": "24.12.2026 22:04",
+      "updated": "25.12.2026 06:39",
       "events": [
-        {
-          "id": "dfappointment-2025922@bistum-augsburg-portal.de",
-          "start": "2026-12-24T16:00",
-          "title": "Kindermette mit Krippenspiel",
-          "place": "St. Georg",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2025938@bistum-augsburg-portal.de",
-          "start": "2026-12-24T22:00",
-          "title": "Christmette - Musik von G. F. Händel, F. Mendelssohn u. a. - Chor und Schola St. Georg",
-          "place": "St. Georg",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2025939@bistum-augsburg-portal.de",
           "start": "2026-12-25T09:00",
@@ -400,41 +365,6 @@
     }
   },
   "events": [
-    {
-      "id": "dfappointment-2025922@bistum-augsburg-portal.de",
-      "start": "2026-12-24T16:00",
-      "title": "Kindermette mit Krippenspiel",
-      "place": "St. Georg",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025963@bistum-augsburg-portal.de",
-      "start": "2026-12-24T16:00",
-      "title": "Kindermette mit Krippenspiel, musikalische Gestaltung durch den Kinder- und Jugendchor",
-      "place": "St. Maximilian",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025964@bistum-augsburg-portal.de",
-      "start": "2026-12-24T21:30",
-      "title": "Musikalische Einstimmung durch den Chor und die Schola St. Georg",
-      "place": "St. Maximilian",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025938@bistum-augsburg-portal.de",
-      "start": "2026-12-24T22:00",
-      "title": "Christmette - Musik von G. F. Händel, F. Mendelssohn u. a. - Chor und Schola St. Georg",
-      "place": "St. Georg",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025965@bistum-augsburg-portal.de",
-      "start": "2026-12-24T22:00",
-      "title": "Christmette - musikalische Gestaltung mit Querflöte und Orgel",
-      "place": "St. Maximilian",
-      "denomination": "Katholisch"
-    },
     {
       "id": "dfappointment-2025939@bistum-augsburg-portal.de",
       "start": "2026-12-25T09:00",
