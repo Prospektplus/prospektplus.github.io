@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://feuerwehr-burgheim.de/detail/brandeinsatz-115.html",
+    "kind": "Brandeinsatz",
+    "topic": "BMA",
+    "date": "2026-11-25",
+    "alarm": "18:50",
+    "end": "19:20",
+    "duration": "30"
+  },
+  {
+    "url": "https://feuerwehr-burgheim.de/detail/sicherheitswache-61.html",
+    "kind": "Sicherheitswache",
+    "topic": "Verkehrsabsicherung Volkstrauertrag",
+    "date": "2026-11-15"
+  },
+  {
+    "url": "https://feuerwehr-burgheim.de/detail/technische-hilfeleistung-182.html",
+    "kind": "Technische Hilfeleistung",
+    "topic": "eCall ohne Spracherwiderung",
+    "date": "2026-11-10",
+    "alarm": "13:22",
+    "end": "13:42",
+    "duration": "20"
+  },
+  {
+    "url": "https://feuerwehr-burgheim.de/detail/technische-hilfeleistung-181.html",
+    "kind": "Technische Hilfeleistung",
+    "topic": "Verkehrsunfall mehrere PKW",
+    "date": "2026-11-07",
+    "alarm": "03:10",
+    "end": "04:10"
+  },
+  {
+    "url": "https://feuerwehr-burgheim.de/detail/technische-hilfeleistung-180.html",
+    "kind": "Technische Hilfeleistung",
+    "topic": "Wohnungstüröffnung akut",
+    "date": "2026-11-05",
+    "alarm": "18:55",
+    "end": "19:30",
+    "duration": "35"
+  },
+  {
+    "url": "https://feuerwehr-burgheim.de/detail/sicherheitswache-58.html",
+    "kind": "Sicherheitswache",
+    "topic": "Verkehrsabsicherung Maibaumumlegen",
+    "date": "2026-10-31"
+  }
+]
