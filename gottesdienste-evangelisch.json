@@ -1,5 +1,5 @@
 {
-  "updated": "24.12.2026 22:45",
+  "updated": "25.12.2026 06:42",
   "live": true,
   "regions": {
     "86150": [
@@ -42,6 +42,13 @@
         "id": "ev-8067220",
         "start": "2027-01-17T10:00",
         "title": "Gottesdienst",
+        "place": "St. Anna Kirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8067221",
+        "start": "2027-01-24T10:00",
+        "title": "Gottesdienst mit Abendmahl",
         "place": "St. Anna Kirche",
         "denomination": "Evangelisch"
       }
@@ -155,6 +162,13 @@
         "title": "BimBamBino-Gottesdienst",
         "place": "Dreifaltigkeitskirche",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265361",
+        "start": "2027-01-24T18:00",
+        "title": "Abendgottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
       }
     ],
     "86156": [
@@ -213,6 +227,13 @@
         "title": "Abendgottesdienst",
         "place": "Erlöserkirche",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7893401",
+        "start": "2027-01-24T10:00",
+        "title": "Brunch - Gottesdienst",
+        "place": "Erlöserkirche",
+        "denomination": "Evangelisch"
       }
     ],
     "86167": [
@@ -254,6 +275,13 @@
       {
         "id": "ev-8274617",
         "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "St. Petrus",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8274618",
+        "start": "2027-01-24T10:00",
         "title": "Gottesdienst",
         "place": "St. Petrus",
         "denomination": "Evangelisch"
@@ -301,6 +329,13 @@
         "title": "Gottesdienst",
         "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363258",
+        "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
       }
     ],
     "86456": [
@@ -345,6 +380,13 @@
         "title": "Gottesdienst",
         "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363258",
+        "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
       }
     ],
     "86356": [
@@ -382,6 +424,13 @@
         "title": "Gottesdienst mit Kindergottesdienst",
         "place": "Philippuskirche",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8228692",
+        "start": "2027-01-24T10:00",
+        "title": "Gottesdienst  - Konfis gestalten den Sonntagsgottesdienst mit PhiliBrass",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
       }
     ],
     "86356-neusaess": [
@@ -416,6 +465,13 @@
       {
         "id": "ev-8130775",
         "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "Emmauskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8130778",
+        "start": "2027-01-24T10:00",
         "title": "Gottesdienst",
         "place": "Emmauskirche",
         "denomination": "Evangelisch"
@@ -468,6 +524,20 @@
         "id": "ev-8304646",
         "start": "2027-01-17T10:00",
         "title": "Offener Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304649",
+        "start": "2027-01-24T10:00",
+        "title": "Vorstellungsgottesdienst der Konfirmand:innen",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304651",
+        "start": "2027-01-24T18:00",
+        "title": "Gottesdienst",
         "place": "Der Gute Hirte",
         "denomination": "Evangelisch"
       }
