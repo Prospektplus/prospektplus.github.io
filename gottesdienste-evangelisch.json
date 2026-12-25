@@ -1,5 +1,5 @@
 {
-  "updated": "25.12.2026 06:42",
+  "updated": "25.12.2026 09:25",
   "live": true,
   "regions": {
     "86150": [
@@ -173,20 +173,6 @@
     ],
     "86156": [
       {
-        "id": "ev-8348664",
-        "start": "2026-12-26T00:00",
-        "title": "kein Gottesdienst in der",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7893397",
-        "start": "2026-12-27T00:00",
-        "title": "kein Gottesdienst in der",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8348665",
         "start": "2026-12-31T17:00",
         "title": "Jahresschlussgottesdienst mit Abendmahl",
@@ -194,23 +180,9 @@
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8348666",
-        "start": "2027-01-01T00:00",
-        "title": "kein Gottesdienst in der",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-7893398",
         "start": "2027-01-03T10:00",
         "title": "Gottesdienst mit alkoholfr. Abendmahl",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8348669",
-        "start": "2027-01-06T00:00",
-        "title": "kein Gottesdienst in der",
         "place": "Erlöserkirche",
         "denomination": "Evangelisch"
       },
@@ -542,6 +514,56 @@
         "denomination": "Evangelisch"
       }
     ],
-    "86666": []
+    "86666": [
+      {
+        "id": "ev-8334213",
+        "start": "2026-12-25T10:30",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8334215",
+        "start": "2026-12-26T10:30",
+        "title": "Gottesdienst in der St. Georgskapelle in Burgheim",
+        "place": "St. Georgskapelle Burgheim",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8334218",
+        "start": "2026-12-31T17:00",
+        "title": "Altjahresabend-Gottesdienst",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8334221",
+        "start": "2027-01-03T09:00",
+        "title": "Gottesdienst",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8334223",
+        "start": "2027-01-10T10:30",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8334225",
+        "start": "2027-01-20T19:00",
+        "title": "Ökumen. Gottesdienst zur Gebetswoche für die Einheit der Christen",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Ökumenisch"
+      },
+      {
+        "id": "ev-8334226",
+        "start": "2027-01-24T10:30",
+        "title": "Gottesdienst",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Evangelisch"
+      }
+    ]
   }
 }
