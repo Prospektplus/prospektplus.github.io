@@ -8,7 +8,12 @@ NationFlow ist eine eigenständige, offlinefähige, smartphoneorientierte Staats
 - `map.js`: eigenständige, schematische geografische Darstellung mit ortsabhängigem Terrain, wachsender Stadt, Anlagen und Kartenwahl. Standortlimits sind Bestandteil der Simulation, nicht die Bildgeometrie; keine Einzelgebäudesimulation.
 - `style.css`: responsives Design, Hell-/Dunkelmodus des Systems, mobile Bottom Navigation, Desktop-Sidebar.
 - `engine.test.cjs`: automatisierte Tests mit Node.js (`node nationflow/engine.test.cjs`).
+- `tutorial.test.cjs`: Controller-Tests des geführten Tutorials im DOM-Testharness (`node nationflow/tutorial.test.cjs`).
 - Autosave: ausschließlich eigener LocalStorage-Schlüssel `prospektplus:nationflow:v1`. Keine Offline-Fortschreibung; App im Hintergrund oder mit offenem Dialog pausiert. Das bestehende ProspektPlus-Service-Worker-Caching ermöglicht erneutes Offline-Laden.
+
+## Geführter Einstieg
+- Ein sechsstufiges Tutorial startet beim ersten Regierungsantritt, erklärt anhand live berechneter Kennzahlen den Haushalt, Steuern, Energie, Bauprojekte, Handel und Monatswechsel. Änderungen sind freiwillig; die regulären Entscheidungsdialoge sind vollständig mit dem Spiel verbunden.
+- Die Simulation pausiert im Tutorial, außer beim expliziten Ein-Monat-Schritt. Fortschritt und Abschlussstatus werden lokal im selben Spielstand gespeichert. Überspringen ist auch innerhalb der Übungsdialoge möglich. Über das Spielmenü lässt sich die Einführung wiederholen. Bestehende Spielstände ohne Tutorialstatus werden beim nächsten Fortsetzen einmalig eingeführt, ohne ihre Spielwelt zurückzusetzen.
 
 ## Spielregeln
 - Jeder Staat hat eine Insel und kann alle Waren produzieren. Flachland, Gebirge, Küste haben unterschiedlich viele geeignete Standorte und Ertragsboni. Staatsbetriebe kosten Gold und verbrauchen Holz/Stein; private Unternehmen wachsen automatisch aus Nachfrage, Arbeitskräften, Steuern, Infrastruktur und Liquidität.
