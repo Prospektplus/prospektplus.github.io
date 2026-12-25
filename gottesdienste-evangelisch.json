@@ -1,15 +1,59 @@
 {
-  "updated": "25.12.2026 09:26",
+  "updated": "25.12.2026 10:41",
   "live": true,
   "regions": {
-    "86150": [
+    "86368": [
       {
-        "id": "ev-7891025",
-        "start": "2026-12-25T10:00",
-        "title": "Festgottesdienst mit Kantate zum Weihnachtsfest",
-        "place": "St. Anna Kirche",
+        "id": "ev-8363240",
+        "start": "2026-12-25T17:00",
+        "title": "Weihnachtliche Gedanken mit Orgelmusik",
+        "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
       },
+      {
+        "id": "ev-8363242",
+        "start": "2026-12-27T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363243",
+        "start": "2026-12-31T17:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363245",
+        "start": "2027-01-03T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363254",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363255",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363258",
+        "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86150": [
       {
         "id": "ev-8067217",
         "start": "2026-12-27T10:00",
@@ -92,13 +136,6 @@
     ],
     "86152-jakobervorstadt": [
       {
-        "id": "ev-7728338",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst am 1. Weihnachtsfeiertag gemeinsam mit der Koreanischen  Evangelischen Gemeinde",
-        "place": "Evang. Kirche St. Jakob",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8254334",
         "start": "2027-01-06T18:00",
         "title": "Salbungsgottesdienst an Epiphanias",
@@ -107,13 +144,6 @@
       }
     ],
     "86199": [
-      {
-        "id": "ev-7983714",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-7983743",
         "start": "2026-12-27T10:00",
@@ -209,13 +239,6 @@
       }
     ],
     "86167": [
-      {
-        "id": "ev-8071559",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "St. Petrus",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8071560",
         "start": "2026-12-27T10:00",
@@ -407,13 +430,6 @@
     ],
     "86356-neusaess": [
       {
-        "id": "ev-7656673",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Emmauskirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-7656679",
         "start": "2027-01-01T16:00",
         "title": "Neujahrsgottesdienst",
@@ -450,13 +466,6 @@
       }
     ],
     "86316": [
-      {
-        "id": "ev-8304634",
-        "start": "2026-12-25T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8304635",
         "start": "2026-12-26T10:00",
@@ -516,13 +525,6 @@
     ],
     "86666": [
       {
-        "id": "ev-8334213",
-        "start": "2026-12-25T10:30",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "St. Michaelskirche Rain",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8334215",
         "start": "2026-12-26T10:30",
         "title": "Gottesdienst in der St. Georgskapelle in Burgheim",
@@ -562,57 +564,6 @@
         "start": "2027-01-24T10:30",
         "title": "Gottesdienst",
         "place": "St. Michaelskirche Rain",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86368": [
-      {
-        "id": "ev-8363240",
-        "start": "2026-12-25T17:00",
-        "title": "Weihnachtliche Gedanken mit Orgelmusik",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363242",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363243",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363245",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363254",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363255",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363258",
-        "start": "2027-01-24T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
       }
     ]
