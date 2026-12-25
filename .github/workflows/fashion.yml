@@ -1,0 +1,25 @@
+name: Modeprospekte prüfen
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '33 5,13,19 * * *'
+permissions:
+  contents: write
+concurrency: fashion-flyers
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offizielle Prospekte prüfen
+        run: TZ=Europe/Berlin python3 scripts/fashion.py
+      - name: Neue Ausgaben speichern
+        if: always()
+        run: |
+          git add fashion-flyers.json
+          git diff --cached --quiet && exit 0
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Modeprospekte aktualisieren'
+          git pull --rebase
+          git push
