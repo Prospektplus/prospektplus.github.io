@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T05:43:36.900394+00:00",
+  "updated": "2026-12-25T05:46:05.846086+00:00",
   "films": [
     {
       "title": "Die Feuerzangenbowle",
@@ -24,6 +24,12 @@
       "channel": "ARTE.DE",
       "minutes": 125,
       "url": "https://www.arte.tv/de/videos/024207-000-A/chinatown/"
+    },
+    {
+      "title": "Der Hauptmann von Köpenick",
+      "channel": "ARD",
+      "minutes": 89,
+      "url": "https://www.ardmediathek.de/video/Y3JpZDovL2FyZC5kZS8xZDI0MWM1MS0wMGQ4LTQ4MmMtOGZhYy1kOGI5OTJiOWFjNjNfZ2FuemVTZW5kdW5n"
     },
     {
       "title": "Der Name der Rose",
