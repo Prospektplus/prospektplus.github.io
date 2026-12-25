@@ -22,7 +22,7 @@ const minist=[
 ];
 const siteNames={land:'Baufläche',farm:'Ackerland',coast:'Küste',river:'Fluss',forest:'Wald',rock:'Gebirge',industry:'Gewerbefläche'};
 let world=null,loadError='',saveError='',screen='start',tab='home',sub='',foreignMode='states',mapId=0,mapZoom=1,financeMode='budget',step=0,progress=0,last=performance.now(),modalOpen=false,toastTimer,renderPending=false,pressing=false;
-let flagEditorOpen=false;
+let flagEditorOpen=false,dialogRevision=0,strategyTimer=null,strategyCache=null;
 let config={name:'',capital:'',flag:N.safeFlag(N.DEFAULT_FLAG),island:'plains',difficulty:'normal'};
 try{const raw=localStorage.getItem(KEY);if(raw){const w=JSON.parse(raw);if(N.validate(w)){world=w;world.speed=0}else loadError='Der gespeicherte Spielstand ist nicht kompatibel.'}}catch(e){loadError='Lokaler Spielstand konnte nicht gelesen werden.'}
 const S=()=>world.states[0],D=()=>N.derive(world,S());
@@ -131,25 +131,83 @@ function simpleStatus(s,d){
  if(s.wellbeing<65)states.push(['Unzufriedenheit',pct(s.wellbeing)+' Zufriedenheit in der Bevölkerung.','heart']);
  return '<div class="card tight simple-status"><div class="summary-row"><h2>Lage des Landes</h2><span class="badge '+(states.length?'warn':'good')+'">'+(states.length?states.length+' Hinweise':'Stabil')+'</span></div>'+(states.length?states.map(([n,desc,ico])=>n==='Arbeitslosigkeit'?linkrow('employment',n,desc,'',ico,'#bd7c19'):row(n,desc,'',ico,'#bd7c19')).join(''):'<p class="simple-note">Keine akuten Engpässe. Du bestimmst, wie sich dein Land weiterentwickelt.</p>')+'</div>';
 }
-function employmentMetric(d,s){
- const tone=d.unemployment>=15?'negative':d.unemployment>=8?'warning':'positive';
- return '<button class="card tight metric-card employment-metric" data-action="employment" aria-label="Arbeitslosigkeit '+pct(d.unemployment)+' – Arbeitsmarkt ansehen"><div class="mini-icon '+tone+'">'+ic('brief')+'</div><div><div class="metric-label">Arbeitslosigkeit</div><div class="metric '+tone+'">'+pct(d.unemployment)+'</div><div class="small" style="margin-top:5px">'+fmt(d.unemployed)+' suchen Arbeit ›</div></div></button>';
+function insightMetric(key,label,value,detail,icon,tone=''){
+ return '<button class="card tight metric-card employment-metric insight-metric" data-action="insight:'+key+'" aria-label="'+label+' '+value+' – Details und Tipps ansehen"><div class="insight-icon-row"><div class="mini-icon '+tone+'">'+ic(icon)+'</div><span class="insight-chevron" aria-hidden="true">›</span></div><div><div class="metric-label">'+label+'</div><div class="metric '+tone+'">'+value+'</div><div class="small" style="margin-top:5px">'+detail+'</div></div></button>';
 }
-function employmentDialog(){
- const s=S(),d=D(),plan=N.laborPlan(world,s,d),last=s.lastHiring,conditions=[];
- if(d.businessClimate<50)conditions.push('Das Wirtschaftsklima bremst private Investitionen.');
- if(d.services.power<.93)conditions.push('Zu wenig Strom begrenzt zusätzliche Arbeitsplätze.');
- if(d.services.road<.85||d.services.digital<.8)conditions.push('Verkehr und Internet begrenzen das Wachstum.');
- if(d.services.water<.85)conditions.push('Die Wasserversorgung bremst Betriebe.');
- if(plan.liquidity<Math.max(100000,s.pop*20))conditions.push('Den Unternehmen fehlen ausreichend Rücklagen für neue Investitionen.');
- if(plan.serviceSpace<150)conditions.push('Gewerbeflächen und Erweiterungsmöglichkeiten sind knapp.');
- if(d.unemployment>=8&&plan.monthlyCapacity<20&&!conditions.length)conditions.push('Unter den aktuellen Bedingungen ist der Spielraum für neue Investitionen klein.');
- const hiring=last?row('Letzte Unternehmensentwicklung','Alle fünf Spieltage werden Investitionen neu entschieden.','<strong class="'+(last.change>0?'positive':last.change<0?'negative':'muted')+'">'+(last.change>0?'+':'')+fmt(last.change)+' Stellen</strong>','trend'):'';
- openDialog('Arbeitsmarkt','<div class="hero simple-hero employment-hero"><div class="metric-label">Arbeitslosigkeit</div><div class="metric xl">'+pct(d.unemployment)+'</div><small>'+fmt(d.unemployed)+' von '+fmt(d.workforce)+' Erwerbspersonen suchen Arbeit.</small></div><div class="card tight">'+row('Beschäftigt','Privatwirtschaft und Staat',fmt(d.employed),'people')+row('Private Arbeitsplätze','Kapazität der Betriebe',fmt(d.privateJobs),'factory')+row('Unternehmen','Private Betriebe',fmt(s.serviceFirms+Object.values(s.firms).reduce((a,b)=>a+b,0)),'brief')+hiring+'</div><div class="notice '+(conditions.length?'warning':'')+'">'+(conditions.length?conditions.join(' '):'Private Unternehmen können neue Stellen schaffen, wenn Nachfrage, Kapital und Infrastruktur ausreichen.')+'</div><h3>Deine politischen Hebel</h3><div class="list employment-choices">'+linkrow('strategy:corp','Unternehmenssteuer','Gewinne und Investitionen',s.policies.corp+' %','factory')+linkrow('strategy:subsidy','Wirtschaftsförderung','Unterstützt Betrieb und Wachstum',s.policies.subsidy+' %','trend')+linkrow('strategy:energyPrice','Strompreis','Kosten der Unternehmen',s.policies.energyPrice+' %','bolt')+'</div>'+(d.services.power<.93?act('employment-energy','Stromversorgung ansehen','button secondary full'):'')+'<p class="small">Arbeitsplätze entstehen nicht sofort. Unternehmen investieren alle fünf Spieltage abhängig von ihren Möglichkeiten.</p>');
+const insightMeta={
+ population:{title:'Einwohner',icon:'people',value:s=>fmt(s.pop),description:'Geburten, Sterbefälle und Zuwanderung bestimmen, wie viele Menschen in deinem Land leben.'},
+ happiness:{title:'Zufriedenheit',icon:'heart',value:s=>pct(s.wellbeing),description:'Versorgung, Kaufkraft, Arbeitsplätze und öffentliche Leistungen beeinflussen, wie zufrieden die Menschen sind.'},
+ employment:{title:'Arbeitsmarkt',icon:'brief',value:(s,d)=>pct(d.unemployment),description:'Private Unternehmen schaffen selbstständig Arbeitsplätze, sofern Nachfrage, Kapital und Infrastruktur ausreichen.'},
+ climate:{title:'Wirtschaftsklima',icon:'trend',value:(s,d)=>fmt(d.businessClimate,0)+' / 100',description:'Steuern, Stromkosten, Förderung, Kaufkraft und Infrastruktur bestimmen die Attraktivität des Wirtschaftsstandorts.'}
+};
+const serviceLabels={power:'Strom',water:'Wasser',housing:'Wohnraum',health:'Gesundheit',education:'Bildung',security:'Sicherheit',park:'Erholung',road:'Verkehr',digital:'Internet'};
+function insightConditions(key,s,d){
+ const out=[],limits={population:['housing','power','water','health'],happiness:['housing','power','water','health','security','education'],employment:['power','road','digital','water'],climate:['power','road','digital']};
+ if(key==='climate'&&d.businessClimate>=99.95)out.push('100 von 100 Punkten – dein Standort hat den Höchstwert erreicht.');
+ if(key==='employment'){
+  if(d.unemployment<=4)out.push('Die Arbeitslosigkeit ist niedrig. Ein kleiner Teil der Bevölkerung wechselt immer wieder den Arbeitsplatz.');
+  if(d.businessClimate<50)out.push('Das Wirtschaftsklima bremst private Investitionen.');
+  const plan=N.laborPlan(world,s,d);
+  if(plan.liquidity<Math.max(100000,s.pop*20))out.push('Unternehmen haben zu wenig Kapital für neue Arbeitsplätze.');
+  if(plan.serviceSpace<150)out.push('Gewerbeflächen und Erweiterungsmöglichkeiten sind knapp.');
+ }
+ if(key==='happiness'&&s.wellbeing>=95)out.push('Deine Bevölkerung ist bereits sehr zufrieden.');
+ if(key==='population'&&d.unemployment>9)out.push('Hohe Arbeitslosigkeit bremst die Zuwanderung.');
+ if(key==='happiness'&&d.food<.95)out.push('Die Nahrungsversorgung ist nicht vollständig gedeckt.');
+ for(const k of limits[key]||[])if(d.services[k]<.98)out.push(serviceLabels[k]+' deckt nur '+pct(d.services[k]*100)+' des aktuellen Bedarfs.');
+ if(s.crisis)out.push('Der Staat befindet sich in der Haushaltssanierung.');
+ return out;
 }
+function insightValue(key,snap){
+ if(key==='population')return fmt(snap.pop);
+ if(key==='happiness')return pct(snap.happy);
+ if(key==='employment')return pct(snap.unemployment);
+ return fmt(snap.climate,1)+' / 100';
+}
+function insightGain(key,r){
+ if(key==='population')return '+'+fmt(r.pop)+' Einwohner';
+ if(key==='happiness')return '+'+fmt(r.happy,1)+' Prozentpunkte Zufriedenheit';
+ if(key==='employment')return fmt(-r.unemployment,1)+' Prozentpunkte weniger Arbeitslosigkeit · '+(r.employment>0?'+':'')+fmt(r.employment)+' Beschäftigte';
+ return '+'+fmt(r.climate,1)+' Punkte Wirtschaftsklima';
+}
+function adviceTitle(a){
+ if(a.type==='build')return N.projectDef(a.id).name+' bauen';
+ const current=N.strategyValue(S(),a.key),meta=strategyMeta[a.key];
+ return meta.name+' '+(a.value<current?'senken':'erhöhen')+' ('+current+' → '+a.value+' %)';
+}
+function adviceAction(a){return a.type==='build'?'simple-build:'+a.id:'strategy-tip:'+a.key+':'+a.value;}
+function adviceCard(key,item,safeguard=false){
+ const a=item.action,r=item.result,period=a.days===60?'2 Monaten':fmt(a.days/N.DAYS,1)+' Monaten';
+ const title=adviceTitle(a),effect=safeguard?serviceLabels[a.kind]+': '+pct(Math.min(1.2,r.base.services[a.kind])*100)+' → '+pct(Math.min(1.2,r.changed.services[a.kind])*100)+' Bedarfsdeckung':insightGain(key,r);
+ const compare=safeguard?'Nach '+period+' · ohne → mit Ausbau':insightValue(key,r.base)+' → '+insightValue(key,r.changed)+' nach '+period;
+ const money=(a.type==='build'?'Investition bis '+compact(N.constructionQuote(S(),N.projectDef(a.id)).total)+' · ':'')+'Haushalt / Monat '+signed(r.money);
+ const caution=r.changed.money<0?' · Haushalt voraussichtlich im Minus':'';
+ return '<button class="advice-option" data-action="'+adviceAction(a)+'"><div class="grow"><h3>'+esc(title)+'</h3><div class="advice-effect">'+esc(effect)+'</div><div class="small">'+esc(compare)+'</div><div class="small '+(r.changed.money<0?'warning':'')+'">'+esc(money+caution)+'</div></div><span class="chev">›</span></button>';
+}
+function insightDialog(key){
+ const meta=insightMeta[key];if(!meta)return;
+ const s=S(),d=D(),conditions=insightConditions(key,s,d);
+ const value=meta.value(s,d);
+ let stats='';
+ if(key==='population')stats=row('Entwicklung am letzten Tag','',((s.stats.popChange||0)>0?'+':'')+fmt(s.stats.popChange||0),'trend')+row('Wohnraum','Bedarfsdeckung',pct(d.services.housing*100),'home')+row('Erwerbstätige','',fmt(d.employed),'brief');
+ if(key==='happiness')stats=row('Nahrungsversorgung','',pct(d.food*100),'wheat')+row('Kaufkraft','Index (100 = Ausgangsniveau)',fmt(d.purchasingPower*100,0),'wallet')+row('Zufriedenheitsziel','Unter den aktuellen Bedingungen',pct(d.satisfaction),'target');
+ if(key==='employment')stats=row('Beschäftigt','Privatwirtschaft und Staat',fmt(d.employed),'people')+row('Arbeitssuchend','von '+fmt(d.workforce)+' Erwerbspersonen',fmt(d.unemployed),'brief')+row('Private Arbeitsplätze','Kapazität der Betriebe',fmt(d.privateJobs),'factory');
+ if(key==='climate')stats=row('Unternehmenssteuer','',pct(s.policies.corp),'wallet')+row('Strompreis','100 % = Ausgangsniveau',pct(s.policies.energyPrice),'bolt')+row('Wirtschaftsförderung','',pct(s.policies.subsidy),'trend');
+ openDialog(meta.title,'<div class="hero simple-hero employment-hero"><div class="metric-label">'+(key==='employment'?'Arbeitslosigkeit':meta.title)+'</div><div class="metric xl">'+value+'</div><small>'+meta.description+'</small></div><div class="card tight">'+stats+'</div>'+(conditions.length?'<div class="notice">'+conditions.map(esc).join(' ')+'</div>':'')+'<div id="insight-advice" aria-live="polite"><h3>Passende Maßnahmen</h3><p class="small">Deine aktuelle Wirtschaft wird geprüft …</p></div>');
+ const token=dialogRevision,source=world;
+ setTimeout(()=>{
+  if(!dialog.open||token!==dialogRevision||source!==world)return;
+  let advice;try{advice=N.evaluateAdvice(world,key)}catch(err){console.error(err);$('#insight-advice').innerHTML='<p class="notice warning">Die Prognose konnte nicht berechnet werden. Es wurde nichts im Spielstand verändert.</p>';return;}
+  const base=advice.baseline.end,forecast='<div class="advice-baseline"><span class="small">In 2 Monaten ohne neue Entscheidung</span><strong>'+insightValue(key,base)+'</strong></div>';
+  const safe=advice.capacity.length?'<h3>Versorgung absichern</h3>'+advice.capacity.map(item=>adviceCard(key,item,true)).join(''):'';
+  const empty=key==='climate'&&d.businessClimate>=99.95?'Der Höchstwert ist bereits erreicht. Zusätzliche Vergünstigungen sind aktuell möglicherweise unnötig.':key==='employment'&&d.unemployment<=4?'Der Arbeitsmarkt ist nahe an der Vollbeschäftigung. Eine weitere Vergünstigung würde aktuell kaum zusätzliche Beschäftigung bewirken.':'Keine der geprüften Einzelmaßnahmen verbessert diese Kennzahl aktuell ausreichend, ohne den Haushalt zu gefährden.';
+  $('#insight-advice').innerHTML=forecast+'<h3>Passende Maßnahmen</h3>'+(advice.verified.length?advice.verified.map(item=>adviceCard(key,item)).join(''):'<p class="notice">'+empty+'</p>')+safe+'<p class="small advice-note">Berechnet aus deinem Spielstand gegenüber unveränderter Politik. Antippen öffnet die konkrete Entscheidung; es wird nichts automatisch geändert. Prognosen gelten nur bei ansonsten unverändertem Spielverlauf.</p>';
+ },20);
+}
+function employmentDialog(){insightDialog('employment')}
 function simpleOverview(){
  const s=S(),d=D(),daily=s.lastDayFinance;
- return header('Dein Staat',esc(s.capital))+'<div class="simple-overview"><div class="hero simple-hero"><div class="metric-label">Staatskasse</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+' mono">'+signed(s.balance)+' / Monat'+(!daily?' · Prognose':' · Hochrechnung')+'</div>'+(daily?'<div class="daily-cash"><span>Letzter Tag</span><strong>'+signed(daily.balance)+'</strong></div>':'')+'</div><div class="grid">'+metric('Einwohner',fmt(s.pop),s.stats.popChange?((s.stats.popChange>0?'+':'')+fmt(s.stats.popChange)+' am letzten Tag'):'Menschen in deinem Land','people')+metric('Zufriedenheit',pct(s.wellbeing),s.wellbeing>=80?'Sehr zufrieden':s.wellbeing>=65?'Zufrieden':'Unzufrieden','heart')+employmentMetric(d,s)+metric('Wirtschaftsklima',fmt(d.businessClimate,0)+' / 100',d.businessClimate>=70?'Attraktiver Standort':d.businessClimate>=40?'Solider Standort':'Schwacher Standort','trend')+'</div>'+simpleStatus(s,d)+'<div class="card tight simple-status"><h2>Versorgung</h2>'+[['Nahrung',d.food,'wheat'],['Strom',d.services.power,'bolt'],['Wasser',d.services.water,'droplet'],['Wohnraum',d.services.housing,'home'],['Gesundheit',d.services.health,'health'],['Bildung',d.services.education,'education']].map(([n,v,i])=>row(n,'',v>=.99?'<span class="badge good">Gut</span>':v>=.8?'<span class="badge warn">Knapp</span>':'<span class="badge bad">Mangel</span>',i)).join('')+'</div>'+(s.projects.length?section('Bauprojekte',act('government:construction','Alle Projekte','text-btn'))+projectQueue(s,true):'')+'</div>';
+ return header('Dein Staat',esc(s.capital))+'<div class="simple-overview"><div class="hero simple-hero"><div class="metric-label">Staatskasse</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+' mono">'+signed(s.balance)+' / Monat'+(!daily?' · Prognose':' · Hochrechnung')+'</div>'+(daily?'<div class="daily-cash"><span>Letzter Tag</span><strong>'+signed(daily.balance)+'</strong></div>':'')+'</div><div class="grid">'+insightMetric('population','Einwohner',fmt(s.pop),s.stats.popChange?((s.stats.popChange>0?'+':'')+fmt(s.stats.popChange)+' am letzten Tag'):'Menschen in deinem Land','people')+insightMetric('happiness','Zufriedenheit',pct(s.wellbeing),s.wellbeing>=80?'Sehr zufrieden':s.wellbeing>=65?'Zufrieden':'Unzufrieden','heart')+insightMetric('employment','Arbeitslosigkeit',pct(d.unemployment),fmt(d.unemployed)+' suchen Arbeit','brief',d.unemployment>=15?'negative':d.unemployment>=8?'warning':'positive')+insightMetric('climate','Wirtschaftsklima',fmt(d.businessClimate,0)+' / 100',d.businessClimate>=70?'Attraktiver Standort':d.businessClimate>=40?'Solider Standort':'Schwacher Standort','trend')+'</div>'+simpleStatus(s,d)+'<div class="card tight simple-status"><h2>Versorgung</h2>'+[['Nahrung',d.food,'wheat'],['Strom',d.services.power,'bolt'],['Wasser',d.services.water,'droplet'],['Wohnraum',d.services.housing,'home'],['Gesundheit',d.services.health,'health'],['Bildung',d.services.education,'education']].map(([n,v,i])=>row(n,'',v>=.99?'<span class="badge good">Gut</span>':v>=.8?'<span class="badge warn">Knapp</span>':'<span class="badge bad">Mangel</span>',i)).join('')+'</div>'+(s.projects.length?section('Bauprojekte',act('government:construction','Alle Projekte','text-btn'))+projectQueue(s,true):'')+'</div>';
 }
 const strategyPolicies=[
  ['corp','Unternehmenssteuer','Gewinne und Investitionen','factory'],
@@ -158,7 +216,7 @@ const strategyPolicies=[
  ['energyPrice','Strompreis','Wettbewerbsfähigkeit und Einnahmen','bolt'],
  ['subsidy','Wirtschaftsförderung','Unternehmensinvestitionen','trend']
 ];
-function strategyValue(s,k){if(k==='social')return Math.round((s.policies.pension/250*.45+s.policies.benefits/300*.30+s.policies.family/50*.25)*100/25)*25;return s.policies[k]}
+function strategyValue(s,k){return N.strategyValue(s,k)}
 function strategyLabel(k,v){return fmt(v)+' %'}
 function simpleGovernmentPage(){
  const s=S();
@@ -179,7 +237,7 @@ function simpleBuildDialog(id){
  const p=N.projectDef(id);if(!p)return;const s=S(),err=simpleProjectError(p),quote=N.constructionQuote(s,p),cost=quote.total,cap=p.kind==='power'?fmt(p.capacity)+' MW':p.kind==='firm'?fmt(p.capacity)+' t/Monat':p.kind==='research'?'Forschungsleistung':p.kind==='port'?fmt(p.capacity)+' t/Monat':fmt(p.capacity)+' zusätzliche Kapazität';
  openDialog(esc(simpleProjectName(p)),'<p class="help-text">'+simpleBenefit(p)+'</p><div class="card simple-dialog-price"><div class="metric-label">Maximaler Gesamtpreis</div><div class="metric xl">'+compact(cost)+'</div><small>Inklusive benötigter Baumaterialien. Nicht benötigtes Materialbudget erhältst du automatisch zurück.</small></div>'+row('Bauzeit','Bei ausreichendem Material',(p.months*N.DAYS)+' Tage','clock')+row('Zusätzliche Leistung','',cap,'plus')+row('Arbeitsplätze','',fmt(p.jobs),'people')+row('Betrieb pro Monat','',compact(p.upkeep+p.jobs*1450),'wallet')+(err?'<div class="notice warning">'+err+'</div>':quote.budget>0?'<div class="notice">Baumaterial wird während der Bauzeit automatisch eingekauft. Bei Lieferengpässen kann sich die Fertigstellung verzögern.</div>':'')+act('build-confirm:'+id,'Bau beauftragen','button full',err?'disabled':''));
 }
-function applySimpleTax(s,v){v=cl(Math.round(v),0,50);if(v===s.policies.taxMid)return;N.setPolicy(s,'taxLow',v-5);N.setPolicy(s,'taxMid',v);N.setPolicy(s,'taxHigh',v+6);}
+function applySimpleTax(s,v){return N.setStrategy(s,'income',v)}
 const strategyMeta={
  income:{name:'Einkommensteuer',desc:'Niedrige Steuern lassen Menschen mehr Geld zum Leben. Hohe Steuern stärken die Staatskasse, können aber Zuwanderung und Kaufkraft bremsen.',min:0,max:50,step:1},
  corp:{name:'Unternehmenssteuer',desc:'Eine niedrige Gewinnsteuer erleichtert private Investitionen. Hohe Steuern bringen kurzfristig mehr Einnahmen.',min:0,max:40,step:1},
@@ -187,45 +245,67 @@ const strategyMeta={
  education:{name:'Bildungsbudget',desc:'Mehr Geld für Bildung verbessert die Nutzung der Schulen und den Bildungsstand. Gut ausgebildete Menschen erhöhen die Produktivität langfristig.',min:60,max:150,step:10},
  energyPrice:{name:'Strompreis',desc:'Günstiger Strom entlastet Haushalte und Unternehmen. Ein höherer Tarif bringt dem Staat mehr Geld.',min:60,max:140,step:10},
  subsidy:{name:'Wirtschaftsförderung',desc:'Der Staat finanziert Investitionen privater Unternehmen. Das verbessert ihre Wachstumschancen, kostet aber laufend Geld.',min:0,max:10,step:1},
- tariff:{name:'Importzoll',desc:'Zölle bringen Einnahmen und verteuern eingeführte Waren. Niedrige Zölle erleichtern den Handel und entlasten die Verbraucher.',min:0,max:25,step:1}
+ tariff:{name:'Importzoll',desc:'Nur private Importe aus Staaten ohne Freihandelsabkommen werden verzollt. Ohne solche Einfuhren hat der Satz kaum Auswirkungen.',min:0,max:25,step:1}
 };
-function applyStrategy(s,k,v){
- if(k==='income')applySimpleTax(s,v);
- else if(k==='social'){for(const [id,base] of [['benefits',300],['pension',250],['family',50]])N.setPolicy(s,id,base*v/100);}
- else N.setPolicy(s,k,v);
-}
+function applyStrategy(s,k,v){return N.setStrategy(s,k,v)}
 function strategyPreview(k,v){
- const a=JSON.parse(JSON.stringify(world)),b=JSON.parse(JSON.stringify(world));applyStrategy(b.states[0],k,v);
- const da=N.derive(a,a.states[0]),db=N.derive(b,b.states[0]);
- // Both forecasts start at precisely the same state and use the same random seed.
- for(let i=0;i<7;i++){N.advanceDay(a);N.advanceDay(b);}
- const x=a.states[0],y=b.states[0];
- return {money:y.balance-x.balance,happy:db.satisfaction-da.satisfaction,climate:db.businessClimate-da.businessClimate,power:(db.purchasingPower-da.purchasingPower)*100,learning:(db.learningRate-da.learningRate)*12,week:y.treasury-x.treasury,jobs:y.stats.privateJobs-x.stats.privateJobs};
+ const source=world,day=world.month*N.DAYS+(world.day||0);
+ if(!strategyCache||strategyCache.source!==source||strategyCache.day!==day||strategyCache.key!==k){
+  strategyCache={source,day,key:k,baseline:N.projectForecast(world),results:new Map()};
+ }
+ if(strategyCache.results.has(v))return strategyCache.results.get(v);
+ const current=N.strategyValue(S(),k),base=strategyCache.baseline;
+ const changed=v===current?base:N.projectForecast(world,{type:'policy',key:k,value:v});
+ const r=N.compareForecast(base,changed);strategyCache.results.set(v,r);return r;
 }
-function strategyDialog(k){
+function deltaText(n,d=1,unit=''){const rounded=Number(n.toFixed(d));return (rounded>0?'+':'')+fmt(rounded,d)+unit}
+function coloredDelta(n,text,invert=false){return '<strong class="'+(Math.abs(n)<.00001?'muted':(invert?-n:n)>0?'positive':'negative')+'">'+text+'</strong>'}
+function policyComparisonRow(label,base,changed,delta,icon,invert=false){
+ const integer=label==='Beschäftigte'||label==='Private Arbeitsplätze',n=Number(delta.toFixed(integer?0:1));
+ return row(label,base+' → '+changed,coloredDelta(n,deltaText(n,integer?0:1,integer?'':' Pkt.'),invert),icon);
+}
+function strategyDialog(k,suggested){
  const m=strategyMeta[k];if(!m)return;
- const s=S(),value=k==='income'?s.policies.taxMid:strategyValue(s,k),range=k==='income'?'simple-tax-range':'strategy-range',valueId=k==='income'?'simple-tax-value':'strategy-value',previewId=k==='income'?'simple-tax-preview':'strategy-preview';
- openDialog(m.name,'<p class="help-text">'+m.desc+'</p><div class="card simple-dialog-price"><div class="metric-label">'+(k==='income'?'Satz für mittlere Einkommen':k==='social'||k==='education'||k==='energyPrice'?'100 % = Ausgangsniveau':'Neuer Wert')+'</div><div class="metric xl" id="'+valueId+'">'+strategyLabel(k,value)+'</div><input id="'+range+'" type="range" min="'+m.min+'" max="'+m.max+'" step="'+m.step+'" value="'+cl(value,m.min,m.max)+'" aria-label="'+m.name+'"><div class="summary-row small"><span>'+m.min+' %</span><span>'+m.max+' %</span></div></div><div id="'+previewId+'"></div>'+act(k==='income'?'simple-tax-save':'strategy-save:'+k,'Entscheidung übernehmen','button full'));
+ const s=S(),current=N.strategyValue(s,k),value=Number.isFinite(suggested)?cl(suggested,m.min,m.max):current,range=k==='income'?'simple-tax-range':'strategy-range',valueId=k==='income'?'simple-tax-value':'strategy-value',previewId=k==='income'?'simple-tax-preview':'strategy-preview';
+ openDialog(m.name,'<p class="help-text">'+m.desc+'</p><div class="card simple-dialog-price"><div class="summary-row"><div class="metric-label">Neuer Wert</div><span class="small">Aktuell '+strategyLabel(k,current)+'</span></div><div class="metric xl" id="'+valueId+'">'+strategyLabel(k,value)+'</div><input id="'+range+'" type="range" min="'+m.min+'" max="'+m.max+'" step="'+m.step+'" value="'+cl(value,m.min,m.max)+'" aria-label="'+m.name+'"><div class="summary-row small"><span>'+m.min+' %</span><span>'+m.max+' %</span></div></div><div id="'+previewId+'" aria-live="polite"></div>'+act(k==='income'?'simple-tax-save':'strategy-save:'+k,'Entscheidung übernehmen','button full'));
+ const token=dialogRevision;
  const show=()=>{
+  if(!dialog.open||token!==dialogRevision)return;
   const v=+$('#'+range).value;$('#'+valueId).textContent=strategyLabel(k,v);
-  const r=strategyPreview(k,v),delta=(n,d=1)=>(n>0?'+':'')+fmt(n,d)+' Pkt.',colored=(n,txt)=>'<strong class="'+(n>0.005?'positive':n<-.005?'negative':'muted')+'">'+txt+'</strong>';
-  const laborFocus=['corp','energyPrice','subsidy'].includes(k);
-  const laborEffect=row('Private Arbeitsplätze','Zusätzliche Stellen nach 7 Tagen',colored(r.jobs,(r.jobs>0?'+':'')+fmt(r.jobs)),'brief');
-  const indicator=k==='education'?row('Bildungsentwicklung','Zusätzlicher Fortschritt pro Jahr',colored(r.learning,delta(r.learning,2)),'education'):k==='social'||k==='income'||k==='tariff'?row('Kaufkraft','Sofortiger Einfluss',colored(r.power,delta(r.power)),'people'):row('Wirtschaftsklima','Sofortiger Einfluss',colored(r.climate,delta(r.climate)),'trend');
-  $('#'+previewId).innerHTML='<div class="strategy-preview-card"><h3>Wirkung gegenüber unverändert</h3>'+row('Staatshaushalt','Monatsrate nach 7 Tagen',colored(r.money,signed(r.money)),'wallet')+(laborFocus?laborEffect:row('Zufriedenheit','Langfristiger Zielwert',colored(r.happy,delta(r.happy)),'heart'))+indicator+'<p class="small">Prognose aus der laufenden Simulation, keine garantierte Entwicklung.</p></div>';
+  const r=strategyPreview(k,v),a=r.base,b=r.changed,unchanged=v===current;
+  const focus=['corp','energyPrice','subsidy'].includes(k);
+  let indicator=k==='education'?policyComparisonRow('Bildungsstand',fmt(a.education,1),fmt(b.education,1),r.education,'education'):k==='social'||k==='income'?policyComparisonRow('Zufriedenheit',pct(a.happy),pct(b.happy),r.happy,'heart'):k==='tariff'?policyComparisonRow('Kaufkraft',fmt(a.power*100,1),fmt(b.power*100,1),r.power,'people'):policyComparisonRow('Wirtschaftsklima',fmt(a.climate,1),fmt(b.climate,1),r.climate,'trend');
+  let explanation='';
+  if(unchanged)explanation='<div class="notice">Der Regler steht auf dem aktuellen Wert. Bewege ihn, um die Folgen einer Änderung zu sehen.</div>';
+  else if(Math.abs(r.employment)<1&&Math.abs(r.unemployment)<.1){
+   if(b.unemployment<=4)explanation='<div class="notice">Kaum zusätzliche Beschäftigung: Der Arbeitsmarkt liegt bereits nahe an der Vollbeschäftigung.</div>';
+   else if(b.services.power<.9||b.services.road<.8||b.services.digital<.8)explanation='<div class="notice warning">Infrastrukturengpässe begrenzen die Wirkung auf den Arbeitsmarkt.</div>';
+   else explanation='<div class="notice">Unter den aktuellen Bedingungen entstehen durch diese Änderung innerhalb von zwei Monaten kaum zusätzliche Arbeitsplätze.</div>';
+  }
+  $('#'+previewId).innerHTML='<div class="strategy-preview-card"><h3>Prognose in 2 Spielmonaten</h3><p class="small">'+(unchanged?'Ohne Änderung der Politik.':'Ohne Änderung → mit deiner Entscheidung')+'</p>'+
+   row('Staatshaushalt',unchanged?'Monatliche Hochrechnung':compact(a.money)+' → '+compact(b.money),unchanged?compact(b.money):coloredDelta(r.money,signed(r.money)),'wallet')+
+   (unchanged?row('Beschäftigte','Öffentlich und privat',fmt(b.employment),'brief')+row('Arbeitslosenquote','',pct(b.unemployment),'people')+(focus?row('Private Arbeitsplätze','Kapazität der Betriebe',fmt(b.privateJobs),'factory'):'')+
+   row(focus?'Wirtschaftsklima':k==='education'?'Bildungsstand':k==='tariff'?'Kaufkraft':'Zufriedenheit','',focus?fmt(b.climate,1)+' / 100':k==='education'?fmt(b.education,1):k==='tariff'?fmt(b.power*100,1):pct(b.happy),focus?'trend':'heart'):
+   policyComparisonRow('Beschäftigte',fmt(a.employment),fmt(b.employment),r.employment,'brief')+
+   policyComparisonRow('Arbeitslosenquote',pct(a.unemployment),pct(b.unemployment),r.unemployment,'people',true)+
+   (focus?policyComparisonRow('Private Arbeitsplätze',fmt(a.privateJobs),fmt(b.privateJobs),r.jobs,'factory'):'')+indicator)+explanation+
+   '<p class="small">Berechnet mit deiner tatsächlichen Wirtschaft. Andere Entscheidungen und unerwartete Entwicklungen können das Ergebnis verändern.</p></div>';
  };
- $('#'+range).value=String(cl(value,m.min,m.max));$('#'+range).oninput=show;show();
+ $('#'+range).value=String(cl(value,m.min,m.max));
+ $('#'+range).oninput=()=>{const v=+$('#'+range).value;$('#'+valueId).textContent=strategyLabel(k,v);$('#'+previewId).innerHTML='<p class="small preview-loading">Prognose wird berechnet …</p>';clearTimeout(strategyTimer);strategyTimer=setTimeout(show,140)};
+ show();
 }
 function simpleTaxDialog(){strategyDialog('income')}
 function recentDecision(){
  const r=world.lastDecision;
  if(!r||(world.month*N.DAYS+(world.day||0))-r.when>7)return '';
- return '<div class="card decision-result"><div class="small">Letzte Entscheidung · '+esc(r.name)+'</div><h3>'+esc(r.value)+'</h3><div class="grid">'+metricInner('Haushalt / Monat',signed(r.money))+metricInner(r.key==='education'?'Bildungsentwicklung':r.key==='social'||r.key==='income'||r.key==='tariff'?'Kaufkraft':'Wirtschaftsklima',((r.key==='education'?r.learning:r.key==='social'||r.key==='income'||r.key==='tariff'?r.power:r.climate)>0?'+':'')+fmt(r.key==='education'?r.learning:r.key==='social'||r.key==='income'||r.key==='tariff'?r.power:r.climate,1)+' Pkt.')+'</div><p class="small">Prognose der Veränderung gegenüber unverändert.</p></div>';
+ const jobs=Number.isFinite(r.employment)?metricInner('Beschäftigte (Prognose)',deltaText(r.employment,0)):'';
+ return '<div class="card decision-result"><div class="small">Letzte Entscheidung · '+esc(r.name)+'</div><h3>'+esc(r.value)+'</h3><div class="grid">'+metricInner('Haushalt / Monat',signed(r.money))+(jobs||metricInner('Wirtschaftsklima',deltaText(r.climate||0,1,' Pkt.')))+'</div><p class="small">Prognose gegenüber unverändert nach zwei Spielmonaten.</p></div>';
 }
 function commitStrategy(k,v){
  const s=S(),r=strategyPreview(k,v);applyStrategy(s,k,v);
- world.lastDecision={name:strategyMeta[k].name,value:strategyLabel(k,v),money:r.money,climate:r.climate,happy:r.happy,power:r.power,learning:r.learning,when:world.month*N.DAYS+(world.day||0),key:k};
- closeDialog();update();notify('Entscheidung übernommen. '+(Math.abs(r.climate)>=.1?'Wirtschaftsklima '+(r.climate>0?'+':'')+fmt(r.climate,1)+' Pkt.':'Die neue Politik wirkt ab dem nächsten Spieltag.'));
+ world.lastDecision={name:strategyMeta[k].name,value:strategyLabel(k,v),money:r.money,climate:r.climate,happy:r.happy,power:r.power,learning:r.learning,employment:r.employment,unemployment:r.unemployment,jobs:r.jobs,when:world.month*N.DAYS+(world.day||0),key:k};
+ closeDialog();update();notify('Entscheidung übernommen. '+(Math.abs(r.employment)>=1?'Prognose: '+deltaText(r.employment,0)+' Beschäftigte nach 2 Monaten.':'Die neue Politik wirkt ab dem nächsten Spieltag.'));
 }
 function simpleFinances(){
  const s=S(),f=s.lastFinance,debt=N.debt(s);
@@ -239,7 +319,7 @@ function simpleLoanDialog(){
  const preview=()=>{const a=+$('#simple-loan-amount').value,rate=N.loanRate(world,s);$('#simple-loan-preview').innerHTML=row('Erste Monatsrate','Zinsen und Tilgung',compact(a/24+a*rate/12),'wallet')+row('Zinssatz pro Jahr','',pct(rate*100),'bank');};$('#simple-loan-amount').onchange=preview;$('#simple-loan-amount').value=String(amounts[0]);preview();
 }
 function simpleWorld(){
- const s=S();return header('Handel','Deine Insel ist mit acht anderen Staaten verbunden.')+'<div class="card simple-advice"><div class="row">'+iconbox('ship','#21815d')+'<div class="grow"><h2>Automatischer Handel</h2></div><span class="badge good">Aktiv</span></div><p>Unternehmen kaufen und verkaufen Waren selbstständig. Der Staat organisiert zusätzlich Baumaterial und Reserven. Du musst keine einzelnen Waren bestellen.</p><div class="grid">'+metricInner('Exporte',compact(s.tradeTotals.exports))+metricInner('Importe',compact(s.tradeTotals.imports))+'</div><p class="small">Waren werden nur bei vorhandenen Angeboten, Geld und Transportkapazität gehandelt.</p></div>'+section('Handelspolitik')+'<div class="list">'+linkrow('strategy:tariff','Importzoll','Kosten eingeführter Waren',s.policies.tariff+' %','ship')+'</div>'+section('Andere Staaten')+'<div class="list">'+world.states.slice(1).map(x=>'<button class="clickrow" data-action="simple-country:'+x.id+'">'+flag(x)+'<div class="grow"><h3>'+esc(x.name)+'</h3><div class="small">'+fmt(x.pop)+' Einwohner</div></div><span class="chev">›</span></button>').join('')+'</div>'+act('country-map:0','Meine Insel ansehen','button secondary full','style="margin-top:14px"');
+ const s=S();return header('Handel','Deine Insel ist mit acht anderen Staaten verbunden.')+'<div class="card simple-advice"><div class="row">'+iconbox('ship','#21815d')+'<div class="grow"><h2>Automatischer Handel</h2></div><span class="badge good">Aktiv</span></div><p>Unternehmen kaufen und verkaufen Waren selbstständig. Der Staat organisiert zusätzlich Baumaterial und Reserven. Du musst keine einzelnen Waren bestellen.</p><div class="grid">'+metricInner('Exporte',compact(s.tradeTotals.exports))+metricInner('Importe',compact(s.tradeTotals.imports))+'</div><p class="small">Waren werden nur bei vorhandenen Angeboten, Geld und Transportkapazität gehandelt.</p>'+(s.policies.tariff>3?'<p class="small">Bestehender Importzoll: '+pct(s.policies.tariff)+' (änderbar in der Detailansicht).</p>':'')+'</div>'+section('Handelsbilanz')+'<div class="card tight">'+row('Exporte minus Importe','Laufender Spielmonat','<strong class="'+(s.tradeTotals.exports>=s.tradeTotals.imports?'positive':'negative')+'">'+signed(s.tradeTotals.exports-s.tradeTotals.imports)+'</strong>','trend')+'</div>'+section('Andere Staaten')+'<div class="list">'+world.states.slice(1).map(x=>'<button class="clickrow" data-action="simple-country:'+x.id+'">'+flag(x)+'<div class="grow"><h3>'+esc(x.name)+'</h3><div class="small">'+fmt(x.pop)+' Einwohner</div></div><span class="chev">›</span></button>').join('')+'</div>'+act('country-map:0','Meine Insel ansehen','button secondary full','style="margin-top:14px"');
 }
 function simpleCountry(id){
  const o=world.states[id],s=S();if(!o||id===0)return;
@@ -304,8 +384,8 @@ function renderSetup(){screen='setup';const f=config.flag;let body='';
  else if(step===1){body='<div><h1>Deine Insel.</h1><p class="intro" style="margin-top:10px">Jede Insel hat alle Ressourcen – die Geografie bestimmt die Vorteile.</p></div>'+N.ISLANDS.map(i=>'<button class="choice '+(config.island===i.id?'active':'')+'" data-action="island:'+i.id+'"><span class="mini-map"><canvas data-terrain="'+i.id+'" aria-hidden="true"></canvas></span><div class="grow"><h3>'+i.name+'</h3><div class="small">'+i.desc+'</div></div><span class="check">'+(config.island===i.id?'✓':'')+'</span></button>').join('')}
  else{body='<div><h1>Deine Herausforderung.</h1><p class="intro" style="margin-top:10px">Wähle die wirtschaftlichen Startbedingungen.</p></div>'+Object.entries(N.DIFFICULTY).map(([k,d])=>'<button class="choice '+(config.difficulty===k?'active':'')+'" data-action="difficulty:'+k+'"><div class="grow"><h3>'+d.name+'</h3><div class="small">'+compact(d.cash)+' Startvermögen · '+(k==='easy'?'günstigere Kredite':k==='hard'?'strengere Kredite, höhere Preisschwankungen':'ausgewogene Marktbedingungen')+'</div></div><span class="check">'+(config.difficulty===k?'✓':'')+'</span></button>').join('')+'<div class="card"><div class="row">'+flag({flag:f})+'<div class="grow"><h3>'+esc(config.name)+'</h3><div class="small">'+esc(config.capital)+'</div></div></div>'+row('Bevölkerung','',fmt(10000))+row('Staatsvermögen','',compact(N.DIFFICULTY[config.difficulty].cash))+row('Internationales Umfeld','','8 weitere Inselstaaten')+'</div><p class="small">Du beginnst mit einer funktionierenden Hauptstadt, Betrieben, Hafen, Grundversorgung und öffentlichen Einrichtungen. Es gibt keine Siegbedingung.</p>'}
  root.innerHTML='<main class="onboarding" style="justify-content:flex-start"><div class="onboarding-header"><div class="wordmark"><span class="logo">'+ic('government')+'</span> NationFlow</div>'+act('setup-cancel','Abbrechen','text-btn')+'</div><div class="stepbar">'+[0,1,2].map(i=>'<i class="'+(i<=step?'active':'')+'"></i>').join('')+'</div>'+body+'<div class="onboard-actions">'+(step>0?act('setup-back','Zurück','button tertiary'):'')+act('setup-next',step===2?'Staat gründen':'Weiter','button')+'</div></main>';drawMaps()}
-function openDialog(title,body){if(dialog.open)dialog.close();dialog.innerHTML='<div class="dialog-body"><div class="dialog-top"><h2 id="dialog-title">'+title+'</h2>'+act('close-dialog',ic('close'),'icon-btn','aria-label="Schließen"')+'</div>'+(tutorialActive()?'<div class="tutorial-dialog-note"><small>Tutorial · Änderungen sind freiwillig</small>'+act('tutorial-skip','Tutorial überspringen','text-btn tutorial-skip')+'</div>':'')+body+'</div>';dialog.showModal();modalOpen=true;const label=$('#save-label');if(label)label.textContent='Entscheidung · pausiert'}
-function closeDialog(){if(dialog.open)dialog.close();modalOpen=false;last=performance.now();const label=$('#save-label');if(label&&world)label.textContent=world.speed?'Zeit läuft':'Pausiert'}
+function openDialog(title,body){clearTimeout(strategyTimer);dialogRevision++;strategyCache=null;if(dialog.open)dialog.close();dialog.innerHTML='<div class="dialog-body"><div class="dialog-top"><h2 id="dialog-title">'+title+'</h2>'+act('close-dialog',ic('close'),'icon-btn','aria-label="Schließen"')+'</div>'+(tutorialActive()?'<div class="tutorial-dialog-note"><small>Tutorial · Änderungen sind freiwillig</small>'+act('tutorial-skip','Tutorial überspringen','text-btn tutorial-skip')+'</div>':'')+body+'</div>';dialog.showModal();modalOpen=true;const label=$('#save-label');if(label)label.textContent='Entscheidung · pausiert'}
+function closeDialog(){clearTimeout(strategyTimer);dialogRevision++;strategyCache=null;if(dialog.open)dialog.close();modalOpen=false;last=performance.now();const label=$('#save-label');if(label&&world)label.textContent=world.speed?'Zeit läuft':'Pausiert'}
 dialog.addEventListener('close',()=>{if(!dialog.open){modalOpen=false;last=performance.now();const label=$('#save-label');if(label&&world)label.textContent=world.speed?'Zeit läuft':'Pausiert'}});dialog.addEventListener('cancel',()=>{modalOpen=false;last=performance.now()});dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()});
 function policyDialog(k){const s=S(),p=N.POLICIES[k];if(!p)return;const value=s.policies[k];openDialog(esc(p.name),'<p class="help-text">'+esc(p.desc)+'</p><div class="card" style="box-shadow:none;background:var(--panel2)"><div class="metric-label">Neuer Wert</div><div class="metric xl" id="policy-value">'+fmt(value)+p.unit+'</div><input id="policy-range" type="range" min="'+p.min+'" max="'+p.max+'" step="'+p.step+'" value="'+value+'" aria-label="'+esc(p.name)+'"><div class="summary-row small"><span>'+p.min+p.unit+'</span><span>Aktuell '+value+p.unit+'</span><span>'+p.max+p.unit+'</span></div></div><div id="policy-preview"></div><p class="small">Prognose für den nächsten Monat bei sonst unveränderten Entscheidungen; keine Garantie für den weiteren Verlauf.</p>'+act('policy-save:'+k,'Änderung übernehmen','button full'));const slider=$('#policy-range');slider.oninput=()=>forecast(k,+slider.value);forecast(k,value)}
 function forecast(k,value){const p=N.POLICIES[k],a=JSON.parse(JSON.stringify(world)),b=JSON.parse(JSON.stringify(world));N.setPolicy(b.states[0],k,value);N.tick(a);N.tick(b);const s=a.states[0],t=b.states[0];$('#policy-value').textContent=fmt(value)+p.unit;const diff=[['Haushaltsbilanz',t.balance-s.balance,'g'],['Zufriedenheit',t.wellbeing-s.wellbeing,'p'],['Arbeitslosigkeit',t.stats.unemployment-s.stats.unemployment,'p'],['Armutsquote',(t.stats.poverty-s.stats.poverty)*100,'p'],['Umweltqualität',t.environment-s.environment,'p'],['Bildungsstand',t.education-s.education,'p'],['Stromverbrauch / Bedarf',t.stats.energyNeed-s.stats.energyNeed,'m'],['Warenproduktion',Object.values(t.stats.production).reduce((a,b)=>a+b,0)-Object.values(s.stats.production).reduce((a,b)=>a+b,0),'t']];$('#policy-preview').innerHTML='<h3>Prognose · Veränderung gegenüber unverändert</h3><div>'+diff.filter((r,i)=>i===0||i===1||Math.abs(r[1])>.015).slice(0,6).map(([n,v,u])=>row(n,'','<strong class="'+(v>0?(n==='Arbeitslosigkeit'||n==='Armutsquote'?'negative':'positive'):v<0?(n==='Arbeitslosigkeit'||n==='Armutsquote'?'positive':'negative'):'muted')+'">'+(u==='g'?signed(v):(v>0?'+':'')+fmt(v,u==='p'?2:1)+(u==='p'?' Pkt.':u==='m'?' MW':' t'))+'</strong>')).join('')+'</div>'}
@@ -341,6 +421,8 @@ function handleAction(a){const [op,...arr]=a.split(':'),k=arr.join(':');const s=
  case 'mode':{const running=world.speed;closeDialog();setMode(k==='detail'?'detail':'simple');world.speed=running;last=performance.now();update(true);window.scrollTo(0,0);notify(simpleMode()?'Einfache Ansicht · Warenhandel automatisch.':'Detailansicht · staatliche Handelsaufträge manuell.');break;}
  
  case 'employment':employmentDialog();break;
+ case 'insight':insightDialog(k);break;
+ case 'strategy-tip':if(strategyMeta[arr[0]])strategyDialog(arr[0],+arr[1]);break;
  case 'employment-energy':closeDialog();go('government','power');break;
  case 'simple-tax':simpleTaxDialog();break;
  case 'simple-tax-save':commitStrategy('income',+$('#simple-tax-range').value);break;

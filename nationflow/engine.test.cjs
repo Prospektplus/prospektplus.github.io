@@ -181,3 +181,57 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  assert(N.build(poor,poor.states[0],'solar'));assert.equal(poor.states[0].projects.length,0);
  console.log('PASS: physical shortage stops progress, prepaid budget cancellation/refund, old project migration and funds limit.');
 }
+
+// Projections and specific advice must run the same actual economy, without
+// touching the player's save. Verify both policy and construction advice.
+{
+ const w=fresh(),s=w.states[0];w.autoProcurement=true;
+ s.pop=14000;s.housingBase=18000;s.privateCash=8000000;s.treasury=12000000;
+ s.serviceFirms=16;Object.assign(s.buildings,{gas:2,wind:2,water:4,sewage:3,road:5,digital:2,clinic:5,school:3});
+ N.setPolicy(s,'corp',30);N.setPolicy(s,'energyPrice',120);N.setPolicy(s,'subsidy',1);
+ const original=JSON.stringify(w),a=N.projectForecast(w),same=N.projectForecast(w,{type:'policy',key:'corp',value:s.policies.corp});
+ assert.deepEqual(a,same,'unchanged value has exactly the same projection');
+ const change={type:'policy',key:'corp',value:20};
+ const b=N.projectForecast(w,change),r=N.compareForecast(a,b);
+ assert(r.employment>0&&r.unemployment<0&&r.climate>0);
+ const actual=JSON.parse(original);N.setStrategy(actual.states[0],'corp',20);N.tick(actual);N.tick(actual);
+ assert.equal(b.end.employment,actual.states[0].stats.employed);
+ assert.equal(b.end.unemployment,actual.states[0].stats.unemployment);
+ assert.equal(b.end.cash,actual.states[0].treasury);
+ for(const key of ['population','happiness','employment','climate']){
+  const advice=N.evaluateAdvice(w,key,a);
+  for(const item of advice.verified){
+   assert(N.adviceScore(w,key,item.result)>0);
+   const paired=N.compareForecast(N.projectForecast(w,null,item.action.days),N.projectForecast(w,item.action,item.action.days));
+   assert.deepEqual(item.result,paired);
+  }
+  assert(advice.verified.length>0,key+' should have a useful recommendation');
+ }
+ assert.equal(JSON.stringify(w),original,'forecasts must not mutate any state or RNG');
+ const lowPower=JSON.parse(original),lp=lowPower.states[0];lp.buildings.gas=0;lp.buildings.wind=1;
+ const solarAdvice=N.evaluateAdvice(lowPower,'employment');const buildOption=N.adviceCandidates(lowPower,'employment',solarAdvice.baseline).find(x=>x.type==='build'&&x.kind==='power');
+ assert(buildOption);assert(N.projectForecast(lowPower,buildOption,buildOption.days).end.services.power>solarAdvice.baseline.end.services.power);
+ // At maximum business climate, no false assertion that another tax cut
+ // must raise it. Every displayed advice must have a real positive delta.
+ const good=fresh();good.autoProcurement=true;const g=good.states[0];g.treasury=20000000;g.privateCash=10000000;
+ Object.assign(g.buildings,{gas:5,wind:2,water:5,road:6,digital:4,clinic:6,school:5});
+ for(const [k,v] of Object.entries({corp:0,energyPrice:60,subsidy:10}))N.setPolicy(g,k,v);
+ assert.equal(N.derive(good,g).businessClimate,100);
+ const saturated=N.evaluateAdvice(good,'climate');assert(!saturated.verified.some(x=>x.result.climate<.4));
+ console.log('PASS: actual 60-day job and unemployment projections, verified advice, affordability, construction effects and no save mutation.');
+}
+// A tariff cannot change the cost of locally produced goods without taxable
+// imported goods. Once real tariffable imports occur it changes both actual
+// customs revenue and import-dependent consumer costs.
+{
+ const w=fresh(),s=w.states[0];s.buildings.port=0;
+ const a=N.derive(w,s).costOfLiving;N.setPolicy(s,'tariff',25);
+ assert.equal(N.derive(w,s).costOfLiving,a);for(let i=0;i<7;i++)N.advanceDay(w);
+ assert.equal(s.tariffExposure,0);assert.equal(s.lastFinance.rows.find(r=>r.name==='Importzölle').value,0);
+ const x=fresh(),p=x.states[0];p.buildings.port=4;p.firms.grain=0;p.stock.grain=0;p.reserve.grain=0;
+ for(const other of x.states.slice(1))other.stock.grain=2000;
+ N.setPolicy(p,'tariff',25);for(let i=0;i<7;i++)N.advanceDay(x);
+ assert(p.tariffExposure>0,'actual taxable imports');assert(p.lastFinance.rows.find(r=>r.name==='Importzölle').value>0);
+ const taxed=N.derive(x,p).costOfLiving;N.setPolicy(p,'tariff',0);assert(N.derive(x,p).costOfLiving<taxed);
+ console.log('PASS: tariffs have no artificial effect without taxable imports; real exposure changes consumer costs and customs revenue.');
+}

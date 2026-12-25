@@ -2,11 +2,11 @@
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const N=require('./engine.js'),source=fs.readFileSync(path.join(__dirname,'app.js'),'utf8'),key='prospektplus:nationflow:v1';
 function harness(saved){
- const nodes=new Map(),storage=saved?{[key]:JSON.stringify(saved)}:{};
+ const nodes=new Map(),timers=new Map();let nextTimer=0;const storage=saved?{[key]:JSON.stringify(saved)}:{};
  function el(id){if(nodes.has(id))return nodes.get(id);const e={id,innerHTML:'',value:'',textContent:'',style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},insertAdjacentHTML(){},open:false,close(){this.open=false},showModal(){this.open=true}};nodes.set(id,e);return e}
  const document={hidden:false,querySelector:el,querySelectorAll:()=>[],addEventListener(){}};
- const context={NF:N,NFMap:{draw(){}},document,window:{addEventListener(){},scrollTo(){}},navigator:{},location:{protocol:'http:'},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},performance:{now:()=>0},requestAnimationFrame(){},setTimeout(){},clearTimeout(){},console};
- vm.createContext(context);vm.runInContext(source,context);return {run:x=>vm.runInContext(x,context),el,read:()=>JSON.parse(storage[key])};
+ const context={NF:N,NFMap:{draw(){}},document,window:{addEventListener(){},scrollTo(){}},navigator:{},location:{protocol:'http:'},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},performance:{now:()=>0},requestAnimationFrame(){},setTimeout(fn,delay){const id=++nextTimer;if(delay<1000)timers.set(id,fn);return id},clearTimeout(id){timers.delete(id)},console};
+ vm.createContext(context);vm.runInContext(source,context);return {run:x=>vm.runInContext(x,context),el,read:()=>JSON.parse(storage[key]),flush:()=>{const pending=[...timers.values()];timers.clear();for(const f of pending)f();}};
 }
 function click(h,action){h.run('handleAction('+JSON.stringify(action)+')')}
 function fresh(){
@@ -38,7 +38,7 @@ const date0=timeOf(old),cash0=old.read().states[0].treasury;frames(old);assert.e
 click(old,'speed:0');const paused=timeOf(old);frames(old,15);assert.equal(timeOf(old),paused);
 click(old,'speed:1');old.run('document.hidden=true');frames(old,20);assert.equal(timeOf(old),paused);old.run('document.hidden=false');frames(old);assert.equal(timeOf(old),paused+1);
 click(old,'speed:8');const speedStart=timeOf(old);frames(old);assert.equal(timeOf(old),speedStart+8);click(old,'speed:0');
-click(old,'tab:home');assert(old.el('#main').innerHTML.includes('Arbeitslosigkeit'));click(old,'employment');assert(old.el('#dialog').innerHTML.includes('Arbeitsmarkt'));assert(old.el('#dialog').innerHTML.includes('Wirtschaftsförderung'));click(old,'strategy:corp');assert(old.el('#strategy-preview').innerHTML.includes('Private Arbeitsplätze'));click(old,'close-dialog');
+click(old,'tab:home');assert(old.el('#main').innerHTML.includes('Arbeitslosigkeit'));click(old,'employment');assert(old.el('#dialog').innerHTML.includes('Arbeitsmarkt'));old.flush();assert(old.el('#insight-advice').innerHTML.includes('Passende Maßnahmen'));click(old,'strategy:corp');assert(old.el('#strategy-preview').innerHTML.includes('Private Arbeitsplätze'));assert(old.el('#strategy-preview').innerHTML.includes('Arbeitslosenquote'));assert(old.el('#strategy-preview').innerHTML.includes('2 Spielmonaten'));click(old,'close-dialog');
 click(old,'tab:government');assert(old.el('#main').innerHTML.includes('Unternehmenssteuer'));assert(old.el('#main').innerHTML.includes('Sozialleistungen'));
 const before=old.read().states[0].policies.corp;click(old,'strategy:corp');assert(old.el('#strategy-preview').innerHTML.includes('Wirtschaftsklima'));click(old,'speed:1');let dialogDay=timeOf(old);frames(old,15);assert.equal(timeOf(old),dialogDay);old.el('#strategy-range').value=String(before-5);click(old,'strategy-save:corp');assert.equal(old.read().states[0].policies.corp,before-5);assert(old.read().lastDecision.climate>0);assert(old.el('#main').innerHTML.includes('Letzte Entscheidung'));click(old,'speed:0');
 click(old,'strategy:social');old.el('#strategy-range').value='150';click(old,'strategy-save:social');assert(old.read().states[0].policies.pension>250);
@@ -47,7 +47,7 @@ click(old,'simple-build:solar');assert(old.el('#dialog').innerHTML.includes('Ink
 const pre=old.read().states[0].treasury;click(old,'build-confirm:solar');assert(old.read().states[0].projects.some(p=>p.id==='solar'));assert(old.read().states[0].treasury<pre);
 click(old,'tab:finance');assert(old.el('#main').innerHTML.includes('Einkommensteuer'));assert(!old.el('#main').innerHTML.includes('Mehrwertsteuer'));
 const oldTax=old.read().states[0].policies;click(old,'simple-tax');old.el('#simple-tax-range').value=String(oldTax.taxMid+3);click(old,'simple-tax-save');for(const k of ['taxLow','taxMid','taxHigh'])assert.equal(old.read().states[0].policies[k],oldTax[k]+3);
-click(old,'tab:foreign');assert(old.el('#main').innerHTML.includes('Automatischer Handel'));assert(!old.el('#main').innerHTML.includes('Handelskontor'));assert(old.el('#main').innerHTML.includes('Importzoll'));
+click(old,'tab:foreign');assert(old.el('#main').innerHTML.includes('Automatischer Handel'));assert(!old.el('#main').innerHTML.includes('Handelskontor'));assert(!old.el('#main').innerHTML.includes('Importzoll'));assert(old.el('#main').innerHTML.includes('Handelsbilanz'));
 click(old,'mode:detail');assert.equal(old.read().autoProcurement,false);click(old,'tab:foreign');click(old,'foreignmode:trade');assert(old.el('#main').innerHTML.includes('Handelskontor'));click(old,'mode:simple');assert.equal(old.read().autoProcurement,true);
 const resumed=harness(old.read());frames(resumed,20);assert.equal(timeOf(resumed),timeOf(old),'no time on start screen');click(resumed,'resume');assert.equal(resumed.read().viewMode,'simple');assert.equal(timeOf(resumed),timeOf(old),'no offline progress on resume');
 console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden and modal pause, no offline progress, policy preview and implementation, construction, automation, save migration.');
@@ -64,4 +64,27 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  click(h,'government:construction');assert(h.el('#main').innerHTML.includes('Wartet auf Material'));
  click(h,'mode:detail');click(h,'mode:simple');assert(h.read().states[0].projects[0].materials.wood>0);
  console.log('PASS: empty warehouse orders remain enabled; automatic supply status and existing save.');
+}
+
+// All four cards open distinct, calculated advice; the recommended action
+// preselects the exact tested slider value but does not apply it on its own.
+{
+ const w=N.createWorld({seed:77});w.viewMode='simple';w.autoProcurement=true;w.tutorial={status:'done'};
+ const h=harness(w);click(h,'resume');click(h,'speed:0');
+ for(const [key,title] of [['population','Einwohner'],['happiness','Zufriedenheit'],['employment','Arbeitsmarkt'],['climate','Wirtschaftsklima']]){
+  assert(h.el('#main').innerHTML.includes('data-action="insight:'+key+'"'));
+  const original=JSON.stringify(h.read());click(h,'insight:'+key);h.flush();
+  assert(h.el('#dialog').innerHTML.includes(title));assert(h.el('#insight-advice').innerHTML.includes('In 2 Monaten ohne neue Entscheidung'));
+  assert(h.el('#insight-advice').innerHTML.includes('Passende Maßnahmen'));assert.equal(JSON.stringify(h.read()),original);
+  click(h,'close-dialog');
+ }
+ click(h,'insight:employment');h.flush();
+ const match=h.el('#insight-advice').innerHTML.match(/data-action="strategy-tip:([^:"]+):(\d+)"/);
+ assert(match,'a verified employment suggestion should be actionable');
+ const before=h.read().states[0].policies[match[1]];click(h,'strategy-tip:'+match[1]+':'+match[2]);
+ assert.equal(h.el('#strategy-range').value,match[2]);assert.equal(h.read().states[0].policies[match[1]],before);
+ assert(h.el('#strategy-preview').innerHTML.includes('Ohne Änderung → mit deiner Entscheidung'));assert(h.el('#strategy-preview').innerHTML.includes('Beschäftigte'));assert(h.el('#strategy-preview').innerHTML.includes('Arbeitslosenquote'));
+ h.el('#strategy-range').value=String(before);h.run("$('#strategy-range').oninput()");h.flush();assert(h.el('#strategy-preview').innerHTML.includes('Regler steht auf dem aktuellen Wert'));
+ click(h,'close-dialog');click(h,'tab:foreign');assert(h.el('#main').innerHTML.includes('Handelsbilanz'));assert(!h.el('#main').innerHTML.includes('strategy:tariff'));
+ console.log('PASS: four calculated insight cards, exact preselected action without automatic decision, live comparison, simplified trade.');
 }

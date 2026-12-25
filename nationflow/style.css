@@ -96,3 +96,21 @@
 .employment-hero small{display:block;color:#d4e4f5;line-height:1.45}
 .employment-choices{box-shadow:none;background:var(--panel2)}
 .employment-choices .section-icon{width:37px;height:37px}
+
+/* The four overview cards are direct entry points to state-specific advice. */
+.insight-metric{transition:transform .12s,background .12s}
+.insight-metric:active{transform:scale(.975);background:var(--panel2)}
+.insight-icon-row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.insight-chevron{font-size:23px;line-height:1;color:var(--muted);font-weight:400;padding:0 2px}
+#insight-advice{display:flex;flex-direction:column;gap:10px}
+.advice-baseline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--panel2);border-radius:14px}
+.advice-baseline strong{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:17px}
+.advice-option{display:flex;text-align:left;width:100%;gap:10px;align-items:center;min-height:75px;border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:13px 15px}
+.advice-option:active{background:var(--panel2)}
+.advice-effect{color:var(--green);font-weight:650;font-size:14px;line-height:1.35;margin-top:5px}
+.advice-option .small{margin-top:4px}
+.advice-note{margin-top:3px}
+.strategy-preview-card .notice{margin-top:10px}
+.strategy-preview-card .row .end{font-size:14px;max-width:37%;white-space:normal;overflow-wrap:anywhere}
+.preview-loading{padding:10px;min-height:50px}
+@media(max-width:370px){.advice-option{padding:11px}.strategy-preview-card .row{gap:8px}.strategy-preview-card .section-icon{width:37px;height:37px}.strategy-preview-card .row .end{font-size:13px}}
