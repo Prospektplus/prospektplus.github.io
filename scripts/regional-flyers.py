@@ -133,12 +133,15 @@ def rewe(i,start):
 def netmap(start):
     w=start.isocalendar().week
     try:return json.loads(get(f"https://scripts.publitas.com/netto-online/custom-routing/hz{w:02}.json")[0])
-    except ValueError:return {}
+    except (ValueError,subprocess.SubprocessError):return {}
 def netto(i,start):
     y,w,_=start.isocalendar()
     mapping=routes[start]
-    if not mapping:return []
-    slug=mapping.get(i,f"hz{w:02}_desy")
+    # Regional editions are often live before the store-specific routing file.
+    areas={"3255":"deby","4079":"desy","4473":"desy","8387":"desy",
+           "8457":"desy","8503":"desy","9046":"desy"}
+    if i not in mapping and i not in areas:return []
+    slug=mapping.get(i,f"hz{w:02}_{areas.get(i,'')}")
     if not re.fullmatch(fr"hz0?{w}_[a-zA-Z0-9_]+",slug):return []
     url=f"https://wochenprospekt.netto-online.de/{slug}/page/1?storeid={i}"
     body,final=get(url)
@@ -186,6 +189,11 @@ for region,ids in branches.items():
     for n,i in zip(names[1:],ids[1:]):
         brands={"Netto":["Netto Marken-Discount","Netto City"],"REWE":["REWE","REWE Center"],"EDEKA":["E center","EDEKA center"] if i=="233789" else ["EDEKA"]}[n]
         direct=list(result[n,i])
+        # A temporary outage should not displace a verified original with an aggregator.
+        for saved in old.get(region,{}).get(n,[]):
+            if saved["end"]<str(today) or "www.kaufda.de/" in saved["url"]:continue
+            if not any(x["start"]<=saved["end"] and saved["start"]<=x["end"] for x in direct):
+                direct.append(saved)
         extra=brochures(i,"viewer",brands)
         if n=="EDEKA" and not extra and not direct:
             # Distinct regional editions must never be presented as a branch match.
