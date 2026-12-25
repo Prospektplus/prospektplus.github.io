@@ -1,16 +1,16 @@
 {
-  "86150": {
+  "86641": {
     "Kaufland": [
       {
         "start": "2026-12-27",
         "end": "2027-01-02",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_3380_D53-P/ar/3380",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_4490_D53-P/ar/4490",
         "name": "Wochenprospekt"
       },
       {
         "start": "2026-12-29",
         "end": "2026-12-31",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_3380_WW53/ar/3380",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_4490_WW53/ar/4490",
         "name": "Aktionsprospekt"
       }
     ],
@@ -18,131 +18,27 @@
       {
         "start": "2026-12-21",
         "end": "2026-12-26",
-        "url": "https://wochenprospekt.netto-online.de/hz52_desy/page/1?storeid=8457",
-        "name": "Regionalprospekt"
+        "url": "https://wochenprospekt.netto-online.de/hz52_deby_grp48b3da77cf6f8e0edc66/page/1?storeid=4038",
+        "name": "Wochenprospekt"
       },
       {
         "start": "2026-12-28",
         "end": "2027-01-02",
-        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=8457",
-        "name": "Regionalprospekt"
+        "url": "https://www.kaufda.de/contentViewer/static/7dca01d2-f176-4ed4-9fdf-a918e6dda6cc?page=1",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
       {
         "start": "2026-12-21",
         "end": "2026-12-26",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_562341_v2/?feature=download&publitas_embed=maximized",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_440609_v2/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       },
       {
         "start": "2026-12-28",
         "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/49e50001-696c-4d34-864a-9d2d55d5cded?page=1",
-        "name": "Wochenprospekt"
-      }
-    ],
-    "EDEKA": [
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/a5474b85-cec3-4e54-afb2-d40aa54226c1?page=1",
-        "name": "Wochenprospekt"
-      }
-    ]
-  },
-  "86153": {
-    "Kaufland": [
-      {
-        "start": "2026-12-27",
-        "end": "2027-01-02",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D53-P/ar/6150",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-29",
-        "end": "2026-12-31",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6150_WW53/ar/6150",
-        "name": "Aktionsprospekt"
-      }
-    ],
-    "Netto": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://wochenprospekt.netto-online.de/hz52_desy/page/1?storeid=8503",
-        "name": "Regionalprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=8503",
-        "name": "Regionalprospekt"
-      }
-    ],
-    "REWE": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_461642_v2/?feature=download&publitas_embed=maximized",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/a4777357-6d61-47b8-9451-91440404f1dc?page=1",
-        "name": "Wochenprospekt"
-      }
-    ],
-    "EDEKA": [
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/a5474b85-cec3-4e54-afb2-d40aa54226c1?page=1",
-        "name": "Regionalprospekt"
-      }
-    ]
-  },
-  "86156": {
-    "Kaufland": [
-      {
-        "start": "2026-12-27",
-        "end": "2027-01-02",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D53-P/ar/6010",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-29",
-        "end": "2026-12-31",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6010_WW53/ar/6010",
-        "name": "Aktionsprospekt"
-      }
-    ],
-    "Netto": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=4473",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=4473",
-        "name": "Regionalprospekt"
-      }
-    ],
-    "REWE": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_461740_v2/?feature=download&publitas_embed=maximized",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/dca195d5-e711-406a-832b-45e3923f9027?page=1",
+        "url": "https://www.kaufda.de/contentViewer/static/14fbfc66-6298-4600-8743-d6dda3395d99?page=1",
         "name": "Wochenprospekt"
       }
     ],
@@ -155,163 +51,7 @@
       }
     ]
   },
-  "86165": {
-    "Kaufland": [
-      {
-        "start": "2026-12-27",
-        "end": "2027-01-02",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D53-P/ar/6150",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-29",
-        "end": "2026-12-31",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6150_WW53/ar/6150",
-        "name": "Aktionsprospekt"
-      }
-    ],
-    "Netto": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=8387",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=8387",
-        "name": "Regionalprospekt"
-      }
-    ],
-    "REWE": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_865730_v2/?feature=download&publitas_embed=maximized",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/f5f2a557-df30-44bd-a74c-1f5b7cfdc3df?page=1",
-        "name": "Wochenprospekt"
-      }
-    ],
-    "EDEKA": [
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/39ec3865-ee5e-4fb3-b149-5c76642fd658?page=1",
-        "name": "Regionalprospekt"
-      }
-    ]
-  },
-  "86199": {
-    "Kaufland": [
-      {
-        "start": "2026-12-27",
-        "end": "2027-01-02",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_3380_D53-P/ar/3380",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-29",
-        "end": "2026-12-31",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_3380_WW53/ar/3380",
-        "name": "Aktionsprospekt"
-      }
-    ],
-    "Netto": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://wochenprospekt.netto-online.de/hz52_desy/page/1?storeid=9046",
-        "name": "Regionalprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=9046",
-        "name": "Regionalprospekt"
-      }
-    ],
-    "REWE": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_431080_v2/?feature=download&publitas_embed=maximized",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/47bd2d44-0f20-4dd1-a85a-e333d6835b66?page=1",
-        "name": "Wochenprospekt"
-      }
-    ],
-    "EDEKA": [
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/9a96c7ca-3483-4e03-b10b-de1dabfbbd4b?page=1",
-        "name": "Wochenprospekt"
-      }
-    ]
-  },
-  "86316": {
-    "Kaufland": [
-      {
-        "start": "2026-12-27",
-        "end": "2027-01-02",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5030_D53-P/ar/5030",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-29",
-        "end": "2026-12-31",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_5030_WW53/ar/5030",
-        "name": "Aktionsprospekt"
-      }
-    ],
-    "Netto": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://wochenprospekt.netto-online.de/hz52_desy/page/1?storeid=8457",
-        "name": "Regionalprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=8457",
-        "name": "Regionalprospekt"
-      }
-    ],
-    "REWE": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_440810_v2/?feature=download&publitas_embed=maximized",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/bef3f48c-ab05-46b4-a97e-6f7dbda116cc?page=1",
-        "name": "Wochenprospekt"
-      }
-    ],
-    "EDEKA": [
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/a5474b85-cec3-4e54-afb2-d40aa54226c1?page=1",
-        "name": "Regionalprospekt"
-      }
-    ]
-  },
-  "86356": {
+  "86459": {
     "Kaufland": [
       {
         "start": "2026-12-27",
@@ -328,29 +68,23 @@
     ],
     "Netto": [
       {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=4473",
-        "name": "Wochenprospekt"
-      },
-      {
         "start": "2026-12-28",
         "end": "2027-01-02",
-        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=4473",
-        "name": "Regionalprospekt"
+        "url": "https://www.kaufda.de/contentViewer/static/05230eae-0d55-4da7-b2ee-2cef73fa5f37?page=1",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
       {
         "start": "2026-12-21",
         "end": "2026-12-26",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_461740_v2/?feature=download&publitas_embed=maximized",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_865778_v2/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       },
       {
         "start": "2026-12-28",
         "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/dca195d5-e711-406a-832b-45e3923f9027?page=1",
+        "url": "https://www.kaufda.de/contentViewer/static/25384867-bbd8-4f86-955d-c85daab91f48?page=1",
         "name": "Wochenprospekt"
       }
     ],
@@ -461,52 +195,6 @@
       }
     ]
   },
-  "86459": {
-    "Kaufland": [
-      {
-        "start": "2026-12-27",
-        "end": "2027-01-02",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_2520_D53-P/ar/2520",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-29",
-        "end": "2026-12-31",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_2520_WW53/ar/2520",
-        "name": "Aktionsprospekt"
-      }
-    ],
-    "Netto": [
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/05230eae-0d55-4da7-b2ee-2cef73fa5f37?page=1",
-        "name": "Wochenprospekt"
-      }
-    ],
-    "REWE": [
-      {
-        "start": "2026-12-21",
-        "end": "2026-12-26",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_865778_v2/?feature=download&publitas_embed=maximized",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/25384867-bbd8-4f86-955d-c85daab91f48?page=1",
-        "name": "Wochenprospekt"
-      }
-    ],
-    "EDEKA": [
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/5e919f5c-910c-4d25-90e9-3ec4b593af3b?page=1",
-        "name": "Wochenprospekt"
-      }
-    ]
-  },
   "86462": {
     "Kaufland": [
       {
@@ -555,32 +243,6 @@
         "start": "2026-12-28",
         "end": "2027-01-02",
         "url": "https://www.kaufda.de/contentViewer/static/b230123a-eb82-4a61-a098-e7e456cfc7f0?page=1",
-        "name": "Wochenprospekt"
-      }
-    ]
-  },
-  "86641": {
-    "Kaufland": [
-      {
-        "start": "2026-12-27",
-        "end": "2027-01-02",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_4490_D53-P/ar/4490",
-        "name": "Wochenprospekt"
-      },
-      {
-        "start": "2026-12-29",
-        "end": "2026-12-31",
-        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_4490_WW53/ar/4490",
-        "name": "Aktionsprospekt"
-      }
-    ],
-    "Netto": [],
-    "REWE": [],
-    "EDEKA": [
-      {
-        "start": "2026-12-28",
-        "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/5e919f5c-910c-4d25-90e9-3ec4b593af3b?page=1",
         "name": "Wochenprospekt"
       }
     ]
@@ -689,6 +351,266 @@
       }
     ]
   },
+  "86356": {
+    "Kaufland": [
+      {
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_2520_D53-P/ar/2520",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2026-12-31",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_2520_WW53/ar/2520",
+        "name": "Aktionsprospekt"
+      }
+    ],
+    "Netto": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=4473",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=4473",
+        "name": "Regionalprospekt"
+      }
+    ],
+    "REWE": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_461740_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/dca195d5-e711-406a-832b-45e3923f9027?page=1",
+        "name": "Wochenprospekt"
+      }
+    ],
+    "EDEKA": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/5e919f5c-910c-4d25-90e9-3ec4b593af3b?page=1",
+        "name": "Wochenprospekt"
+      }
+    ]
+  },
+  "86156": {
+    "Kaufland": [
+      {
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D53-P/ar/6010",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2026-12-31",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6010_WW53/ar/6010",
+        "name": "Aktionsprospekt"
+      }
+    ],
+    "Netto": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=4473",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=4473",
+        "name": "Regionalprospekt"
+      }
+    ],
+    "REWE": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_461740_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/dca195d5-e711-406a-832b-45e3923f9027?page=1",
+        "name": "Wochenprospekt"
+      }
+    ],
+    "EDEKA": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/5e919f5c-910c-4d25-90e9-3ec4b593af3b?page=1",
+        "name": "Wochenprospekt"
+      }
+    ]
+  },
+  "86199": {
+    "Kaufland": [
+      {
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_3380_D53-P/ar/3380",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2026-12-31",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_3380_WW53/ar/3380",
+        "name": "Aktionsprospekt"
+      }
+    ],
+    "Netto": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://wochenprospekt.netto-online.de/hz52_desy/page/1?storeid=9046",
+        "name": "Regionalprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=9046",
+        "name": "Regionalprospekt"
+      }
+    ],
+    "REWE": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_431080_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/47bd2d44-0f20-4dd1-a85a-e333d6835b66?page=1",
+        "name": "Wochenprospekt"
+      }
+    ],
+    "EDEKA": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/9a96c7ca-3483-4e03-b10b-de1dabfbbd4b?page=1",
+        "name": "Wochenprospekt"
+      }
+    ]
+  },
+  "86150": {
+    "Kaufland": [
+      {
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_3380_D53-P/ar/3380",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2026-12-31",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_3380_WW53/ar/3380",
+        "name": "Aktionsprospekt"
+      }
+    ],
+    "Netto": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://wochenprospekt.netto-online.de/hz52_desy/page/1?storeid=8457",
+        "name": "Regionalprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=8457",
+        "name": "Regionalprospekt"
+      }
+    ],
+    "REWE": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_562341_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/49e50001-696c-4d34-864a-9d2d55d5cded?page=1",
+        "name": "Wochenprospekt"
+      }
+    ],
+    "EDEKA": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/a5474b85-cec3-4e54-afb2-d40aa54226c1?page=1",
+        "name": "Wochenprospekt"
+      }
+    ]
+  },
+  "86165": {
+    "Kaufland": [
+      {
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D53-P/ar/6150",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2026-12-31",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6150_WW53/ar/6150",
+        "name": "Aktionsprospekt"
+      }
+    ],
+    "Netto": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://wochenprospekt.netto-online.de/hz52_desy_grpf94c553b3d0c3ff04323/page/1?storeid=8387",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=8387",
+        "name": "Regionalprospekt"
+      }
+    ],
+    "REWE": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_865730_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/f5f2a557-df30-44bd-a74c-1f5b7cfdc3df?page=1",
+        "name": "Wochenprospekt"
+      }
+    ],
+    "EDEKA": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/39ec3865-ee5e-4fb3-b149-5c76642fd658?page=1",
+        "name": "Regionalprospekt"
+      }
+    ]
+  },
   "86152-jakobervorstadt": {
     "Kaufland": [
       {
@@ -729,6 +651,110 @@
         "start": "2026-12-28",
         "end": "2027-01-02",
         "url": "https://www.kaufda.de/contentViewer/static/a4777357-6d61-47b8-9451-91440404f1dc?page=1",
+        "name": "Wochenprospekt"
+      }
+    ],
+    "EDEKA": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/a5474b85-cec3-4e54-afb2-d40aa54226c1?page=1",
+        "name": "Regionalprospekt"
+      }
+    ]
+  },
+  "86153": {
+    "Kaufland": [
+      {
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D53-P/ar/6150",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2026-12-31",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_6150_WW53/ar/6150",
+        "name": "Aktionsprospekt"
+      }
+    ],
+    "Netto": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://wochenprospekt.netto-online.de/hz52_desy/page/1?storeid=8503",
+        "name": "Regionalprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=8503",
+        "name": "Regionalprospekt"
+      }
+    ],
+    "REWE": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_461642_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/a4777357-6d61-47b8-9451-91440404f1dc?page=1",
+        "name": "Wochenprospekt"
+      }
+    ],
+    "EDEKA": [
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/a5474b85-cec3-4e54-afb2-d40aa54226c1?page=1",
+        "name": "Regionalprospekt"
+      }
+    ]
+  },
+  "86316": {
+    "Kaufland": [
+      {
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5030_D53-P/ar/5030",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-29",
+        "end": "2026-12-31",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_leaflet1_5030_WW53/ar/5030",
+        "name": "Aktionsprospekt"
+      }
+    ],
+    "Netto": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://wochenprospekt.netto-online.de/hz52_desy/page/1?storeid=8457",
+        "name": "Regionalprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://wochenprospekt.netto-online.de/hz53_desy/page/1?storeid=8457",
+        "name": "Regionalprospekt"
+      }
+    ],
+    "REWE": [
+      {
+        "start": "2026-12-21",
+        "end": "2026-12-26",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk52_440810_v2/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2026-12-28",
+        "end": "2027-01-02",
+        "url": "https://www.kaufda.de/contentViewer/static/bef3f48c-ab05-46b4-a97e-6f7dbda116cc?page=1",
         "name": "Wochenprospekt"
       }
     ],
