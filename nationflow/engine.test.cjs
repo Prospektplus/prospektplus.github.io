@@ -78,3 +78,47 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  for(const [name,s] of [['low tax',g],['fiscal',f],['industry',ind],['standard',base],['social',soc],['education',edu]])console.log(name,Math.round(s.treasury),s.pop,s.wellbeing.toFixed(1),s.stats.businessClimate.toFixed(1),s.education.toFixed(1));
  console.log('PASS: meaningful fiscal, growth, welfare, industry and educational tradeoffs.');
 }
+
+// Existing nation with 30% unemployment: private hiring scales to its workforce.
+// No instant correction, free jobs, or state-funded employment guarantee.
+{
+ const w=N.createWorld({seed:77}),s=w.states[0];
+ w.autoProcurement=true;delete s.serviceExtraJobs; // represents older save format
+ s.pop=14000;s.housingBase=18000;s.privateCash=8000000;s.treasury=8000000;
+ Object.assign(s.buildings,{gas:2,wind:2,water:4,sewage:3,road:5,digital:2,clinic:5,school:3,recycle:3});
+ for(const [k,v] of Object.entries({corp:8,energyPrice:70,subsidy:6}))N.setPolicy(s,k,v);
+ // force a realistic backlog of jobs (exactly close to 30%, with good infrastructure)
+ s.serviceFirms=16;
+ let d=N.derive(w,s);const start=d.unemployment;
+ assert(start>=25&&start<=38,'high unemployment scenario: '+start);
+ const bad=JSON.parse(JSON.stringify(w));
+ N.setPolicy(bad.states[0],'corp',40);N.setPolicy(bad.states[0],'energyPrice',140);N.setPolicy(bad.states[0],'subsidy',0);
+ const impaired=JSON.parse(JSON.stringify(w));impaired.states[0].buildings.gas=0;impaired.states[0].buildings.wind=1;
+ assert.equal(N.laborPlan(impaired,impaired.states[0]).monthlyCapacity,0);
+ assert(N.laborPlan(w,s).monthlyCapacity>N.laborPlan(bad,bad.states[0]).monthlyCapacity);
+ const initialJobs=d.privateJobs;
+ for(let i=0;i<6;i++){N.tick(w);N.tick(bad);invariant(w);invariant(bad);}
+ d=N.derive(w,s);const bd=N.derive(bad,bad.states[0]);
+ assert(d.unemployment<10,'recovery under adequate conditions: '+d.unemployment);
+ assert(d.privateJobs>initialJobs+500&&d.privateJobs>bd.privateJobs);
+ assert(d.unemployment<bd.unemployment);
+ assert(s.serviceExtraJobs>0&&s.serviceExtraJobs<=s.serviceFirms*450);
+ assert(s.lastHiring&&Number.isFinite(s.lastHiring.change));assert(N.validate(JSON.parse(JSON.stringify(w))));
+ console.log('PASS: 30%-range unemployment recovery, infrastructure limitations, larger private firms and policy-dependent jobs.',start.toFixed(1)+'% → '+d.unemployment.toFixed(1)+'% (weak policy: '+bd.unemployment.toFixed(1)+'%)');
+}
+// Sustained growth should not exhaust the single-company-per-month ceiling.
+{
+ const w=N.createWorld({seed:42});w.autoProcurement=true;const s=w.states[0];
+ for(const [k,v] of Object.entries({corp:8,energyPrice:70,subsidy:6}))N.setPolicy(s,k,v);
+ for(let i=0;i<120;i++){
+  const d=N.derive(w,s);
+  if(s.treasury>1e6&&i%2===0)for(const [k,id] of [['power','gas'],['water','water'],['housing','housing'],['road','road'],['sewage','sewage'],['digital','digital'],['health','clinic'],['education','school'],['waste','recycle']]){
+   if(d.services[k]<1.05&&!s.projects.some(x=>N.projectDef(x.id).kind===k)){N.build(w,s,id);break;}
+  }
+  N.tick(w);invariant(w);
+ }
+ const d=N.derive(w,s);
+ assert(s.pop>40000);assert(d.unemployment<12);assert(d.food>=.90);
+ assert(Object.values(s.firms).reduce((a,b)=>a+b,0)>35,'commodity businesses also develop');
+ console.log('PASS: 10-year growth with maintained infrastructure:',s.pop+' inhabitants, '+d.unemployment.toFixed(1)+'% unemployment, '+Math.round(d.food*100)+'% food supply.');
+}

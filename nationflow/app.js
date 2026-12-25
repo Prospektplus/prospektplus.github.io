@@ -129,12 +129,27 @@ function simpleStatus(s,d){
  for(const [name,value,ico] of checks)if(value<.95)states.push([name+' knapp',pct(value*100)+' des Bedarfs gedeckt.',ico]);
  if(d.unemployment>9)states.push(['Arbeitslosigkeit',pct(d.unemployment)+' der Erwerbspersonen suchen Arbeit.','brief']);
  if(s.wellbeing<65)states.push(['Unzufriedenheit',pct(s.wellbeing)+' Zufriedenheit in der Bevölkerung.','heart']);
- return '<div class="card tight simple-status"><div class="summary-row"><h2>Lage des Landes</h2><span class="badge '+(states.length?'warn':'good')+'">'+(states.length?states.length+' Hinweise':'Stabil')+'</span></div>'+(states.length?states.map(([n,desc,ico])=>row(n,desc,'',ico,'#bd7c19')).join(''):'<p class="simple-note">Keine akuten Engpässe. Du bestimmst, wie sich dein Land weiterentwickelt.</p>')+'</div>';
+ return '<div class="card tight simple-status"><div class="summary-row"><h2>Lage des Landes</h2><span class="badge '+(states.length?'warn':'good')+'">'+(states.length?states.length+' Hinweise':'Stabil')+'</span></div>'+(states.length?states.map(([n,desc,ico])=>n==='Arbeitslosigkeit'?linkrow('employment',n,desc,'',ico,'#bd7c19'):row(n,desc,'',ico,'#bd7c19')).join(''):'<p class="simple-note">Keine akuten Engpässe. Du bestimmst, wie sich dein Land weiterentwickelt.</p>')+'</div>';
+}
+function employmentMetric(d,s){
+ const tone=d.unemployment>=15?'negative':d.unemployment>=8?'warning':'positive';
+ return '<button class="card tight metric-card employment-metric" data-action="employment" aria-label="Arbeitslosigkeit '+pct(d.unemployment)+' – Arbeitsmarkt ansehen"><div class="mini-icon '+tone+'">'+ic('brief')+'</div><div><div class="metric-label">Arbeitslosigkeit</div><div class="metric '+tone+'">'+pct(d.unemployment)+'</div><div class="small" style="margin-top:5px">'+fmt(d.unemployed)+' suchen Arbeit ›</div></div></button>';
+}
+function employmentDialog(){
+ const s=S(),d=D(),plan=N.laborPlan(world,s,d),last=s.lastHiring,conditions=[];
+ if(d.businessClimate<50)conditions.push('Das Wirtschaftsklima bremst private Investitionen.');
+ if(d.services.power<.93)conditions.push('Zu wenig Strom begrenzt zusätzliche Arbeitsplätze.');
+ if(d.services.road<.85||d.services.digital<.8)conditions.push('Verkehr und Internet begrenzen das Wachstum.');
+ if(d.services.water<.85)conditions.push('Die Wasserversorgung bremst Betriebe.');
+ if(plan.liquidity<Math.max(100000,s.pop*20))conditions.push('Den Unternehmen fehlen ausreichend Rücklagen für neue Investitionen.');
+ if(plan.serviceSpace<150)conditions.push('Gewerbeflächen und Erweiterungsmöglichkeiten sind knapp.');
+ if(d.unemployment>=8&&plan.monthlyCapacity<20&&!conditions.length)conditions.push('Unter den aktuellen Bedingungen ist der Spielraum für neue Investitionen klein.');
+ const hiring=last?row('Letzte Unternehmensentwicklung','Alle fünf Spieltage werden Investitionen neu entschieden.','<strong class="'+(last.change>0?'positive':last.change<0?'negative':'muted')+'">'+(last.change>0?'+':'')+fmt(last.change)+' Stellen</strong>','trend'):'';
+ openDialog('Arbeitsmarkt','<div class="hero simple-hero employment-hero"><div class="metric-label">Arbeitslosigkeit</div><div class="metric xl">'+pct(d.unemployment)+'</div><small>'+fmt(d.unemployed)+' von '+fmt(d.workforce)+' Erwerbspersonen suchen Arbeit.</small></div><div class="card tight">'+row('Beschäftigt','Privatwirtschaft und Staat',fmt(d.employed),'people')+row('Private Arbeitsplätze','Kapazität der Betriebe',fmt(d.privateJobs),'factory')+row('Unternehmen','Private Betriebe',fmt(s.serviceFirms+Object.values(s.firms).reduce((a,b)=>a+b,0)),'brief')+hiring+'</div><div class="notice '+(conditions.length?'warning':'')+'">'+(conditions.length?conditions.join(' '):'Private Unternehmen können neue Stellen schaffen, wenn Nachfrage, Kapital und Infrastruktur ausreichen.')+'</div><h3>Deine politischen Hebel</h3><div class="list employment-choices">'+linkrow('strategy:corp','Unternehmenssteuer','Gewinne und Investitionen',s.policies.corp+' %','factory')+linkrow('strategy:subsidy','Wirtschaftsförderung','Unterstützt Betrieb und Wachstum',s.policies.subsidy+' %','trend')+linkrow('strategy:energyPrice','Strompreis','Kosten der Unternehmen',s.policies.energyPrice+' %','bolt')+'</div>'+(d.services.power<.93?act('employment-energy','Stromversorgung ansehen','button secondary full'):'')+'<p class="small">Arbeitsplätze entstehen nicht sofort. Unternehmen investieren alle fünf Spieltage abhängig von ihren Möglichkeiten.</p>');
 }
 function simpleOverview(){
  const s=S(),d=D(),daily=s.lastDayFinance;
- const firms=s.serviceFirms+Object.values(s.firms).reduce((a,b)=>a+b,0);
- return header('Dein Staat',esc(s.capital))+'<div class="simple-overview"><div class="hero simple-hero"><div class="metric-label">Staatskasse</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+' mono">'+signed(s.balance)+' / Monat'+(!daily?' · Prognose':' · Hochrechnung')+'</div>'+(daily?'<div class="daily-cash"><span>Letzter Tag</span><strong>'+signed(daily.balance)+'</strong></div>':'')+'</div><div class="grid">'+metric('Einwohner',fmt(s.pop),s.stats.popChange?((s.stats.popChange>0?'+':'')+fmt(s.stats.popChange)+' am letzten Tag'):'Menschen in deinem Land','people')+metric('Zufriedenheit',pct(s.wellbeing),s.wellbeing>=80?'Sehr zufrieden':s.wellbeing>=65?'Zufrieden':'Unzufrieden','heart')+metric('Unternehmen',fmt(firms),pct(d.unemployment)+' arbeitslos','factory')+metric('Wirtschaftsklima',fmt(d.businessClimate,0)+' / 100',d.businessClimate>=70?'Attraktiver Standort':d.businessClimate>=40?'Solider Standort':'Schwacher Standort','trend')+'</div>'+simpleStatus(s,d)+'<div class="card tight simple-status"><h2>Versorgung</h2>'+[['Nahrung',d.food,'wheat'],['Strom',d.services.power,'bolt'],['Wasser',d.services.water,'droplet'],['Wohnraum',d.services.housing,'home'],['Gesundheit',d.services.health,'health'],['Bildung',d.services.education,'education']].map(([n,v,i])=>row(n,'',v>=.99?'<span class="badge good">Gut</span>':v>=.8?'<span class="badge warn">Knapp</span>':'<span class="badge bad">Mangel</span>',i)).join('')+'</div>'+(s.projects.length?section('Im Bau',act('government:construction','Alle Projekte','text-btn'))+projectQueue(s,true):'')+'</div>';
+ return header('Dein Staat',esc(s.capital))+'<div class="simple-overview"><div class="hero simple-hero"><div class="metric-label">Staatskasse</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+' mono">'+signed(s.balance)+' / Monat'+(!daily?' · Prognose':' · Hochrechnung')+'</div>'+(daily?'<div class="daily-cash"><span>Letzter Tag</span><strong>'+signed(daily.balance)+'</strong></div>':'')+'</div><div class="grid">'+metric('Einwohner',fmt(s.pop),s.stats.popChange?((s.stats.popChange>0?'+':'')+fmt(s.stats.popChange)+' am letzten Tag'):'Menschen in deinem Land','people')+metric('Zufriedenheit',pct(s.wellbeing),s.wellbeing>=80?'Sehr zufrieden':s.wellbeing>=65?'Zufrieden':'Unzufrieden','heart')+employmentMetric(d,s)+metric('Wirtschaftsklima',fmt(d.businessClimate,0)+' / 100',d.businessClimate>=70?'Attraktiver Standort':d.businessClimate>=40?'Solider Standort':'Schwacher Standort','trend')+'</div>'+simpleStatus(s,d)+'<div class="card tight simple-status"><h2>Versorgung</h2>'+[['Nahrung',d.food,'wheat'],['Strom',d.services.power,'bolt'],['Wasser',d.services.water,'droplet'],['Wohnraum',d.services.housing,'home'],['Gesundheit',d.services.health,'health'],['Bildung',d.services.education,'education']].map(([n,v,i])=>row(n,'',v>=.99?'<span class="badge good">Gut</span>':v>=.8?'<span class="badge warn">Knapp</span>':'<span class="badge bad">Mangel</span>',i)).join('')+'</div>'+(s.projects.length?section('Im Bau',act('government:construction','Alle Projekte','text-btn'))+projectQueue(s,true):'')+'</div>';
 }
 const strategyPolicies=[
  ['corp','Unternehmenssteuer','Gewinne und Investitionen','factory'],
@@ -162,7 +177,7 @@ function simpleBuildPage(){
 }
 function simpleBuildDialog(id){
  const p=N.projectDef(id);if(!p)return;const s=S(),err=simpleProjectError(p),cost=simpleCost(p),cap=p.kind==='power'?fmt(p.capacity)+' MW':p.kind==='firm'?fmt(p.capacity)+' t/Monat':p.kind==='research'?'Forschungsleistung':p.kind==='port'?fmt(p.capacity)+' t/Monat':fmt(p.capacity)+' zusätzliche Kapazität';
- openDialog(esc(simpleProjectName(p)),'<p class="help-text">'+simpleBenefit(p)+'</p><div class="card simple-dialog-price"><div class="metric-label">Gesamtpreis</div><div class="metric xl">'+compact(cost)+'</div><small>Inklusive benötigter Baumaterialien</small></div>'+row('Bauzeit','',(p.months*N.DAYS)+' Tage','clock')+row('Zusätzliche Leistung','',cap,'plus')+row('Betrieb pro Monat','',compact(p.upkeep+p.jobs*1450),'wallet')+(err?'<div class="notice warning">'+err+'</div>':'')+act('build-confirm:'+id,'Bau beauftragen','button full',err?'disabled':''));
+ openDialog(esc(simpleProjectName(p)),'<p class="help-text">'+simpleBenefit(p)+'</p><div class="card simple-dialog-price"><div class="metric-label">Gesamtpreis</div><div class="metric xl">'+compact(cost)+'</div><small>Inklusive benötigter Baumaterialien</small></div>'+row('Bauzeit','',(p.months*N.DAYS)+' Tage','clock')+row('Zusätzliche Leistung','',cap,'plus')+row('Arbeitsplätze','',fmt(p.jobs),'people')+row('Betrieb pro Monat','',compact(p.upkeep+p.jobs*1450),'wallet')+(err?'<div class="notice warning">'+err+'</div>':'')+act('build-confirm:'+id,'Bau beauftragen','button full',err?'disabled':''));
 }
 function applySimpleTax(s,v){v=cl(Math.round(v),0,50);if(v===s.policies.taxMid)return;N.setPolicy(s,'taxLow',v-5);N.setPolicy(s,'taxMid',v);N.setPolicy(s,'taxHigh',v+6);}
 const strategyMeta={
@@ -185,7 +200,7 @@ function strategyPreview(k,v){
  // Both forecasts start at precisely the same state and use the same random seed.
  for(let i=0;i<7;i++){N.advanceDay(a);N.advanceDay(b);}
  const x=a.states[0],y=b.states[0];
- return {money:y.balance-x.balance,happy:db.satisfaction-da.satisfaction,climate:db.businessClimate-da.businessClimate,power:(db.purchasingPower-da.purchasingPower)*100,learning:(db.learningRate-da.learningRate)*12,week:y.treasury-x.treasury};
+ return {money:y.balance-x.balance,happy:db.satisfaction-da.satisfaction,climate:db.businessClimate-da.businessClimate,power:(db.purchasingPower-da.purchasingPower)*100,learning:(db.learningRate-da.learningRate)*12,week:y.treasury-x.treasury,jobs:y.stats.privateJobs-x.stats.privateJobs};
 }
 function strategyDialog(k){
  const m=strategyMeta[k];if(!m)return;
@@ -194,8 +209,10 @@ function strategyDialog(k){
  const show=()=>{
   const v=+$('#'+range).value;$('#'+valueId).textContent=strategyLabel(k,v);
   const r=strategyPreview(k,v),delta=(n,d=1)=>(n>0?'+':'')+fmt(n,d)+' Pkt.',colored=(n,txt)=>'<strong class="'+(n>0.005?'positive':n<-.005?'negative':'muted')+'">'+txt+'</strong>';
+  const laborFocus=['corp','energyPrice','subsidy'].includes(k);
+  const laborEffect=row('Private Arbeitsplätze','Zusätzliche Stellen nach 7 Tagen',colored(r.jobs,(r.jobs>0?'+':'')+fmt(r.jobs)),'brief');
   const indicator=k==='education'?row('Bildungsentwicklung','Zusätzlicher Fortschritt pro Jahr',colored(r.learning,delta(r.learning,2)),'education'):k==='social'||k==='income'||k==='tariff'?row('Kaufkraft','Sofortiger Einfluss',colored(r.power,delta(r.power)),'people'):row('Wirtschaftsklima','Sofortiger Einfluss',colored(r.climate,delta(r.climate)),'trend');
-  $('#'+previewId).innerHTML='<div class="strategy-preview-card"><h3>Wirkung gegenüber unverändert</h3>'+row('Staatshaushalt','Monatsrate nach 7 Tagen',colored(r.money,signed(r.money)),'wallet')+row('Zufriedenheit','Langfristiger Zielwert',colored(r.happy,delta(r.happy)),'heart')+indicator+'<p class="small">Prognose aus der laufenden Simulation, keine garantierte Entwicklung.</p></div>';
+  $('#'+previewId).innerHTML='<div class="strategy-preview-card"><h3>Wirkung gegenüber unverändert</h3>'+row('Staatshaushalt','Monatsrate nach 7 Tagen',colored(r.money,signed(r.money)),'wallet')+(laborFocus?laborEffect:row('Zufriedenheit','Langfristiger Zielwert',colored(r.happy,delta(r.happy)),'heart'))+indicator+'<p class="small">Prognose aus der laufenden Simulation, keine garantierte Entwicklung.</p></div>';
  };
  $('#'+range).value=String(cl(value,m.min,m.max));$('#'+range).oninput=show;show();
 }
@@ -323,6 +340,8 @@ function handleAction(a){const [op,...arr]=a.split(':'),k=arr.join(':');const s=
  case 'government':go('government',k);break;
  case 'mode':{const running=world.speed;closeDialog();setMode(k==='detail'?'detail':'simple');world.speed=running;last=performance.now();update(true);window.scrollTo(0,0);notify(simpleMode()?'Einfache Ansicht · Warenhandel automatisch.':'Detailansicht · staatliche Handelsaufträge manuell.');break;}
  
+ case 'employment':employmentDialog();break;
+ case 'employment-energy':closeDialog();go('government','power');break;
  case 'simple-tax':simpleTaxDialog();break;
  case 'simple-tax-save':commitStrategy('income',+$('#simple-tax-range').value);break;
  case 'strategy':strategyDialog(k);break;

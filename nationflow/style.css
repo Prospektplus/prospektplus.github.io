@@ -86,3 +86,13 @@
 .decision-result .metric.sm{font-size:clamp(17px,5vw,25px)}
 .simple-overview .simple-status>.simple-note{margin:10px 0 3px}
 @media(max-width:370px){.live-time{padding:8px 10px;gap:4px}.live-speed{gap:1px}.live-speed button{min-width:37px;padding:7px 5px}.live-time .date strong{font-size:12px}}
+
+.employment-metric{border:0;text-align:left;width:100%;font:inherit;color:var(--text);cursor:pointer}
+.employment-metric .metric{font-size:clamp(24px,6.6vw,35px)}
+.employment-metric .mini-icon.negative{color:var(--red)}
+.employment-metric .mini-icon.warning{color:var(--orange)}
+.employment-metric .mini-icon.positive{color:var(--green)}
+.employment-hero{min-height:0}
+.employment-hero small{display:block;color:#d4e4f5;line-height:1.45}
+.employment-choices{box-shadow:none;background:var(--panel2)}
+.employment-choices .section-icon{width:37px;height:37px}

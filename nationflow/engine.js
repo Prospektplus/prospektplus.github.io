@@ -91,7 +91,7 @@ function createState(id,name,capital,terrain,flag,difficulty,style=0){
  for(const g of GOODS){firms[g.id]=Math.max(1,Math.ceil(pop*g.need/g.output*(id===0?1:[.85,1.05,1.2][(style+GOODS.indexOf(g))%3])));stock[g.id]=pop*g.need*.7;reserve[g.id]=pop*g.need*(g.id==='wood'||g.id==='stone'?2.5:.35);orders[g.id]={buy:0,sell:Math.ceil(pop*g.need*1.5)}}
  const policies=Object.fromEntries(Object.entries(POLICIES).map(([k,p])=>[k,p.initial]));
  if(id){policies.corp=14+style%4*4;policies.taxMid=13+style%5*2;policies.environment=style===2?80:30+style%4*10;policies.farmAid=style===6?10:2;}
- return {id,name,capital,island:terrain,flag:safeFlag(flag),style,treasury:DIFFICULTY[difficulty].cash,privateCash:3200000,pop,education:50,technology:0,research:0,wellbeing:76,environment:78,housingBase:10800,serviceFirms:18,policies,buildings:startingBuildings(),firms,publicFirms,stock,reserve,orders,projects:[],loans:[],deposit:0,arrears:0,bankruptMonths:0,crisis:false,stats:null,history:[],events:[],relations:{},lastTrade:blank(),lastPublicTrade:blank(),tradeTotals:{imports:0,exports:0},lastFinance:{income:0,expense:0,balance:0,rows:[]},balance:0}
+ return {id,name,capital,island:terrain,flag:safeFlag(flag),style,treasury:DIFFICULTY[difficulty].cash,privateCash:3200000,pop,education:50,technology:0,research:0,wellbeing:76,environment:78,housingBase:10800,serviceFirms:18,serviceExtraJobs:0,policies,buildings:startingBuildings(),firms,publicFirms,stock,reserve,orders,projects:[],loans:[],deposit:0,arrears:0,bankruptMonths:0,crisis:false,stats:null,history:[],events:[],relations:{},lastTrade:blank(),lastPublicTrade:blank(),tradeTotals:{imports:0,exports:0},lastFinance:{income:0,expense:0,balance:0,rows:[]},balance:0}
 }
 function createWorld(config={}){
  const name=String(config.name||'Aurelia').trim(),capital=String(config.capital||'Port Nova').trim();
@@ -111,11 +111,15 @@ function cap(s,kind){return sum(PROJECTS.filter(p=>p.kind===kind).map(p=>p.capac
 function usedSites(s,site){return sum(PROJECTS.filter(p=>p.site===site).map(p=>(s.buildings[p.id]||0)))+sum(GOODS.filter(g=>g.site===site).map(g=>(s.firms[g.id]||0)+(s.publicFirms[g.id]||0)))+s.projects.filter(p=>p.site===site).length+(site==='land'?Math.ceil(s.housingBase/700):0)+(site==='industry'?s.serviceFirms:0)}
 function available(s,site){return Math.max(0,island(s).sites[site]-usedSites(s,site))}
 function demand(s,g){const wealth=s.stats?.classes?.high||.18;return s.pop*g.need*(g.id==='luxury'?.55+wealth*2:g.id==='consumer'?.85+wealth:g.id==='wood'||g.id==='stone'?1+Math.min(.6,s.projects.length*.035):1)}
+// Existing companies can expand within their premises instead of consuming
+// one new plot per 150 jobs. Old saves have no expansion yet.
+function serviceJobs(s){return s.serviceFirms*150+clamp(Number(s.serviceExtraJobs)||0,0,s.serviceFirms*450)}
+function privateJobs(s){return serviceJobs(s)+sum(GOODS.map(g=>s.firms[g.id]*g.jobs))}
 function derive(w,s){
  const p=s.policies, pop=Math.max(100,s.pop), pensioners=round(pop*clamp(.17+(65-p.retirement)*.008,.11,.24)),children=round(pop*.19),workforce=round((pop-pensioners-children)*.79);
  const qual=s.education/100,high=clamp(.09+qual*.23,.08,.36),mid=clamp(.29+qual*.31,.3,.62),low=1-high-mid;
  const publicJobs=sum(PROJECTS.map(x=>(s.buildings[x.id]||0)*x.jobs))+sum(GOODS.map(g=>s.publicFirms[g.id]*g.jobs));
- const privateJobs=s.serviceFirms*150+sum(GOODS.map(g=>s.firms[g.id]*g.jobs));
+ const privateJobs=serviceJobs(s)+sum(GOODS.map(g=>s.firms[g.id]*g.jobs));
  const maxWageFactor=clamp(1-(p.wage-950)/2800,.68,1.12);
  const employed=Math.min(workforce,round(publicJobs+privateJobs*maxWageFactor)),employment=employed/Math.max(1,workforce),unemployed=workforce-employed,staff=clamp(workforce/(publicJobs+privateJobs*maxWageFactor||1),.2,1);
  const wages={low:Math.max(p.wage,950+qual*270),mid:1690+qual*550,high:3250+qual*1400};
@@ -143,6 +147,76 @@ function derive(w,s){
  const businessClimate=clamp(55+(20-p.corp)*1.65+(100-p.energyPrice)*.33+(p.subsidy-2)*2.5+(s.education-50)*.35+(Math.min(1,services.road)-1)*20+(Math.min(1,services.power)-1)*35+(Math.min(1,services.digital)-1)*15+(purchasingPower-1)*15-(s.crisis?30:0),0,100);
  const satisfaction=clamp(22+25*food+7*goods+12*Math.min(1,services.power)+7*Math.min(1,services.water)+7*Math.min(1,services.housing)+5*Math.min(1,services.health)+4*Math.min(1,services.security)+5*employment+3*Math.min(1,services.park)-taxLoad*.65-poverty*30-(costOfLiving-1)*14+(s.environment-70)*.13+(socialSecurity-1)*5+3*(Math.min(1,services.education)-.8),0,100);
  return {pop,workforce,employed,unemployed,unemployment:unemployed/Math.max(1,workforce)*100,pensioners,children,classes:{low,mid,high},wages,wageBill,publicJobs,privateJobs,staff,services,power,energyNeed,efficiency,production,demand:demandMap,food,goods,poverty,purchasingPower,businessClimate,socialSecurity,learningRate,qualification:s.education,satisfaction,costOfLiving,pollution,gdp:s.stats?.gdp||0,growth:s.stats?.growth||0,life:s.stats?.life||78,crime:s.stats?.crime||2,trade:s.stats?.trade||0}
+}
+function laborPlan(w,s,d=derive(w,s)){
+ const wageFactor=clamp(1-(s.policies.wage-950)/2800,.68,1.12);
+ const readiness=clamp((d.businessClimate-25)/75,0,1);
+ const infrastructure=clamp((d.services.power-.50)/.50,0,1)*(.60+.40*Math.min(1,d.services.road))*(.70+.30*Math.min(1,d.services.digital))*(.70+.30*Math.min(1,d.services.water));
+ const target=d.workforce*(.925+.055*readiness);
+ // A small natural unemployment buffer remains, even with good conditions.
+ const gap=Math.max(0,(target-d.employed)/wageFactor);
+ const liquidity=Math.max(0,s.privateCash-Math.max(100000,s.pop*25));
+ const electricity=Math.max(0,(d.power/.88-d.energyNeed)/.006);
+ const serviceDemand=Math.max(0,Math.floor(s.pop*clamp(.445+.06*(d.purchasingPower-1),.36,.50))-serviceJobs(s));
+ const serviceSpace=available(s,'industry')*150+Math.max(0,s.serviceFirms*450-(Number(s.serviceExtraJobs)||0));
+ const goodsSpace=sum(GOODS.map(g=>available(s,g.site)*g.jobs/GOODS.filter(x=>x.site===g.site).length));
+ const room=Math.min(serviceDemand,serviceSpace)+goodsSpace;
+ const monthlyCapacity=Math.floor(Math.max(0,Math.min(gap*(.18+.95*readiness)*infrastructure,d.workforce*.14*readiness*infrastructure,liquidity/1200,electricity,room)));
+ return {monthlyCapacity,target:Math.round(target),gap:Math.ceil(gap),liquidity,electricity,serviceDemand,serviceSpace,infrastructure,readiness};
+}
+function goodsOpportunities(w,s,d){
+ const p=s.policies;
+ return GOODS.map(g=>({g,score:(d.demand[g.id]-d.production[g.id])/Math.max(1,d.demand[g.id])*1.15+clamp(.65-s.stock[g.id]/Math.max(1,d.demand[g.id]),-.25,.65)*.55+(w.prices[g.id]/g.price-1)*.5+(g.site==='farm'?p.farmAid*.012:0)})).sort((a,b)=>b.score-a.score);
+}
+function investInJobs(w,s){
+ const d=derive(w,s),plan=laborPlan(w,s,d),before=privateJobs(s);
+ s.serviceExtraJobs=clamp(Number(s.serviceExtraJobs)||0,0,s.serviceFirms*450);
+ let budget=Math.floor(plan.monthlyCapacity/6*(.90+rand(w)*.20));
+ // Commodity investments depend on real demand, even in a healthy labour
+ // market. When labour is scarce, expanded service firms can release jobs
+ // to farms and industry rather than leave material shortages unresolved.
+ let goodsBudget=Math.floor(Math.max(budget*.45,(65+d.workforce*.006)*plan.readiness*plan.infrastructure));
+ let goodsBuilt=0;
+ while(goodsBudget>0||goodsBuilt===0){
+   const current=derive(w,s),fresh=laborPlan(w,s,current),ranked=goodsOpportunities(w,s,current);
+   const transferable=Math.min(s.serviceExtraJobs,Math.ceil(serviceJobs(s)*.035));
+   const possible=Math.min(budget+transferable,Math.max(0,fresh.electricity)+transferable);
+   if(plan.readiness<.08||fresh.infrastructure<.20)break;
+   const best=ranked.find(x=>x.score>.10&&available(s,x.g.site)>0&&x.g.jobs<=possible&&s.privateCash>=110000+Math.max(100000,s.pop*25)&&(x.g.jobs<=goodsBudget||(goodsBuilt===0&&x.score>.38)));
+   if(!best)break;
+   s.firms[best.g.id]++;s.privateCash-=110000;goodsBudget-=best.g.jobs;goodsBuilt++;
+   const newJobs=Math.min(budget,best.g.jobs);
+   budget-=newJobs;s.serviceExtraJobs-=best.g.jobs-newJobs;
+ }
+ const current=derive(w,s),updated=laborPlan(w,s,current);
+ // Service businesses follow household demand, not only raw material prices.
+ // Both new businesses and profitable existing firms are allowed to hire.
+ let serviceBudget=Math.floor(Math.max(0,Math.min(budget,updated.serviceDemand,updated.serviceSpace,updated.electricity,updated.liquidity/1200)));
+ let firmBudget=Math.floor(serviceBudget*.55/150);
+ while(firmBudget>0&&serviceBudget>=150&&available(s,'industry')>0&&s.privateCash>=180000+Math.max(100000,s.pop*25)){
+   s.serviceFirms++;s.privateCash-=180000;firmBudget--;serviceBudget-=150;
+ }
+ const extra=Math.floor(Math.max(0,Math.min(serviceBudget,s.serviceFirms*450-s.serviceExtraJobs,(s.privateCash-Math.max(100000,s.pop*25))/850)));
+ if(extra>0){s.serviceExtraJobs+=extra;s.privateCash-=extra*850;serviceBudget-=extra;}
+ while(serviceBudget>=150&&available(s,'industry')>0&&s.privateCash>=180000+Math.max(100000,s.pop*25)){
+   s.serviceFirms++;s.privateCash-=180000;serviceBudget-=150;
+ }
+ s.lastHiring={change:privateJobs(s)-before,month:w.month,day:w.day||0};
+}
+function resizeWeakBusinesses(w,s,d){
+ const climate=d.businessClimate/100;
+ if(s.privateCash<100000||d.businessClimate<28||d.services.power<.65){
+   const risk=clamp((.36-climate)*1.6+(s.privateCash<100000?.3:0)+(d.services.power<.65?.25:0),.02,.75);
+   if(rand(w)<risk){
+     const before=privateJobs(s);
+     const overs=goodsOpportunities(w,s,d).reverse().find(x=>x.score<-.15&&s.firms[x.g.id]>1);
+     if(overs)s.firms[overs.g.id]--;
+     else if((s.serviceExtraJobs||0)>0)s.serviceExtraJobs=Math.max(0,s.serviceExtraJobs-Math.max(15,Math.round(serviceJobs(s)*.025)));
+     else if(s.serviceFirms>4)s.serviceFirms--;
+     s.serviceExtraJobs=clamp(Number(s.serviceExtraJobs)||0,0,s.serviceFirms*450);
+     if(s.lastHiring&&s.lastHiring.month===w.month&&s.lastHiring.day===(w.day||0))s.lastHiring.change+=privateJobs(s)-before;
+   }
+ }
 }
 function creditLimit(w,s){const monthly=Math.max(0,s.lastFinance.income||s.stats.wageBill*.16);return Math.max(0,round(Math.min((monthly*8+s.pop*180)*DIFFICULTY[w.difficulty].credit,120000000)-debt(s)-s.arrears))}
 function debt(s){return sum(s.loans.map(l=>l.principal))}
@@ -263,11 +337,11 @@ function advanceDay(w){
  s.reserve[g.id]=clamp(s.reserve[g.id]*Math.pow(1-perish*.35,DT),0,c.need[g.id]*12+500);
  }
  d.food=foodFill/foodItems;d.goods=goodsFill/goodsItems;
- const privateEmp=Math.min(d.employed,d.privateJobs*clamp(1-(p.wage-950)/2800,.68,1.12));
+ const privateEmp=Math.min(Math.max(0,d.employed-d.publicJobs),d.privateJobs*clamp(1-(p.wage-950)/2800,.68,1.12));
  const wagePer=d.wageBill/Math.max(1,d.employed),privateWages=privateEmp*wagePer*.73*DT; // game-scale business wage expenses, rest household income includes services/transfers
- const servicesTurnover=(Math.min(s.serviceFirms*445000,s.pop*930)*d.efficiency*clamp(.63+d.purchasingPower*.36,.70,1.22)+cap(s,'airport')*12*d.services.road*(s.environment/100))*DT;
+ const servicesTurnover=(Math.min(serviceJobs(s)/150*445000,s.pop*930)*d.efficiency*clamp(.63+d.purchasingPower*.36,.70,1.22)+cap(s,'airport')*12*d.services.road*(s.environment/100))*DT;
  s.privateCash+=servicesTurnover;
- const subsidy=c.privateProduction*p.subsidy/100,agri=sum(GOODS.filter(g=>g.site==='farm').map(g=>c.production[g.id]*w.prices[g.id]))*p.farmAid/100;
+ const subsidy=(c.privateProduction+servicesTurnover*.20)*p.subsidy/100,agri=sum(GOODS.filter(g=>g.site==='farm').map(g=>c.production[g.id]*w.prices[g.id]))*p.farmAid/100;
  const operating=privateWages*.16+c.privateProduction*.12*(1+p.environment/130)+d.privateJobs*75*p.energyPrice/100*DT;
  const firmCost=privateWages+operating;
  const profit=Math.max(0,c.sales+servicesTurnover-firmCost-c.privateOut+subsidy+agri);
@@ -308,26 +382,16 @@ function advanceDay(w){
  if(s.research>=100){s.technology++;s.research-=100;event(s,w,'Forschungsfortschritt: Produktions- und Energieeffizienz gestiegen.','good')}
  const satisfaction=derive(w,s).satisfaction;s.wellbeing=clamp(s.wellbeing*Math.pow(.70,DT)+satisfaction*(1-Math.pow(.70,DT))-(s.crisis?2*DT:0),0,100);
  const housing=d.services.housing, birth=.0009+.0002*p.family/100,death=.00065+(1-Math.min(1,d.services.health))*.0013+(1-d.food)*.0015;
- const migration=clamp((s.wellbeing-69)*.00040+(1-d.unemployment/15)*.0015+(d.businessClimate-55)*.00009+(d.purchasingPower-1)*.003-(1-Math.min(1,housing))*.030,-.018,.015);
+ const migration=clamp((s.wellbeing-69)*.00040+(1-d.unemployment/15)*.0015+(d.businessClimate-55)*.00009+(d.purchasingPower-1)*.003-Math.max(0,d.unemployment-8)*.00032-(1-Math.min(1,housing))*.030,-.018,.015);
  const fractional=(s.popRemainder||0)+s.pop*(birth-death+migration)*DT;
  const change=Math.trunc(fractional);s.pop=Math.max(100,s.pop+change);s.popRemainder=fractional-change;
  const constructionCapacity=island(s).sites.land*750+cap(s,'housing');
  if(monthEnd&&s.pop>s.housingBase*.92&&s.housingBase<constructionCapacity&&s.privateCash>150000&&d.businessClimate>25&&housing<1.25&&available(s,'land')>0){
  const added=Math.max(40,round(s.pop*.018*(d.businessClimate/100+.2)));s.housingBase+=added;s.privateCash=Math.max(0,s.privateCash-added*650);}
- if(monthEnd){
-   const ranked=GOODS.map(g=>({g,score:(d.demand[g.id]-d.production[g.id])/Math.max(1,d.demand[g.id])+(w.prices[g.id]/g.price-1)*.65+(g.site==='farm'?p.farmAid*.012:0)})).sort((a,b)=>b.score-a.score);
-   const best=ranked.find(x=>available(s,x.g.site)>0&&x.score>.08);
-   const climate=d.businessClimate/100;
-   const prospects=clamp(climate*1.25-.18+(d.unemployment/100)*1.5,0,.98);
-   if(s.privateCash>110000&&d.unemployment>1.3&&rand(w)<prospects){
-      if(best){s.firms[best.g.id]++;s.privateCash-=110000;}
-      else if(available(s,'industry')>0&&s.privateCash>180000&&d.services.power>.75){s.serviceFirms++;s.privateCash-=180000;}
-   }
-   if(s.privateCash<100000||d.businessClimate<28||d.services.power<.65){
-     const risk=clamp((.36-climate)*1.6+(s.privateCash<100000?.3:0)+(d.services.power<.65?.25:0),.02,.75);
-     if(rand(w)<risk){const overs=ranked.slice().reverse().find(x=>x.score<-.15&&s.firms[x.g.id]>1);if(overs)s.firms[overs.g.id]--;else if(s.serviceFirms>4)s.serviceFirms--;}
-   }
- }
+ // Six hiring decisions per game month. Healthier and larger economies have
+ // more investment capacity; a shortage can be reduced over multiple months.
+ if((w.day||0)%5===0)investInJobs(w,s);
+ if(monthEnd)resizeWeakBusinesses(w,s,derive(w,s));
  s.privateCash=Math.min(s.privateCash,s.pop*1800);const final=derive(w,s);final.food=d.food;final.goods=d.goods;final.gdp=(c.privateProduction+c.publicProduction+servicesTurnover+govWages+upkeep)*DAYS;final.growth=oldGDP>0?(final.gdp/oldGDP-1)*100:0;final.life=clamp(70+Math.min(1.2,final.services.health)*9+final.food*3+s.environment*.025,65,87);final.crime=clamp(1+final.poverty*18+final.unemployment*.12-Math.min(1.2,final.services.security)*1.3,0,20);final.trade=s.tradeTotals.exports-s.tradeTotals.imports;final.popChange=s.pop-oldPop;final.consumed=Object.fromEntries(GOODS.map(g=>[g.id,c.consumed[g.id]*DAYS]));final.production=Object.fromEntries(GOODS.map(g=>[g.id,c.production[g.id]*DAYS]));s.stats=final;if(monthEnd)record(s,w);
  if(monthEnd&&w.month%6===0&&final.food<.83)event(s,w,'Nahrungsversorgung nur '+round(final.food*100)+' %.','warn');
  }
@@ -335,5 +399,5 @@ function advanceDay(w){
 }
 function tick(w){for(let i=0;i<DAYS;i++)advanceDay(w);return w;}
 function validate(w){return !!w&&w.version===VERSION&&Array.isArray(w.states)&&w.states.length===9&&w.states.every((s,i)=>s.id===i&&validName(s.name)&&validName(s.capital)&&s.stats&&s.policies&&s.stock&&s.reserve&&s.projects&&s.history&&s.relations&&Number.isFinite(s.treasury))&&Number.isInteger(w.month)&&w.month>=0&&(w.day===undefined||(Number.isInteger(w.day)&&w.day>=0&&w.day<DAYS))}
-return {VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setOrder,build,cancelProject,retire,projectDef,agreement,demand,financeRows,clamp,round};
+return {VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setOrder,build,cancelProject,retire,projectDef,agreement,demand,financeRows,clamp,round};
 });
