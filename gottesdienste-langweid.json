@@ -1,25 +1,7 @@
 {
-  "updated": "24.12.2026 22:53",
+  "updated": "25.12.2026 06:43",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-1995039@www2.bistum-augsburg.de",
-      "start": "2026-12-24T10:30",
-      "title": "Heilige Messe im Lechauenhof in Langweid",
-      "place": "St. Vitus"
-    },
-    {
-      "id": "dfappointment-1995041@www2.bistum-augsburg.de",
-      "start": "2026-12-24T16:00",
-      "title": "Kindermette",
-      "place": "St. Vitus"
-    },
-    {
-      "id": "dfappointment-1995042@www2.bistum-augsburg.de",
-      "start": "2026-12-24T22:00",
-      "title": "Christmette",
-      "place": "St. Vitus"
-    },
     {
       "id": "dfappointment-1995043@www2.bistum-augsburg.de",
       "start": "2026-12-26T10:00",
