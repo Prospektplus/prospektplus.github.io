@@ -497,7 +497,12 @@ const BUDGET_AREAS=[
 const DEFAULT_BUDGET={energy:20,infra:30,society:25,economy:15,reserve:5,repay:5};
 const budgetKeys=BUDGET_AREAS.map(a=>a.id),investKeys=budgetKeys.slice(0,4);
 const budgetZero=()=>Object.fromEntries(budgetKeys.map(k=>[k,0]));
-function budgetValid(plan){return !!plan&&budgetKeys.every(k=>Number.isInteger(plan[k])&&plan[k]>=0&&plan[k]<=100)&&sum(budgetKeys.map(k=>plan[k]))===100}
+function budgetValid(plan){return !!plan&&budgetKeys.every(k=>Number.isInteger(plan[k])&&plan[k]>=0&&plan[k]<=100)&&budgetRemaining(plan)>=0}
+function budgetRemaining(plan){return 100-sum(budgetKeys.map(k=>plan[k]))}
+function budgetEdit(plan,key,value){
+ if(!budgetKeys.includes(key)||!budgetValid(plan)||!Number.isFinite(value))return {...plan};
+ return {...plan,[key]:clamp(round(value),0,plan[key]+budgetRemaining(plan))};
+}
 function enableBudget(w){
  const s=w.states[0];if(s.budget&&budgetValid(s.budget.plan))return false;
  s.budget={plan:{...DEFAULT_BUDGET},funds:budgetZero(),spent:budgetZero(),total:budgetZero(),released:0,month:w.month};
@@ -517,16 +522,32 @@ function setBudget(w,plan){
  if(!budgetValid(plan))return false;
  enableBudget(w);const b=w.states[0].budget;
  if(budgetKeys.every(k=>b.plan[k]===plan[k]))return true;
- // Reallocate only uncommitted cash. Existing contracts and reserves remain.
- b.plan=Object.fromEntries(budgetKeys.map(k=>[k,plan[k]]));b.funds=budgetZero();
+ // Release only the fraction explicitly cut, including previously idle cash.
+ const keys=[...budgetKeys,'idle'];
+ const before={...b.plan,idle:budgetRemaining(b.plan)},after={...plan,idle:budgetRemaining(plan)};
+ const funds={...b.funds,idle:b.idle||0};
+ let released=0,increase=0;
+ for(const k of keys){
+  if(before[k]>after[k]){
+   const cut=funds[k]*(before[k]-after[k])/before[k];
+   funds[k]-=cut;released+=cut;
+  }else increase+=after[k]-before[k];
+ }
+ for(const k of keys)if(after[k]>before[k])funds[k]+=released*(after[k]-before[k])/increase;
+ b.idle=funds.idle;
+ for(const k of budgetKeys)b.funds[k]=funds[k];
+ b.plan=Object.fromEntries(budgetKeys.map(k=>[k,plan[k]]));
  return true;
 }
 function budgetFloor(s){return Math.max(350000,(s.lastFinance?.expense||0)*.75,-Math.min(0,s.balance||0)*3)}
-function budgetFunds(s){return sum(budgetKeys.map(k=>Math.max(0,Number(s.budget?.funds?.[k])||0)))}
+function budgetFunds(s){return (s.budget?.idle||0)+sum(budgetKeys.map(k=>Math.max(0,Number(s.budget?.funds?.[k])||0)))}
 function reconcileBudget(s){
  if(!s.budget)return;
  const available=Math.max(0,s.treasury-budgetFloor(s)),total=budgetFunds(s);
- if(total>available&&total>0)for(const k of budgetKeys)s.budget.funds[k]*=available/total;
+ if(total>available&&total>0){
+  s.budget.idle=(s.budget.idle||0)*available/total;
+  for(const k of budgetKeys)s.budget.funds[k]*=available/total;
+ }
 }
 function budgetFree(s){return Math.max(0,s.treasury-budgetFloor(s)-budgetFunds(s))}
 function budgetMonthly(s){
@@ -653,7 +674,10 @@ function budgetApply(w,s){
  programs(w,s);
  if(s.crisis||s.arrears>1)return;
  const free=budgetFree(s);
- if(free>0)for(const k of budgetKeys)b.funds[k]+=free*b.plan[k]/100;
+ if(free>0){
+  b.idle=(b.idle||0)+free*budgetRemaining(b.plan)/100;
+  for(const k of budgetKeys)b.funds[k]+=free*b.plan[k]/100;
+ }
  // Extra amortization follows the mandatory daily repayment. If there are no
  // loans, the entire repayment share (or leftover) becomes a bank reserve.
  const amount=Math.floor(Math.min(b.funds.repay,debt(s),s.treasury));
@@ -889,9 +913,9 @@ function adviceCandidates(w,key,baseline){
   const seen=new Set(),proposals=[];
   // The actual alternative is a reallocation, not a secretly funded project.
   for(const deficit of deficits){
-   const area=budgetAreaFor(deficit.kind),value=Math.min(100,s.budget.plan[area]+20);
+   const area=budgetAreaFor(deficit.kind),value=s.budget.plan[area]+Math.min(20,budgetRemaining(s.budget.plan));
    if(value===s.budget.plan[area]||seen.has(area))continue;
-   seen.add(area);proposals.push({type:'budget',area,value,plan:budgetRebalance(s.budget.plan,area,value),kind:deficit.kind,days:180});
+   seen.add(area);proposals.push({type:'budget',area,value,plan:budgetEdit(s.budget.plan,area,value),kind:deficit.kind,days:180});
   }
   return [...list,...proposals.slice(0,2)];
  }
@@ -924,5 +948,5 @@ function evaluateAdvice(w,key,baseline=projectForecast(w)){
  return {baseline,verified:verified.sort((a,b)=>b.score-a.score).slice(0,3),capacity:capacity.sort((a,b)=>b.gain-a.gain).slice(0,1)};
 }
 function validate(w){return !!w&&w.version===VERSION&&Array.isArray(w.states)&&w.states.length===9&&w.states.every((s,i)=>s.id===i&&validName(s.name)&&validName(s.capital)&&s.stats&&s.policies&&s.stock&&s.reserve&&s.projects&&s.history&&s.relations&&Number.isFinite(s.treasury))&&Number.isInteger(w.month)&&w.month>=0&&(w.day===undefined||(Number.isInteger(w.day)&&w.day>=0&&w.day<DAYS))}
-return {tender,VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,tradeBetween,foreignProfile,partnershipPotential,projectPartnership,BUDGET_AREAS,DEFAULT_BUDGET,budgetValid,enableBudget,budgetRebalance,setBudget,budgetFloor,budgetFunds,budgetFree,budgetMonthly,reconcileBudget,budgetCandidates,budgetAreaFor,projectBudget,demand,financeRows,clamp,round};
+return {tender,VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,tradeBetween,foreignProfile,partnershipPotential,projectPartnership,BUDGET_AREAS,DEFAULT_BUDGET,budgetRemaining,budgetEdit,budgetValid,enableBudget,budgetRebalance,setBudget,budgetFloor,budgetFunds,budgetFree,budgetMonthly,reconcileBudget,budgetCandidates,budgetAreaFor,projectBudget,demand,financeRows,clamp,round};
 });
