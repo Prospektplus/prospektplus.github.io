@@ -235,3 +235,63 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  const taxed=N.derive(x,p).costOfLiving;N.setPolicy(p,'tariff',0);assert(N.derive(x,p).costOfLiving<taxed);
  console.log('PASS: tariffs have no artificial effect without taxable imports; real exposure changes consumer costs and customs revenue.');
 }
+
+// Foreign countries are real trading partners: the pact changes allocation of
+// an existing shipment, but cannot create goods, money or delivery capacity.
+{
+ const w=fresh();w.day=6;
+ for(const s of w.states){
+  s.buildings.port=s.id<=2?1:0;
+  s.stock.grain=s.reserve.grain=s.firms.grain=0;
+  s.orders.grain.buy=s.orders.grain.sell=0;
+ }
+ w.states[1].stock.grain=1000;
+ const a=JSON.parse(JSON.stringify(w)),b=JSON.parse(JSON.stringify(w));
+ N.agreement(b,b.states[0],1,'agreement');N.advanceDay(a);N.advanceDay(b);
+ const before=N.tradeBetween(a,0,1),after=N.tradeBetween(b,0,1);
+ assert.equal(before.imports.value,0);
+ assert(after.imports.goods.grain>0);assert.equal(after.imports.tax,0);
+ assert(N.tradeBetween(a,2,1).imports.tax>0);
+ assert.equal(N.tradeBetween(b,2,1).imports.value,0);
+ assert(after.imports.qty<=N.cap(b.states[1],'port')/N.DAYS+1e-8);
+ assert.equal(N.tradeBetween(b,1,0).exports.value,after.imports.value);
+ assert.equal(b.states[0].tradeTotals.imports,after.imports.value);
+ for(const state of b.states){
+  let imports=0,exports=0;
+  for(const other of b.states.filter(x=>x.id!==state.id)){
+   const t=N.tradeBetween(b,state.id,other.id);imports+=t.imports.value;exports+=t.exports.value;
+   assert(Math.abs(Object.values(t.imports.goods).reduce((a,v)=>a+v,0)-t.imports.value)<1e-6);
+  }
+  assert(Math.abs(imports-state.tradeTotals.imports)<1e-6);
+  assert(Math.abs(exports-state.tradeTotals.exports)<1e-6);
+ }
+ const original=JSON.stringify(w),projection=N.projectPartnership(w,1);
+ assert(projection.changed.partner>projection.base.partner);
+ assert.equal(projection.changed.tax,0);
+ assert.equal(JSON.stringify(w),original);
+ const actual=JSON.parse(original);N.agreement(actual,actual.states[0],1,'agreement');N.tick(actual);
+ assert.equal(projection.changed.cash,actual.states[0].treasury);
+ // Embargo remains binding even if a deal had been signed.
+ N.agreement(b,b.states[0],1,'embargo');assert(!b.states[1].relations[0].agreement);
+ const previous=N.tradeBetween(b,0,1).imports.value;
+ N.advanceDay(b);assert.equal(N.tradeBetween(b,0,1).imports.value,previous);
+ const old=JSON.parse(original);delete old.bilateral;delete old.previousBilateral;
+ N.advanceDay(old);assert(old.bilateralIncomplete);assert(N.validate(old));
+ console.log('PASS: scarce deliveries prioritized by bilateral pact, exact trade ledger and value/port constraints, customs, realistic 30-day projection and old saves.');
+}
+{
+ const w=fresh();for(let i=0;i<12;i++)N.tick(w);
+ assert(w.states.slice(1).some(s=>w.states.slice(1).some(o=>o.id!==s.id&&s.relations[o.id].agreement)));
+ const offers=Object.entries(w.states[0].relations).filter(([id,r])=>r.offer);
+ assert(offers.length>0,'foreign initiative');
+ assert(!Object.values(w.states[0].relations).some(r=>r.agreement),'no automatic player treaty');
+ const [id]=offers[0];N.agreement(w,w.states[0],+id,'decline');
+ assert(!w.states[0].relations[id].offer);assert(w.states[0].relations[id].cooldown>w.month);
+ const restored=JSON.parse(JSON.stringify(w));assert(N.validate(restored));
+ N.agreement(restored,restored.states[0],+id,'agreement');assert(restored.states[+id].relations[0].agreement);
+ N.agreement(restored,restored.states[0],+id,'agreement');assert(!restored.states[+id].relations[0].agreement);
+ assert(N.foreignProfile(w,w.states[4]).focus.includes('stone'));
+ // Last month survives the rollover (monthly totals are not the capped log).
+ const book=JSON.stringify(w.bilateral);N.advanceDay(w);assert.equal(JSON.stringify(w.previousBilateral),book);
+ console.log('PASS: AI-to-AI deals, genuine player offers, decline, mutual cancellation, specialties and monthly trade memory.');
+}

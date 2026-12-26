@@ -88,3 +88,26 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  click(h,'close-dialog');click(h,'tab:foreign');assert(h.el('#main').innerHTML.includes('Handelsbilanz'));assert(!h.el('#main').innerHTML.includes('strategy:tariff'));
  console.log('PASS: four calculated insight cards, exact preselected action without automatic decision, live comparison, simplified trade.');
 }
+
+// Partners open real country data, a non-mutating proposal projection and
+// an actionable contract. Existing saves preserve their treaties.
+{
+ const w=N.createWorld({seed:82});w.viewMode='simple';w.autoProcurement=true;w.tutorial={status:'done'};
+ N.tick(w);w.states[0].relations[4].offer=true;
+ const h=harness(w);click(h,'resume');click(h,'speed:0');click(h,'tab:foreign');
+ assert(h.el('#main').innerHTML.includes('Welt & Handel'));
+ assert(h.el('#main').innerHTML.includes('Abkommen angeboten'));
+ click(h,'world-compare');assert(h.el('#dialog').innerHTML.includes('Wirtschaftsleistung pro Einwohner'));
+ click(h,'close-dialog');click(h,'simple-country:4');
+ assert(h.el('#dialog').innerHTML.includes('Du kaufst'));assert(h.el('#dialog').innerHTML.includes('Baumaterial')||h.el('#dialog').innerHTML.includes('Handelsbeziehung'));
+ assert(h.el('#dialog').innerHTML.includes('Holz, Stein'));
+ const original=JSON.stringify(h.read());click(h,'partnership:4');h.flush();
+ assert(h.el('#partner-forecast').innerHTML.includes('Prognose · 30 Spieltage'));
+ assert.equal(JSON.stringify(h.read()),original);
+ click(h,'diplomacy:4:agreement');assert(h.read().states[4].relations[0].agreement);
+ assert(h.el('#dialog').innerHTML.includes('Aktives Abkommen'));
+ const saved=harness(h.read());click(saved,'resume');assert(saved.read().states[0].relations[4].agreement);
+ click(saved,'tab:foreign');click(saved,'simple-country:4');click(saved,'partnership:4');saved.flush();
+ click(saved,'diplomacy:4:agreement');assert(!saved.read().states[4].relations[0].agreement);
+ console.log('PASS: country dashboard, comparison, offer, verified projection, bilateral agreement and save persistence.');
+}

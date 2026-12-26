@@ -54,6 +54,11 @@ const ISLANDS=[
 ];
 const DIFFICULTY={easy:{name:'Entspannt',cash:8000000,credit:1.25,interest:.8,volatility:.6},normal:{name:'Ausgewogen',cash:5000000,credit:1,interest:1,volatility:1},hard:{name:'Anspruchsvoll',cash:3000000,credit:.74,interest:1.25,volatility:1.4}};
 const AI_NAMES=['Nordland','Westhaven','Solaria','Montara','Valoria','Oceania','Verdania','Eastport'],AI_STYLE=['Industrie','Handel','Klima','Baustoffe','Finanzen','Küste','Landwirtschaft','Produktion'];
+// Sector preferences steer real investment, not fixed production or bonus money.
+const AI_SECTORS=[
+ ['clothes','consumer'],['consumer','luxury'],['fruit','veg'],['wood','stone'],
+ ['luxury','clothes'],['fish','meat'],['grain','veg','fruit'],['consumer','clothes']
+];
 const PALETTE=['#ffffff','#18263e','#244e91','#087ed0','#a93446','#e57a4c','#217a59','#83b889','#d5a945','#f0d26c','#815bb3','#737d89'];
 const FLAG_PATTERNS=['horizontal','vertical','diagonal','two'],FLAG_SYMBOLS=['none','star','sun','mountain','circle','wave','leaf'];
 const DEFAULT_FLAG={pattern:'horizontal',colors:['#244e91','#ffffff','#217a59'],symbol:'star',symbolColor:'#d5a945'};
@@ -91,7 +96,10 @@ function createState(id,name,capital,terrain,flag,difficulty,style=0){
  const pop=10000,priv=blank(),stock=blank(),reserve=blank(),firms=blank(),publicFirms=blank(),orders={};
  for(const g of GOODS){firms[g.id]=Math.max(1,Math.ceil(pop*g.need/g.output*(id===0?1:[.85,1.05,1.2][(style+GOODS.indexOf(g))%3])));stock[g.id]=pop*g.need*.7;reserve[g.id]=pop*g.need*(g.id==='wood'||g.id==='stone'?2.5:.35);orders[g.id]={buy:0,sell:Math.ceil(pop*g.need*1.5)}}
  const policies=Object.fromEntries(Object.entries(POLICIES).map(([k,p])=>[k,p.initial]));
- if(id){policies.corp=14+style%4*4;policies.taxMid=13+style%5*2;policies.environment=style===2?80:30+style%4*10;policies.farmAid=style===6?10:2;}
+ if(id){
+  // Specialize some of the initial firms while keeping every good producible.
+  for(const key of AI_SECTORS[style])firms[key]+=1;
+  policies.corp=14+style%4*4;policies.taxMid=13+style%5*2;policies.environment=style===2?80:30+style%4*10;policies.farmAid=style===6?10:2;}
  return {id,name,capital,island:terrain,flag:safeFlag(flag),style,treasury:DIFFICULTY[difficulty].cash,privateCash:3200000,pop,education:50,technology:0,research:0,wellbeing:76,environment:78,housingBase:10800,serviceFirms:18,serviceExtraJobs:0,policies,buildings:startingBuildings(),firms,publicFirms,stock,reserve,orders,projects:[],loans:[],deposit:0,arrears:0,bankruptMonths:0,crisis:false,stats:null,history:[],events:[],relations:{},lastTrade:blank(),lastPublicTrade:blank(),tradeTotals:{imports:0,exports:0},lastFinance:{income:0,expense:0,balance:0,rows:[]},balance:0}
 }
 function createWorld(config={}){
@@ -100,7 +108,7 @@ function createWorld(config={}){
  if(AI_NAMES.some(n=>n.toLowerCase()===name.toLowerCase()))throw Error('Dieser Staatsname ist bereits vergeben.');
  const flag=safeFlag(config.flag);if(!flagAllowed(flag))throw Error('Diese Flaggenkombination ist nicht verfügbar.');
  const difficulty=DIFFICULTY[config.difficulty]?config.difficulty:'normal',terrain=ISLANDS.some(i=>i.id===config.island)?config.island:'plains';
- const w={version:VERSION,seed:(config.seed??Date.now())>>>0,month:0,day:0,difficulty,speed:1,states:[createState(0,name,capital,terrain,flag,difficulty)],prices:Object.fromEntries(GOODS.map(g=>[g.id,g.price])),market:{},diplo:{},tradeLog:[]};
+ const w={version:VERSION,seed:(config.seed??Date.now())>>>0,month:0,day:0,difficulty,speed:1,states:[createState(0,name,capital,terrain,flag,difficulty)],prices:Object.fromEntries(GOODS.map(g=>[g.id,g.price])),market:{},diplo:{},tradeLog:[],bilateral:{},previousBilateral:{},bilateralMonth:0};
  AI_NAMES.forEach((n,i)=>w.states.push(createState(i+1,n,['Eisfjord','Marina','Solhaven','Steinau','Valon','Korall','Grünhafen','Ostmark'][i],ISLANDS[i%3].id,{pattern:i%2?'vertical':'horizontal',colors:[PALETTE[(i+1)%PALETTE.length],'#ffffff',PALETTE[(i+4)%PALETTE.length]],symbol:'circle',symbolColor:'#d5a945'},difficulty,i)));
  for(const s of w.states)for(const o of w.states)if(o.id!==s.id)s.relations[o.id]={agreement:false,embargo:false};
  for(const s of w.states){s.stats=derive(w,s);record(s,w); }
@@ -174,7 +182,10 @@ function goodsOpportunities(w,s,d){
    // Actual public orders form additional demand for material producers.
    // Household consumption is not increased artificially.
    const need=d.demand[g.id]+(MATERIALS.includes(g.id)?pendingMaterial(s,g.id)*1.5:0);
-   return {g,score:(need-d.production[g.id])/Math.max(1,need)*1.15+clamp(.65-s.stock[g.id]/Math.max(1,need),-.25,.65)*.55+(w.prices[g.id]/g.price-1)*.5+(g.site==='farm'?p.farmAid*.012:0)};
+   const market=w.market[g.id];
+   const external=s.id&&AI_SECTORS[s.style]?.includes(g.id)&&market
+     ?clamp((market.wanted-market.offered)/Math.max(1,market.wanted)*.32,0,.32):0;
+   return {g,score:external+(need-d.production[g.id])/Math.max(1,need)*1.15+clamp(.65-s.stock[g.id]/Math.max(1,need),-.25,.65)*.55+(w.prices[g.id]/g.price-1)*.5+(g.site==='farm'?p.farmAid*.012:0)};
  }).sort((a,b)=>b.score-a.score);
 }
 function investInJobs(w,s){
@@ -300,7 +311,106 @@ function cancelProject(s,index){const p=s.projects[index];if(!p)return false;
  s.projects.splice(index,1);return true
 }
 function retire(w,s,id){const d=projectDef(id);if(!d)return 'Unbekannte Anlage.';if(d.kind==='firm'){if(!s.publicFirms[d.good])return 'Kein Staatsbetrieb.';s.publicFirms[d.good]--;}else{if(!s.buildings[id])return 'Keine Anlage vorhanden.';s.buildings[id]--;}s.treasury+=d.cost*.17;event(s,w,d.name+' veräußert.');return null}
-function agreement(w,s,id,kind){const o=w.states.find(x=>x.id===id);if(!o||id===s.id)return 'Unbekannter Staat.';if(kind==='embargo'){s.relations[id].embargo=!s.relations[id].embargo;if(s.relations[id].embargo){s.relations[id].agreement=false;o.relations[s.id].agreement=false;}return null}if(kind==='agreement'){if(s.relations[id].embargo||o.relations[s.id].embargo)return 'Handelsabkommen bei Embargo nicht möglich.';const next=!s.relations[id].agreement;s.relations[id].agreement=next;o.relations[s.id].agreement=next;event(s,w,(next?'Freihandelsabkommen mit ':'Abkommen beendet: ')+o.name);return null}return 'Unbekannte Maßnahme.'}
+// Record every paid delivery, independently of the capped transaction log.
+function flow(w,from,to,previous=false){
+ return (previous?w.previousBilateral:w.bilateral)?.[from+':'+to]||{value:0,qty:0,construction:0,tax:0,goods:{}};
+}
+function bilateral(w,from,to,good,qty,value,construction,tax){
+ const book=w.bilateral||(w.bilateral={}),key=from+':'+to;
+ const f=book[key]||(book[key]={value:0,qty:0,construction:0,tax:0,goods:{}});
+ f.value+=value;f.qty+=qty;f.construction+=construction?value:0;f.tax+=tax;
+ f.goods[good]=(f.goods[good]||0)+value;
+}
+function tradeBetween(w,a,b,previous=false){
+ return {imports:flow(w,b,a,previous),exports:flow(w,a,b,previous)};
+}
+function foreignProfile(w,s){
+ const d=derive(w,s);
+ const strengths=GOODS.map(g=>({id:g.id,ratio:d.production[g.id]/Math.max(1,d.demand[g.id])}))
+   .sort((a,b)=>b.ratio-a.ratio);
+ const sells={},buys={};
+ for(const o of w.states)if(o.id!==s.id){
+  for(const [id,v] of Object.entries(flow(w,s.id,o.id).goods))sells[id]=(sells[id]||0)+v;
+  for(const [id,v] of Object.entries(flow(w,o.id,s.id).goods))buys[id]=(buys[id]||0)+v;
+ }
+ const top=map=>Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([id])=>id);
+ return {focus:AI_SECTORS[s.style]||[],strengths:strengths.filter(x=>x.ratio>=1.05).slice(0,2).map(x=>x.id),exports:top(sells),imports:top(buys)};
+}
+// A pact is useful only when the economies have complementary supply and
+// demand or they already trade. Exposure is valued at the actual world price.
+function partnershipPotential(w,a,b){
+ if(tradeBlocked(a,b))return 0;
+ const da=derive(w,a),db=derive(w,b);
+ let value=0;
+ for(const g of GOODS){
+  const supply=(s,d)=>Math.max(0,d.production[g.id]-d.demand[g.id]);
+  const deficit=(s,d)=>Math.max(0,d.demand[g.id]-d.production[g.id])+(MATERIALS.includes(g.id)?pendingMaterial(s,g.id):0);
+  value+=(Math.min(supply(a,da),deficit(b,db))+Math.min(supply(b,db),deficit(a,da)))*w.prices[g.id];
+ }
+ const current=tradeBetween(w,a.id,b.id),previous=tradeBetween(w,a.id,b.id,true);
+ return value+Math.max(current.imports.value+current.exports.value,previous.imports.value+previous.exports.value);
+}
+function setPact(w,s,o,next){
+ s.relations[o.id].agreement=next;o.relations[s.id].agreement=next;
+ for(const [a,b] of [[s,o],[o,s]]){
+  a.relations[b.id].offer=false;
+  if(!next)a.relations[b.id].cooldown=w.month+3;
+  event(a,w,(next?'Handelsabkommen mit ':'Handelsabkommen beendet: ')+b.name,next?'good':'info');
+ }
+}
+function agreement(w,s,id,kind){
+ const o=w.states.find(x=>x.id===id);if(!o||id===s.id)return 'Unbekannter Staat.';
+ const r=s.relations[id],other=o.relations[s.id];
+ if(kind==='embargo'){
+  r.embargo=!r.embargo;
+  if(r.embargo){if(r.agreement)setPact(w,s,o,false);r.offer=other.offer=false;}
+  return null;
+ }
+ if(kind==='agreement'){
+  if(tradeBlocked(s,o))return 'Handelsabkommen bei Embargo nicht möglich.';
+  setPact(w,s,o,!r.agreement);return null;
+ }
+ if(kind==='decline'){r.offer=other.offer=false;r.cooldown=other.cooldown=w.month+3;return null;}
+ return 'Unbekannte Maßnahme.';
+}
+// AI governments negotiate among themselves, and extend invitations to the
+// player. Inviting the player does not change policy without their consent.
+function aiDiplomacy(w){
+ const player=w.states[0];
+ for(const s of w.states.slice(1)){
+  if(s.crisis)continue;
+  const relations=s.relations,active=Object.values(relations).filter(r=>r.agreement).length;
+  const eligible=o=>!relations[o.id].agreement&&!tradeBlocked(s,o)&&(relations[o.id].cooldown||0)<=w.month&&!o.crisis;
+  // No flood of offers: up to one new initiative per country per quarter.
+  if((w.month+s.id)%3!==0||active>=3)continue;
+  const candidates=w.states.filter(o=>o.id!==s.id&&eligible(o)&&
+   (o.id===0||Object.values(o.relations).filter(r=>r.agreement).length<3))
+   .map(o=>({o,score:partnershipPotential(w,s,o)})).sort((a,b)=>b.score-a.score||a.o.id-b.o.id);
+  const best=candidates[0];if(!best||best.score<Math.max(10000,s.pop*1.5))continue;
+  if(best.o.id===0){
+   if(!player.relations[s.id].offer){player.relations[s.id].offer=true;event(player,w,s.name+' bietet ein Handelsabkommen an.','good');}
+  }else setPact(w,s,best.o,true);
+ }
+}
+// Prospective pact effects use the same world engine and the same seed.
+function projectPartnership(w,id,days=30){
+ const other=w.states[id];if(!other||id===0||tradeBlocked(w.states[0],other))return null;
+ function run(change){
+  const copy=JSON.parse(JSON.stringify(w)),s=copy.states[0];
+  if(change)agreement(copy,s,id,'agreement');
+  const total={imports:0,exports:0,partner:0,tax:0,cash:0};
+  for(let i=0;i<days;i++){
+   const reset=(copy.day||0)===0,entry=tradeBetween(copy,0,id);
+   const before=reset?{imports:0,exports:0,partner:0,tax:0}:{...s.tradeTotals,partner:entry.imports.value+entry.exports.value,tax:entry.imports.tax||0};
+   advanceDay(copy);const after=tradeBetween(copy,0,id);
+   total.imports+=s.tradeTotals.imports-before.imports;total.exports+=s.tradeTotals.exports-before.exports;
+   total.partner+=after.imports.value+after.exports.value-before.partner;
+   total.tax+=(after.imports.tax||0)-before.tax;
+  }
+  total.cash=s.treasury;return total;
+ }
+ return {days,base:run(false),changed:run(true)};
+}
 function record(s,w){s.history.push({month:w.month,cash:s.treasury,balance:s.balance,pop:s.pop,gdp:s.stats.gdp,happy:s.wellbeing,debt:debt(s),unemployment:s.stats.unemployment});if(s.history.length>120)s.history.shift()}
 function financeRows(s){return s.lastFinance.rows||[]}
 function finishProjects(w,s){for(const p of s.projects)if(projectCanAdvance(p))p.left=Math.max(0,Math.round((p.left-DT)*DAYS)/DAYS);for(const p of s.projects.filter(p=>p.left<=0)){const d=projectDef(p.id);if(d.kind==='firm')s.publicFirms[d.good]++;else s.buildings[p.id]=(s.buildings[p.id]||0)+1;event(s,w,d.name+' fertiggestellt.','good')}s.projects=s.projects.filter(p=>p.left>0)}
@@ -315,7 +425,7 @@ function automaticOrder(s,g,need){
  return {buy:affordable&&(material||(food&&s.stock[g.id]<need))?target:0,sell:Math.ceil(Math.max(need*1.5,target*2))};
 }
 function market(w,ctx,newMonth){
- if(newMonth){w.market={};w.tradeLog=[];for(const s of w.states){s.lastTrade=blank();s.lastPublicTrade=blank();s.tradeTotals={imports:0,exports:0}}}
+ if(newMonth){w.previousBilateral=w.bilateral||{};w.bilateral={};w.bilateralIncomplete=false;w.bilateralMonth=w.month;w.market={};w.tradeLog=[];for(const s of w.states){s.lastTrade=blank();s.lastPublicTrade=blank();s.tradeTotals={imports:0,exports:0}}}
  // Separate construction shipments from ordinary trade so regular material
  // orders never jump ahead of food. Only a limited share of a real port's
  // capacity can be used, with alternating material priority each day.
@@ -340,9 +450,11 @@ function market(w,ctx,newMonth){
  const offered=sum(asks.map(x=>x.qty)),wanted=sum(bids.map(x=>x.qty));
  bids.sort((a,b)=>((a.c.s.id+w.month*DAYS+w.day)%9)-((b.c.s.id+w.month*DAYS+w.day)%9)||Number(a.public)-Number(b.public));
  let volume=0;
- for(const b of bids){
+ // Preferred routes clear first, then all remaining bids compete normally.
+ // Same stock, prices, cash and port limits apply in both rounds.
+ for(const preferred of [true,false])for(const b of bids){
  const buyer=b.c.s;for(const a of asks){
- const seller=a.c.s,epsilon=construction?1e-6:.01;if(buyer.id===seller.id||tradeBlocked(buyer,seller)||a.qty<epsilon||b.qty<epsilon)continue;
+ const seller=a.c.s,epsilon=construction?1e-6:.01;if(buyer.id===seller.id||Boolean(buyer.relations[seller.id]?.agreement)!==preferred||tradeBlocked(buyer,seller)||a.qty<epsilon||b.qty<epsilon)continue;
  const taxable=!b.public&&!buyer.relations[seller.id]?.agreement;
  const tax=taxable?buyer.policies.tariff/100:0;
  const unit=price*(1+tax),availableMoney=construction?sum(buyer.projects.map(p=>p.materialBudget||0)):b.public?buyer.treasury:buyer.privateCash;
@@ -359,6 +471,7 @@ function market(w,ctx,newMonth){
  if(a.public){seller.treasury+=val;a.c.tradeIn+=val;}else{seller.privateCash+=val;a.c.privateIn+=val;a.c.sales+=val;}
  buyer.lastTrade[g.id]+=sold;seller.lastTrade[g.id]-=sold;if(b.public)buyer.lastPublicTrade[g.id]+=sold;if(a.public)seller.lastPublicTrade[g.id]-=sold;
  buyer.tradeTotals.imports+=val;seller.tradeTotals.exports+=val;
+ bilateral(w,seller.id,buyer.id,g.id,sold,val,construction,tariff);
  a.qty-=sold;b.qty-=sold;a.c.port-=sold;b.c.port-=sold;volume+=sold;
  if(w.tradeLog.length<180)w.tradeLog.push({good:g.id,from:seller.id,to:buyer.id,qty:sold,value:val,public:a.public||b.public,construction});
  }}
@@ -376,10 +489,13 @@ function ai(w,s){
  else if(s.wellbeing<67&&s.balance>0){setPolicy(s,'taxLow',p.taxLow-1);setPolicy(s,'family',p.family+25)}
  if(s.treasury<650000&&s.balance>-150000&&creditLimit(w,s)>800000&&!s.crisis)borrow(w,s,Math.min(800000,creditLimit(w,s)),24);
  if(s.treasury>2000000&&debt(s)>200000&&s.balance>0&&w.month%6===0)repay(s,Math.min(debt(s)*.2,s.treasury-1600000));
+ for(const g of GOODS){const n=d.demand[g.id];s.orders[g.id]={buy:(d.production[g.id]<n*.75&&s.treasury>1000000)?round(n*.2):0,sell:round(n*.6)}}
  if(s.crisis||q.length>=3||w.month%2!==s.id%2)return;
  const candidates=[];
  const add=(id,score)=>{if(!q.some(x=>x.id===id))candidates.push([id,score]);};
  if(d.services.power<1.17)add(s.style===2?'wind':'gas',12*(1.22-d.services.power));
+ const portTraffic=sum(w.states.filter(o=>o.id!==s.id).map(o=>flow(w,s.id,o.id).qty+flow(w,o.id,s.id).qty));
+ if(portTraffic>cap(s,'port')*.78)add('port',s.style===1?6:3.5);
  if(d.services.water<1.15)add('water',12*(1.2-d.services.water));
  if(d.services.sewage<1.05)add('sewage',8*(1.15-d.services.sewage));
  if(d.services.housing<1.12)add('housing',11*(1.2-d.services.housing));
@@ -391,13 +507,15 @@ function ai(w,s){
  if(s.wellbeing>65&&w.month%12===0)add('research',1.8);
  if(s.style===6&&w.month%8===0)add('firm:grain',1.6);
  candidates.sort((a,b)=>b[1]-a[1]);for(const [id] of candidates){const project=projectDef(id);if(s.treasury>project.cost+Math.max(450000,-s.balance*2)&&build(w,s,id)===null)break}
- for(const g of GOODS){const n=d.demand[g.id];s.orders[g.id]={buy:(d.production[g.id]<n*.75&&s.treasury>1000000)?round(n*.2):0,sell:round(n*.6)}}
+
 }
 function advanceDay(w){
  const newMonth=(w.day||0)===0;
  w.day=(w.day||0)+1;const monthEnd=w.day===DAYS;
  if(monthEnd){w.day=0;w.month++;}
  const cs=[];
+ if(!w.bilateral&&!newMonth){w.bilateral={};w.bilateralIncomplete=true;w.bilateralMonth=w.month;}
+ if(newMonth)aiDiplomacy(w);
  for(const s of w.states){finishProjects(w,s);if(s.id&&newMonth)ai(w,s);const d=derive(w,s);s.stats=d;
  const c={s,d,need:d.demand,production:blank(),sales:0,privateIn:0,privateOut:0,tariffs:0,taxableImports:0,tradeIn:0,tradeOut:0,port:cap(s,'port')*DT,constructionPort:cap(s,'port')*DT*.45,govSales:0,consumed:blank(),privateProduction:0,publicProduction:0};
  for(const g of GOODS){const prod=d.production[g.id]*DT,share=s.publicFirms[g.id]/Math.max(1,s.publicFirms[g.id]+s.firms[g.id]);s.reserve[g.id]+=prod*share;s.stock[g.id]+=prod*(1-share);c.production[g.id]=prod;c.privateProduction+=prod*(1-share)*w.prices[g.id];c.publicProduction+=prod*share*w.prices[g.id]}
@@ -591,5 +709,5 @@ function evaluateAdvice(w,key,baseline=projectForecast(w)){
  return {baseline,verified:verified.sort((a,b)=>b.score-a.score).slice(0,3),capacity:capacity.sort((a,b)=>b.gain-a.gain).slice(0,1)};
 }
 function validate(w){return !!w&&w.version===VERSION&&Array.isArray(w.states)&&w.states.length===9&&w.states.every((s,i)=>s.id===i&&validName(s.name)&&validName(s.capital)&&s.stats&&s.policies&&s.stock&&s.reserve&&s.projects&&s.history&&s.relations&&Number.isFinite(s.treasury))&&Number.isInteger(w.month)&&w.month>=0&&(w.day===undefined||(Number.isInteger(w.day)&&w.day>=0&&w.day<DAYS))}
-return {VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,demand,financeRows,clamp,round};
+return {VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,tradeBetween,foreignProfile,partnershipPotential,projectPartnership,demand,financeRows,clamp,round};
 });
