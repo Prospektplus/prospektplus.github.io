@@ -1,21 +1,7 @@
 {
-  "updated": "25.12.2026 06:49",
+  "updated": "26.12.2026 06:37",
   "live": true,
   "events": [
-    {
-      "id": "moritz-2026-12-25T10:00",
-      "start": "2026-12-25T10:00",
-      "title": "Pfarrgottesdienst",
-      "place": "St. Moritz",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "moritz-2026-12-25T18:00",
-      "start": "2026-12-25T18:00",
-      "title": "Festgottesdienst",
-      "place": "St. Moritz",
-      "denomination": "Katholisch"
-    },
     {
       "id": "moritz-2026-12-26T10:00",
       "start": "2026-12-26T10:00",
