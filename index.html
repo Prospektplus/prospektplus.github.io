@@ -660,11 +660,19 @@ function showFurniture(name,address,overview){
   d.querySelector("div").replaceChildren();
   const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Berlin"}).format(new Date());
   const iso=value=>value.split(".").reverse().join("-");
+  const backup={"mömax":"https://www.kaufda.de/Augsburg/Moemax/p-r134","XXXLutz":"https://www.kaufda.de/Augsburg/XXXLutz-Moebelhaeuser/p-r145"}[name];
+  const seen=new Set();
+  let failed=false,active=false;
   for(const [label,start,end,href] of furnitureData[name]||[]){
+   if(href===backup){failed=true;continue}
+   if(seen.has(href))continue;
    if(end&&iso(end)<today)continue;
    if(!/^https:\/\/(?:prospekte\.segmueller\.de|www\.segmueller\.de|moemax\.a\.bigcontent\.io|catalog\.xxxlutz\.de)\//.test(href))continue;
+   seen.add(href);
+   if(iso(start)<=today)active=true;
    add(label,(iso(start)>today?"Ab ":end?"Gültig vom ":"Seit ")+start+(end?" bis "+end:""),href);
   }
+  if(backup&&(failed||!active))add("Prospekte bei kaufDA","Ersatzquelle für Augsburg",backup);
   if(name==="IKEA"){
    add("Aktuelle Angebote","Aktionen bei IKEA","https://www.ikea.com/de/de/offers/");
    add("IKEA Family","Angebote für Mitglieder","https://www.ikea.com/de/de/offers/family-offers/");
