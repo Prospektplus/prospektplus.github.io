@@ -147,3 +147,18 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  assert.equal(next.funds.infra,funds+idle);
  console.log('PASS: idle funds persist and can only be allocated once.');
 }
+{
+ const w=N.createWorld({seed:25});N.enableBudget(w);w.viewMode='simple';w.tutorial={status:'done'};N.tick(w);
+ const h=harness(w);click(h,'resume');
+ const remaining=N.budgetRemaining,edit=N.budgetEdit;
+ try{
+  delete N.budgetRemaining;delete N.budgetEdit;
+  click(h,'tab:government');assert(h.el('#main').innerHTML.includes('Noch verfügbares Budget'));
+  click(h,'government:policy');assert(h.el('#main').innerHTML.includes('Unternehmenssteuer'));
+  click(h,'government:budget');click(h,'budget-edit');
+  h.run("$('#budget-minus-infra').onclick()");assert.equal(h.el('#budget-left').textContent,'1 %');
+  h.run("$('#budget-plus-energy').onclick()");click(h,'budget-save');
+  assert.equal(h.read().states[0].budget.plan.energy,21);
+  console.log('PASS: government navigation and budget with previous helper API.');
+ }finally{N.budgetRemaining=remaining;N.budgetEdit=edit;}
+}
