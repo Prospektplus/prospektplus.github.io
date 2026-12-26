@@ -1,6 +1,10 @@
 name: Möbelprospekte aktualisieren
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/furniture.py'
+      - '.github/workflows/furniture.yml'
   schedule:
     - cron: '17 5,13,19 * * *'
 permissions:
