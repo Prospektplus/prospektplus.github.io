@@ -639,6 +639,7 @@ furnitureDialog.id="furniture-picker";
 furnitureDialog.setAttribute("aria-labelledby","furniture-title");
 document.body.append(furnitureDialog);
 const furnitureSeed={"SEGMÜLLER":[["Prospekt 1","23.12.2026","10.01.2027","https://prospekte.segmueller.de/2701gg1-fd-a"],["Prospekt 2","23.12.2026","10.01.2027","https://prospekte.segmueller.de/2701gh1-fd-a"],["Prospekt 3","30.10.2026","10.01.2027","https://prospekte.segmueller.de/2611kh-fd"],["Leuchten","01.12.2026","03.01.2027","https://www.segmueller.de/prospekte/2612op3-leuchten"],["Prospekt 5","01.12.2026","28.02.2027","https://prospekte.segmueller.de/2612op1-fd-b"],["Küchenkatalog","16.09.2025","","https://prospekte.segmueller.de/segmueller-kuechenkatalog-fp-pu"],["Fürstenhof-Katalog","15.12.2025","","https://prospekte.segmueller.de/fuerstenhof-katalog"]],"mömax":[["Sale bis −70 % · PDF","21.12.2026","03.01.2027","https://moemax.a.bigcontent.io/v1/static/NCY8ZFoW8wss-3J7lfL7mH-A/vdea0-vde01-7-a_web.pdf"],["XMAS Trends · PDF","30.11.2026","27.12.2026","https://moemax.a.bigcontent.io/v1/static/NCilsVFEGIVBPiGx12fsMtLQ/vdeo0-vde12-6-o-basis_web.pdf"]]};
+furnitureSeed["XXXLutz"]=[["Jubiläum","26.12.2026","09.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1449020"],["Deutschlands größter WSV! · LDE01-7-t","26.12.2026","09.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1449610"],["Deutschlands größter WSV! · LDE01-7-o-v","26.12.2026","09.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1449026"],["Schlafen Preishits","26.12.2026","09.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1449023"],["Nr. 1 bei Küchen","26.12.2026","09.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1448480"],["Deutschlands Nr. 1 beim Preis!","20.12.2026","03.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1446506"],["Küchentesterinnen und -tester gesucht!","20.12.2026","09.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1443332"],["Deutschlands größter WSV! · LDE12-6-q","20.11.2026","03.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1446023"],["Alles für dein schönes Zuhause","19.12.2026","02.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1444289"],["Größte Lagerräumung","19.12.2026","02.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1443287"],["Deutschlands größter WSV! · LDE12-6-g","13.12.2026","27.12.2026","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1439669"],["Ihre Lieblingsmomente!","11.12.2026","10.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1438931"],["Frohe Weihnachten","05.12.2026","26.12.2026","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1420931"],["Schöner Einrichten","01.09.2026","28.02.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1369094"],["Freundschaftskartenjournal","01.08.2026","31.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1293395"],["Restaurantgutscheine","01.08.2026","31.01.2027","https://catalog.xxxlutz.de/frontend/getcatalog.do?catalogId=1292624"]];
 const furnitureData={...furnitureSeed};
 function showFurniture(name,address,overview){
  const d=furnitureDialog;
@@ -661,7 +662,7 @@ function showFurniture(name,address,overview){
   const iso=value=>value.split(".").reverse().join("-");
   for(const [label,start,end,href] of furnitureData[name]||[]){
    if(end&&iso(end)<today)continue;
-   if(!/^https:\/\/(?:prospekte\.segmueller\.de|www\.segmueller\.de|moemax\.a\.bigcontent\.io)\//.test(href))continue;
+   if(!/^https:\/\/(?:prospekte\.segmueller\.de|www\.segmueller\.de|moemax\.a\.bigcontent\.io|catalog\.xxxlutz\.de)\//.test(href))continue;
    add(label,(iso(start)>today?"Ab ":end?"Gültig vom ":"Seit ")+start+(end?" bis "+end:""),href);
   }
   if(name==="IKEA"){
@@ -703,7 +704,6 @@ for(const [name,detail,url] of [
    item.id=favId(name,detail);
   }
  }
- if(name==="XXXLutz"){furniture.append(link);continue}
  link.setAttribute("aria-haspopup","dialog");
  link.addEventListener("click",event=>{
    if(event.defaultPrevented || event.ctrlKey || event.metaKey)return;
