@@ -260,12 +260,17 @@ function budgetDialog(area='',suggested=null){
  budgetDraft={...b.plan};if(area&&Number.isFinite(suggested))budgetDraft=N.budgetRebalance(budgetDraft,area,suggested);
  openDialog('Budget verteilen','<p class="help-text">Verteile 100 % deines freien Geldes. Wenn du einen Anteil änderst, werden die anderen automatisch angepasst.</p>'+
  '<div class="budget-editor-top"><div class="metric-label">Monatlicher Überschuss</div><div class="metric xl">'+compact(monthly)+'</div><div id="budget-bar">'+budgetBar(budgetDraft)+'</div><div class="small">100 % verteilt'+(free>=1?' · '+compact(free)+' noch nicht verbautes Budget':'')+'</div></div>'+
- '<div class="budget-edit-list">'+N.BUDGET_AREAS.map(a=>'<div class="budget-edit-row"><div class="summary-row"><label for="budget-'+a.id+'">'+a.name+'</label><strong id="budget-val-'+a.id+'">'+budgetDraft[a.id]+' %</strong></div><input type="range" min="0" max="100" step="1" value="'+budgetDraft[a.id]+'" id="budget-'+a.id+'" aria-label="'+a.name+'"><div class="summary-row small"><span>'+a.desc+'</span><strong id="budget-money-'+a.id+'">'+compact(monthly*budgetDraft[a.id]/100)+'/Mo.</strong></div></div>').join('')+'</div>'+
+ '<div class="budget-edit-list">'+N.BUDGET_AREAS.map(a=>'<div class="budget-edit-row"><div class="summary-row"><label for="budget-'+a.id+'">'+a.name+'</label><strong id="budget-val-'+a.id+'">'+budgetDraft[a.id]+' %</strong></div><div style="display:flex;align-items:center;gap:12px;touch-action:pan-y"><button type="button" class="button secondary" style="min-width:44px;min-height:44px" id="budget-minus-'+a.id+'" aria-label="'+a.name+' senken">−</button><input type="number" inputmode="numeric" min="0" max="100" step="1" value="'+budgetDraft[a.id]+'" id="budget-'+a.id+'" aria-label="'+a.name+' Prozent" style="width:80px;text-align:center;min-height:44px;font-size:16px"><button type="button" class="button secondary" style="min-width:44px;min-height:44px" id="budget-plus-'+a.id+'" aria-label="'+a.name+' erhöhen">+</button></div><div class="summary-row small"><span>'+a.desc+'</span><strong id="budget-money-'+a.id+'">'+compact(monthly*budgetDraft[a.id]/100)+'/Mo.</strong></div></div>').join('')+'</div>'+
  '<p class="small">Bereits beauftragte Projekte und angesparte Bankrücklagen bleiben unverändert. Ohne Kredite wird der Tilgungsanteil als Rücklage angelegt.</p><div id="budget-forecast" aria-live="polite"></div>'+
  act('budget-preview','Entwicklung prüfen · 6 Monate','button secondary full')+act('budget-save','Budget übernehmen','button full')+act('budget-default','Ausgewogen verteilen','button tertiary full'));
  for(const a of N.BUDGET_AREAS){
   const el=$('#budget-'+a.id);el.value=String(budgetDraft[a.id]);
-  el.oninput=()=>{budgetDraft=N.budgetRebalance(budgetDraft,a.id,+el.value);refreshBudgetDraft();};
+  const change=value=>{budgetDraft=N.budgetRebalance(budgetDraft,a.id,Math.max(0,Math.min(100,Math.round(value))));refreshBudgetDraft();};
+  el.onchange=()=>{if(el.value.trim()!==''&&Number.isFinite(+el.value))change(+el.value);else refreshBudgetDraft();};
+  el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}};
+  el.onwheel=()=>{if(document.activeElement===el)el.blur();};
+  $('#budget-minus-'+a.id).onclick=()=>change(budgetDraft[a.id]-1);
+  $('#budget-plus-'+a.id).onclick=()=>change(budgetDraft[a.id]+1);
  }
 }
 function refreshBudgetDraft(){
