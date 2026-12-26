@@ -44,7 +44,18 @@ const before=old.read().states[0].policies.corp;click(old,'strategy:corp');asser
 click(old,'strategy:social');old.el('#strategy-range').value='150';click(old,'strategy-save:social');assert(old.read().states[0].policies.pension>250);
 click(old,'government:budget');assert(old.el('#main').innerHTML.includes('Infrastruktur'));assert(!old.el('#main').innerHTML.includes('simple-build:'));
 const previousBudget=JSON.stringify(old.read().states[0].budget.plan),pre=old.read().states[0].treasury;
-click(old,'budget-edit:energy');old.el('#budget-energy').value='65';old.run("$('#budget-energy').onchange()");assert.equal(old.run('budgetDraft.energy'),65);assert.equal(old.run('Object.values(budgetDraft).reduce((a,b)=>a+b,0)'),100);
+click(old,'budget-edit:energy');
+assert(old.el('#budget-plus-energy').disabled);
+old.el('#budget-energy').value='65';old.run("$('#budget-energy').onchange()");
+assert.equal(old.run('JSON.stringify(budgetDraft)'),previousBudget);
+old.run("$('#budget-minus-infra').onclick()");
+assert.equal(old.el('#budget-left').textContent,'1 %');
+assert(!old.el('#budget-plus-energy').disabled);
+old.run("$('#budget-plus-energy').onclick()");
+assert.equal(old.run('budgetDraft.energy'),21);
+assert.equal(old.run('budgetDraft.infra'),29);
+for(const k of ['infra','society']){old.el('#budget-'+k).value='0';old.run("$('#budget-"+k+"').onchange()");}
+old.el('#budget-energy').value='65';old.run("$('#budget-energy').onchange()");assert.equal(old.run('budgetDraft.energy'),65);assert.equal(old.run('Object.values(budgetDraft).reduce((a,b)=>a+b,0)'),90);
 assert.equal(JSON.stringify(old.read().states[0].budget.plan),previousBudget);
 click(old,'budget-preview');old.flush();assert(old.el('#budget-forecast').innerHTML.includes('Prognose in 6 Spielmonaten'));
 click(old,'budget-save');assert.equal(old.read().states[0].budget.plan.energy,65);assert.equal(old.read().states[0].treasury,pre);
@@ -60,7 +71,9 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  const w=N.createWorld({seed:71});w.viewMode='simple';w.autoProcurement=true;w.tutorial={status:'done'};
  const s=w.states[0];s.stock.wood=s.stock.stone=s.reserve.wood=s.reserve.stone=0;s.buildings.water=0;
  const h=harness(w);click(h,'resume');assert.equal(h.read().speed,0);assert(h.el('#main').innerHTML.includes('Budget verteilen'));
- click(h,'budget-edit:infra');h.el('#budget-infra').value='100';h.run("$('#budget-infra').onchange()");click(h,'budget-save');
+ click(h,'budget-edit:infra');
+ for(const k of ['energy','society','economy','reserve','repay']){h.el('#budget-'+k).value='0';h.run("$('#budget-"+k+"').onchange()");}
+ h.el('#budget-infra').value='100';h.run("$('#budget-infra').onchange()");click(h,'budget-save');
  assert.equal(h.read().states[0].budget.plan.infra,100);
  click(h,'speed:1');frames(h);click(h,'speed:0');
  assert(h.read().states[0].projects.some(p=>p.id==='water'&&p.budgetArea==='infra'));
@@ -114,4 +127,23 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  click(saved,'tab:foreign');click(saved,'simple-country:4');click(saved,'partnership:4');saved.flush();
  click(saved,'diplomacy:4:agreement');assert(!saved.read().states[4].relations[0].agreement);
  console.log('PASS: country dashboard, comparison, offer, verified projection, bilateral agreement and save persistence.');
+}
+{
+ const w=N.createWorld({seed:71});N.enableBudget(w);
+ const s=w.states[0],b=s.budget;
+ b.funds.energy=200000;b.funds.infra=300000;
+ assert(N.setBudget(w,N.budgetEdit(b.plan,'energy',10)));
+ assert.equal(b.idle,100000);assert.equal(b.funds.infra,300000);
+ assert(!N.setBudget(w,{...b.plan,energy:21}));
+ const saved=JSON.parse(JSON.stringify(w));
+ assert(!N.enableBudget(saved));const next=saved.states[0].budget;
+ assert.equal(N.budgetRemaining(next.plan),10);
+ N.advanceDay(saved);const idle=next.idle;
+ assert(idle>=100000);
+ const plan=N.budgetEdit(next.plan,'infra',95);
+ assert.equal(plan.infra,40);
+ const funds=next.funds.infra;
+ assert(N.setBudget(saved,plan));assert.equal(next.idle,0);
+ assert.equal(next.funds.infra,funds+idle);
+ console.log('PASS: idle funds persist and can only be allocated once.');
 }
