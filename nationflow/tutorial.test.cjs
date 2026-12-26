@@ -39,38 +39,42 @@ click(old,'speed:0');const paused=timeOf(old);frames(old,15);assert.equal(timeOf
 click(old,'speed:1');old.run('document.hidden=true');frames(old,20);assert.equal(timeOf(old),paused);old.run('document.hidden=false');frames(old);assert.equal(timeOf(old),paused+1);
 click(old,'speed:8');const speedStart=timeOf(old);frames(old);assert.equal(timeOf(old),speedStart+8);click(old,'speed:0');
 click(old,'tab:home');assert(old.el('#main').innerHTML.includes('Arbeitslosigkeit'));click(old,'employment');assert(old.el('#dialog').innerHTML.includes('Arbeitsmarkt'));old.flush();assert(old.el('#insight-advice').innerHTML.includes('Passende Maßnahmen'));click(old,'strategy:corp');assert(old.el('#strategy-preview').innerHTML.includes('Private Arbeitsplätze'));assert(old.el('#strategy-preview').innerHTML.includes('Arbeitslosenquote'));assert(old.el('#strategy-preview').innerHTML.includes('2 Spielmonaten'));click(old,'close-dialog');
-click(old,'tab:government');assert(old.el('#main').innerHTML.includes('Unternehmenssteuer'));assert(old.el('#main').innerHTML.includes('Sozialleistungen'));
+click(old,'tab:government');assert(old.el('#main').innerHTML.includes('Budget verteilen'));click(old,'government:policy');assert(old.el('#main').innerHTML.includes('Unternehmenssteuer'));assert(old.el('#main').innerHTML.includes('Sozialleistungen'));
 const before=old.read().states[0].policies.corp;click(old,'strategy:corp');assert(old.el('#strategy-preview').innerHTML.includes('Wirtschaftsklima'));click(old,'speed:1');let dialogDay=timeOf(old);frames(old,15);assert.equal(timeOf(old),dialogDay);old.el('#strategy-range').value=String(before-5);click(old,'strategy-save:corp');assert.equal(old.read().states[0].policies.corp,before-5);assert(old.read().lastDecision.climate>0);assert(old.el('#main').innerHTML.includes('Letzte Entscheidung'));click(old,'speed:0');
 click(old,'strategy:social');old.el('#strategy-range').value='150';click(old,'strategy-save:social');assert(old.read().states[0].policies.pension>250);
-click(old,'government:construction');assert(old.el('#main').innerHTML.includes('Infrastruktur'));click(old,'government:power');assert(old.el('#main').innerHTML.includes('Solarpark'));
-click(old,'simple-build:solar');assert(old.el('#dialog').innerHTML.includes('Inklusive benötigter Baumaterialien'));assert(old.el('#dialog').innerHTML.includes('90 Tage'));
-const pre=old.read().states[0].treasury;click(old,'build-confirm:solar');assert(old.read().states[0].projects.some(p=>p.id==='solar'));assert(old.read().states[0].treasury<pre);
+click(old,'government:budget');assert(old.el('#main').innerHTML.includes('Infrastruktur'));assert(!old.el('#main').innerHTML.includes('simple-build:'));
+const previousBudget=JSON.stringify(old.read().states[0].budget.plan),pre=old.read().states[0].treasury;
+click(old,'budget-edit:energy');old.el('#budget-energy').value='65';old.run("$('#budget-energy').oninput()");assert.equal(old.run('budgetDraft.energy'),65);assert.equal(old.run('Object.values(budgetDraft).reduce((a,b)=>a+b,0)'),100);
+assert.equal(JSON.stringify(old.read().states[0].budget.plan),previousBudget);
+click(old,'budget-preview');old.flush();assert(old.el('#budget-forecast').innerHTML.includes('Prognose in 6 Spielmonaten'));
+click(old,'budget-save');assert.equal(old.read().states[0].budget.plan.energy,65);assert.equal(old.read().states[0].treasury,pre);
 click(old,'tab:finance');assert(old.el('#main').innerHTML.includes('Einkommensteuer'));assert(!old.el('#main').innerHTML.includes('Mehrwertsteuer'));
 const oldTax=old.read().states[0].policies;click(old,'simple-tax');old.el('#simple-tax-range').value=String(oldTax.taxMid+3);click(old,'simple-tax-save');for(const k of ['taxLow','taxMid','taxHigh'])assert.equal(old.read().states[0].policies[k],oldTax[k]+3);
 click(old,'tab:foreign');assert(old.el('#main').innerHTML.includes('Automatischer Handel'));assert(!old.el('#main').innerHTML.includes('Handelskontor'));assert(!old.el('#main').innerHTML.includes('Importzoll'));assert(old.el('#main').innerHTML.includes('Handelsbilanz'));
 click(old,'mode:detail');assert.equal(old.read().autoProcurement,false);click(old,'tab:foreign');click(old,'foreignmode:trade');assert(old.el('#main').innerHTML.includes('Handelskontor'));click(old,'mode:simple');assert.equal(old.read().autoProcurement,true);
 const resumed=harness(old.read());frames(resumed,20);assert.equal(timeOf(resumed),timeOf(old),'no time on start screen');click(resumed,'resume');assert.equal(resumed.read().viewMode,'simple');assert.equal(timeOf(resumed),timeOf(old),'no offline progress on resume');
 console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden and modal pause, no offline progress, policy preview and implementation, construction, automation, save migration.');
-// Approve even with no timber or stone; the queue shows automatic supply and
-// the controller does not disable a project merely for lack of materials.
+// Automatic infrastructure orders can start from an empty warehouse, with
+// real material procurement rather than a manual build button.
 {
  const w=N.createWorld({seed:71});w.viewMode='simple';w.autoProcurement=true;w.tutorial={status:'done'};
- w.states[0].stock.wood=w.states[0].stock.stone=w.states[0].reserve.wood=w.states[0].reserve.stone=0;
- const h=harness(w);click(h,'resume');click(h,'speed:0');click(h,'government:construction');click(h,'government:living');
- click(h,'simple-build:water');const dialog=h.el('#dialog').innerHTML;
- assert(dialog.includes('Maximaler Gesamtpreis'));assert(dialog.includes('während der Bauzeit automatisch eingekauft'));
- assert(!/data-action="build-confirm:water"[^>]*disabled/.test(dialog));
- click(h,'build-confirm:water');assert(h.read().states[0].projects[0].materials.wood>0);
- click(h,'government:construction');assert(h.el('#main').innerHTML.includes('Wartet auf Material'));
- click(h,'mode:detail');click(h,'mode:simple');assert(h.read().states[0].projects[0].materials.wood>0);
- console.log('PASS: empty warehouse orders remain enabled; automatic supply status and existing save.');
+ const s=w.states[0];s.stock.wood=s.stock.stone=s.reserve.wood=s.reserve.stone=0;s.buildings.water=0;
+ const h=harness(w);click(h,'resume');assert.equal(h.read().speed,0);assert(h.el('#main').innerHTML.includes('Budget verteilen'));
+ click(h,'budget-edit:infra');h.el('#budget-infra').value='100';h.run("$('#budget-infra').oninput()");click(h,'budget-save');
+ assert.equal(h.read().states[0].budget.plan.infra,100);
+ click(h,'speed:1');frames(h);click(h,'speed:0');
+ assert(h.read().states[0].projects.some(p=>p.id==='water'&&p.budgetArea==='infra'));
+ click(h,'government:budget');assert(h.el('#main').innerHTML.includes('Wasserwerk'));
+ assert(!h.el('#main').innerHTML.includes('build-confirm:'));
+ click(h,'mode:detail');click(h,'mode:simple');assert(h.read().states[0].projects.some(p=>p.id==='water'));
+ console.log('PASS: automatic construction with empty material stocks, paused budget migration, and existing save.');
 }
 
 // All four cards open distinct, calculated advice; the recommended action
 // preselects the exact tested slider value but does not apply it on its own.
 {
  const w=N.createWorld({seed:77});w.viewMode='simple';w.autoProcurement=true;w.tutorial={status:'done'};
- const h=harness(w);click(h,'resume');click(h,'speed:0');
+ const h=harness(w);click(h,'resume');click(h,'speed:0');click(h,'tab:home');
  for(const [key,title] of [['population','Einwohner'],['happiness','Zufriedenheit'],['employment','Arbeitsmarkt'],['climate','Wirtschaftsklima']]){
   assert(h.el('#main').innerHTML.includes('data-action="insight:'+key+'"'));
   const original=JSON.stringify(h.read());click(h,'insight:'+key);h.flush();

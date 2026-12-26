@@ -22,7 +22,7 @@ const minist=[
 ];
 const siteNames={land:'Baufläche',farm:'Ackerland',coast:'Küste',river:'Fluss',forest:'Wald',rock:'Gebirge',industry:'Gewerbefläche'};
 let world=null,loadError='',saveError='',screen='start',tab='home',sub='',foreignMode='states',mapId=0,mapZoom=1,financeMode='budget',step=0,progress=0,last=performance.now(),modalOpen=false,toastTimer,renderPending=false,pressing=false;
-let flagEditorOpen=false,dialogRevision=0,strategyTimer=null,strategyCache=null;
+let flagEditorOpen=false,dialogRevision=0,strategyTimer=null,strategyCache=null,budgetDraft=null;
 let config={name:'',capital:'',flag:N.safeFlag(N.DEFAULT_FLAG),island:'plains',difficulty:'normal'};
 try{const raw=localStorage.getItem(KEY);if(raw){const w=JSON.parse(raw);if(N.validate(w)){world=w;world.speed=0}else loadError='Der gespeicherte Spielstand ist nicht kompatibel.'}}catch(e){loadError='Lokaler Spielstand konnte nicht gelesen werden.'}
 const S=()=>world.states[0],D=()=>N.derive(world,S());
@@ -52,6 +52,7 @@ const TUTORIAL_STEPS=3;
 function tutorialActive(){return world?.tutorial?.status==='active'}
 function prepareTutorial(restart=false){
  if(!world)return;
+ N.enableBudget(world);
  if(!world.viewMode)setMode('simple');else world.autoProcurement=simpleMode();
  if(restart||!world.tutorial||!['active','done','skipped'].includes(world.tutorial.status)){
    world.tutorial={status:'active',step:0,result:null,version:3};
@@ -82,10 +83,10 @@ function tutorialView(){
  let title,body,icon,next='Weiter';
  if(k===0){
    title='Willkommen in '+esc(s.name)+'.';icon='government';next='Weiter';
-   body='<div class="tutorial-map"><canvas id="tutorial-map" aria-hidden="true"></canvas><div class="tutorial-map-caption">'+flag(s)+'<h3>'+esc(s.name)+'</h3></div></div><div class="card tutorial-card"><h2>Du regierst. Dein Land entwickelt sich.</h2><p>Unternehmen bauen sich selbst auf, die Bevölkerung wächst und der Handel läuft automatisch. Du entscheidest über Steuern, staatliche Leistungen und öffentliche Bauten.</p></div>';
+   body='<div class="tutorial-map"><canvas id="tutorial-map" aria-hidden="true"></canvas><div class="tutorial-map-caption">'+flag(s)+'<h3>'+esc(s.name)+'</h3></div></div><div class="card tutorial-card"><h2>Du regierst. Dein Land entwickelt sich.</h2><p>Unternehmen bauen sich selbst auf, die Bevölkerung wächst und der Handel läuft automatisch. Du entscheidest über Steuern und verteilst den Staatshaushalt. Deine Verwaltung baut automatisch aus.</p></div>';
  }else if(k===1){
    title='Worauf kommt es an?';icon='heart';
-   body='<div class="card tutorial-card">'+row('Geld','Dein Staat muss seine Ausgaben bezahlen.',compact(s.treasury),'wallet')+row('Zufriedenheit','Zufriedene Menschen bleiben und ziehen zu.',pct(s.wellbeing),'heart')+row('Versorgung','Wenn etwas fehlt, bekommst du einen Hinweis.','','bolt')+'</div><div class="notice">Du brauchst keine Rohstoffe einzukaufen. Ob und was du baust, entscheidest du selbst.</div>';
+   body='<div class="card tutorial-card">'+row('Geld','Dein Staat muss seine Ausgaben bezahlen.',compact(s.treasury),'wallet')+row('Zufriedenheit','Zufriedene Menschen bleiben und ziehen zu.',pct(s.wellbeing),'heart')+row('Versorgung','Wenn etwas fehlt, bekommst du einen Hinweis.','','bolt')+'</div><div class="notice">Du brauchst keine Rohstoffe oder einzelnen Gebäude anzuklicken. Du verteilst dein freies Geld auf die Bereiche; deine Verwaltung kümmert sich um den Ausbau.</div>';
  }else{
    title='Dein Staat lebt.';icon='clock';next='Regierung übernehmen';
    body=t.result?'<div class="card tutorial-card"><h2>'+gameDate(t.result.month,t.result.day)+'</h2>'+row('Staatsvermögen','',compact(t.result.after.cash),'wallet')+row('Einwohner','',fmt(t.result.after.pop),'people')+'</div>':'<div class="card tutorial-card"><p>Die Zeit läuft während des Spiels automatisch. Jeder Tag verändert die Wirtschaft. Du kannst jederzeit pausieren; außerhalb des Spiels vergeht keine Zeit.</p>'+act('tutorial-day','Einen Spieltag ansehen','button full')+'</div>';
@@ -105,8 +106,8 @@ function renderMain(){
  let html='';if(tutorialActive())html=tutorialView();else if(simpleMode())html=tab==='home'?simpleOverview():tab==='government'?simpleGovernmentPage():tab==='finance'?simpleFinances():tab==='foreign'?simpleWorld():tab==='map'?simpleMap():simpleOverview();else if(tab==='home')html=overview();else if(tab==='government')html=sub?ministry(sub):government();else if(tab==='finance')html=finances();else if(tab==='foreign')html=foreign();else if(tab==='map')html=mapPage();
  main.innerHTML=html;drawMaps();if(saveError)main.insertAdjacentHTML('beforeend','<div class="toast-persist">'+esc(saveError)+'</div>');
 }
-function setMode(mode){world.viewMode=mode;world.autoProcurement=mode==='simple';world.speed=0;progress=0;tab='home';sub='';financeMode='budget';foreignMode='states';}
-function update(full=false){save();if(screen==='game'){if(full){shell()}else renderMain();}}
+function setMode(mode){N.enableBudget(world);world.viewMode=mode;world.autoProcurement=mode==='simple';world.speed=0;progress=0;tab='home';sub='';financeMode='budget';foreignMode='states';}
+function update(full=false){if(world?.states[0].budget)N.reconcileBudget(S());save();if(screen==='game'){if(full){shell()}else renderMain();}}
 function go(id,detail=''){tab=id;sub=detail;renderMain();window.scrollTo(0,0);document.querySelectorAll('.nav-item').forEach(b=>{b.classList.toggle('active',b.dataset.action==='tab:'+id);b.setAttribute('aria-current',b.dataset.action==='tab:'+id?'page':'false')});}
 /* Streamlined government: a small number of actionable choices, same economy. */
 const simpleGroups=[
@@ -172,10 +173,11 @@ function insightGain(key,r){
 }
 function adviceTitle(a){
  if(a.type==='build')return N.projectDef(a.id).name+' bauen';
+ if(a.type==='budget')return N.BUDGET_AREAS.find(x=>x.id===a.area).name+' auf '+a.value+' % erhöhen';
  const current=N.strategyValue(S(),a.key),meta=strategyMeta[a.key];
  return meta.name+' '+(a.value<current?'senken':'erhöhen')+' ('+current+' → '+a.value+' %)';
 }
-function adviceAction(a){return a.type==='build'?'simple-build:'+a.id:'strategy-tip:'+a.key+':'+a.value;}
+function adviceAction(a){return a.type==='budget'?'budget-edit:'+a.area+':'+a.value:a.type==='build'?'simple-build:'+a.id:'strategy-tip:'+a.key+':'+a.value;}
 function adviceCard(key,item,safeguard=false){
  const a=item.action,r=item.result,period=a.days===60?'2 Monaten':fmt(a.days/N.DAYS,1)+' Monaten';
  const title=adviceTitle(a),effect=safeguard?serviceLabels[a.kind]+': '+pct(Math.min(1.2,r.base.services[a.kind])*100)+' → '+pct(Math.min(1.2,r.changed.services[a.kind])*100)+' Bedarfsdeckung':insightGain(key,r);
@@ -207,7 +209,7 @@ function insightDialog(key){
 function employmentDialog(){insightDialog('employment')}
 function simpleOverview(){
  const s=S(),d=D(),daily=s.lastDayFinance;
- return header('Dein Staat',esc(s.capital))+'<div class="simple-overview"><div class="hero simple-hero"><div class="metric-label">Staatskasse</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+' mono">'+signed(s.balance)+' / Monat'+(!daily?' · Prognose':' · Hochrechnung')+'</div>'+(daily?'<div class="daily-cash"><span>Letzter Tag</span><strong>'+signed(daily.balance)+'</strong></div>':'')+'</div><div class="grid">'+insightMetric('population','Einwohner',fmt(s.pop),s.stats.popChange?((s.stats.popChange>0?'+':'')+fmt(s.stats.popChange)+' am letzten Tag'):'Menschen in deinem Land','people')+insightMetric('happiness','Zufriedenheit',pct(s.wellbeing),s.wellbeing>=80?'Sehr zufrieden':s.wellbeing>=65?'Zufrieden':'Unzufrieden','heart')+insightMetric('employment','Arbeitslosigkeit',pct(d.unemployment),fmt(d.unemployed)+' suchen Arbeit','brief',d.unemployment>=15?'negative':d.unemployment>=8?'warning':'positive')+insightMetric('climate','Wirtschaftsklima',fmt(d.businessClimate,0)+' / 100',d.businessClimate>=70?'Attraktiver Standort':d.businessClimate>=40?'Solider Standort':'Schwacher Standort','trend')+'</div>'+simpleStatus(s,d)+'<div class="card tight simple-status"><h2>Versorgung</h2>'+[['Nahrung',d.food,'wheat'],['Strom',d.services.power,'bolt'],['Wasser',d.services.water,'droplet'],['Wohnraum',d.services.housing,'home'],['Gesundheit',d.services.health,'health'],['Bildung',d.services.education,'education']].map(([n,v,i])=>row(n,'',v>=.99?'<span class="badge good">Gut</span>':v>=.8?'<span class="badge warn">Knapp</span>':'<span class="badge bad">Mangel</span>',i)).join('')+'</div>'+(s.projects.length?section('Bauprojekte',act('government:construction','Alle Projekte','text-btn'))+projectQueue(s,true):'')+'</div>';
+ return header('Dein Staat',esc(s.capital))+'<div class="simple-overview"><div class="hero simple-hero"><div class="metric-label">Staatskasse</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+' mono">'+signed(s.balance)+' / Monat'+(!daily?' · Prognose':' · Hochrechnung')+'</div>'+(daily?'<div class="daily-cash"><span>Letzter Tag</span><strong>'+signed(daily.balance)+'</strong></div>':'')+'</div><div class="grid">'+insightMetric('population','Einwohner',fmt(s.pop),s.stats.popChange?((s.stats.popChange>0?'+':'')+fmt(s.stats.popChange)+' am letzten Tag'):'Menschen in deinem Land','people')+insightMetric('happiness','Zufriedenheit',pct(s.wellbeing),s.wellbeing>=80?'Sehr zufrieden':s.wellbeing>=65?'Zufrieden':'Unzufrieden','heart')+insightMetric('employment','Arbeitslosigkeit',pct(d.unemployment),fmt(d.unemployed)+' suchen Arbeit','brief',d.unemployment>=15?'negative':d.unemployment>=8?'warning':'positive')+insightMetric('climate','Wirtschaftsklima',fmt(d.businessClimate,0)+' / 100',d.businessClimate>=70?'Attraktiver Standort':d.businessClimate>=40?'Solider Standort':'Schwacher Standort','trend')+'</div><div class="card tight budget-home">'+linkrow('government:budget','Haushaltsplanung','Freies Budget pro Monat',compact(N.budgetMonthly(s)),'wallet')+'</div>'+simpleStatus(s,d)+'<div class="card tight simple-status"><h2>Versorgung</h2>'+[['Nahrung',d.food,'wheat'],['Strom',d.services.power,'bolt'],['Wasser',d.services.water,'droplet'],['Wohnraum',d.services.housing,'home'],['Gesundheit',d.services.health,'health'],['Bildung',d.services.education,'education']].map(([n,v,i])=>row(n,'',v>=.99?'<span class="badge good">Gut</span>':v>=.8?'<span class="badge warn">Knapp</span>':'<span class="badge bad">Mangel</span>',i)).join('')+'</div>'+(s.projects.length?section('Bauprojekte',act('government:budget','Alle Projekte','text-btn'))+projectQueue(s,true):'')+'</div>';
 }
 const strategyPolicies=[
  ['corp','Unternehmenssteuer','Gewinne und Investitionen','factory'],
@@ -218,23 +220,84 @@ const strategyPolicies=[
 ];
 function strategyValue(s,k){return N.strategyValue(s,k)}
 function strategyLabel(k,v){return fmt(v)+' %'}
+function budgetSwitch(policy=false){return '<div class="seg live-gov-switch">'+act('government:budget','Haushalt',policy?'':'active')+act('government:policy','Politik',policy?'active':'')+'</div>'}
 function simpleGovernmentPage(){
  const s=S();
- if(sub==='construction'||simpleGroups.some(g=>g.id===sub))return simpleBuildPage();
- return header('Regierung','Deine politischen Entscheidungen.')+'<div class="seg live-gov-switch">'+act('government:','Politik','active')+act('government:construction','Ausbau','')+'</div>'+((world.lastDecision&&world.lastDecision.key!=='income'&&world.lastDecision.key!=='tariff')?recentDecision():'')+section('Politik')+'<div class="list simple-build-list">'+strategyPolicies.map(([k,n,desc,ico])=>linkrow('strategy:'+k,n,desc,strategyLabel(k,strategyValue(s,k)),ico)).join('')+'</div><p class="simple-note">Jede Entscheidung verändert die laufende Simulation. Bevor du sie übernimmst, siehst du eine Prognose ihrer Folgen.</p>';
+ if(sub!=='policy')return simpleBuildPage();
+ return header('Regierung','Deine politischen Entscheidungen.')+budgetSwitch(true)+((world.lastDecision&&world.lastDecision.key!=='income'&&world.lastDecision.key!=='tariff')?recentDecision():'')+section('Politik')+'<div class="list simple-build-list">'+strategyPolicies.map(([k,n,desc,ico])=>linkrow('strategy:'+k,n,desc,strategyLabel(k,strategyValue(s,k)),ico)).join('')+'</div><p class="simple-note">Jede Entscheidung verändert die laufende Simulation. Bevor du sie übernimmst, siehst du eine Prognose ihrer Folgen.</p>';
+}
+function budgetBar(plan){
+ return '<div class="allocation-bar" role="img" aria-label="'+N.BUDGET_AREAS.map(a=>a.name+' '+plan[a.id]+' %').join(', ')+'">'+N.BUDGET_AREAS.map(a=>plan[a.id]>0?'<i style="width:'+plan[a.id]+'%;background:'+a.color+'"></i>':'').join('')+'</div>';
+}
+function budgetAreaStatus(a,s,candidates){
+ const b=s.budget,k=a.id;
+ if(k==='reserve')return 'Bankguthaben: '+compact(s.deposit);
+ if(k==='repay')return N.debt(s)>0?'Offene Kredite: '+compact(N.debt(s)):'Schuldenfrei · fließt in Rücklagen';
+ if(!b.plan[k])return 'Keine neuen Investitionen';
+ if(s.crisis||s.arrears>1)return 'Haushaltssanierung · Ausbau pausiert';
+ const next=candidates[0];
+ if(!next)return 'Keine weiteren Projekte geplant · Geld bleibt verfügbar';
+ const p=N.projectDef(next.id),cost=N.constructionQuote(s,p).total;
+ return (b.funds[k]>=cost?'Geplant: ':'Nächster Bedarf: ')+p.name+' · '+compact(cost);
 }
 function simpleBuildPage(){
- const s=S(),group=simpleGroups.find(x=>x.id===sub);
- if(group){
- let options=group.items;
- if(group.id==='work'){
-   options=['firm:grain','firm:fish','firm:veg','firm:meat','firm:fruit',...options];
+ const s=S(),b=s.budget,monthly=N.budgetMonthly(s),d=D(),free=N.budgetFree(s);
+ return header('Regierung','Du legst die Prioritäten fest. Die Verwaltung setzt sie um.')+(simpleMode()?budgetSwitch():'')+
+ '<div class="card budget-hero"><div class="metric-label">Freies Budget pro Monat</div><div class="metric xl '+(monthly>0?'positive':'')+'">'+compact(monthly)+'</div><p class="small">Nach laufenden Ausgaben und vereinbarten Kreditraten · Hochrechnung</p>'+budgetBar(b.plan)+
+ (free>=1?'<div class="budget-free"><span>Zusätzlich freie Staatskasse</span><strong>'+compact(free)+'</strong></div>':'')+
+ act('budget-edit','Budget verteilen','button full')+'</div>'+
+ (s.crisis||s.arrears>1?'<div class="notice warning">Dein Haushalt wird saniert. Neue Investitionen und zusätzliche Tilgungen bleiben vorübergehend ausgesetzt.</div>':s.balance<0?'<div class="notice warning">Der laufende Haushalt macht Verlust. Neues Budget steht nur aus Geld oberhalb der geschützten Liquiditätsreserve zur Verfügung.</div>':'')+
+ section('Deine Prioritäten')+'<div class="list budget-areas">'+N.BUDGET_AREAS.map(a=>{
+  const k=a.id,candidates=N.budgetCandidates(world,s,k,d);
+  return '<button class="clickrow budget-area" data-action="budget-edit:'+k+'">'+iconbox(a.icon,a.color)+'<div class="grow"><h3>'+a.name+'</h3><div class="small">'+budgetAreaStatus(a,s,candidates)+'</div>'+(k!=='reserve'&&k!=='repay'?'<div class="small budget-accrued">'+compact(b.funds[k])+' angespart</div>':'')+'</div><div class="budget-share"><strong>'+b.plan[k]+' %</strong><small>'+compact(monthly*b.plan[k]/100)+'/Mo.</small></div><span class="chev">›</span></button>';
+ }).join('')+'</div>'+
+ section('Laufende Projekte',s.projects.length?'<span class="badge">'+s.projects.length+'</span>':'')+projectQueue(s,false,true)+
+ '<div class="card tight budget-accounting">'+row('Automatisch beauftragt','In diesem Spielmonat',compact(N.BUDGET_AREAS.slice(0,4).reduce((n,a)=>n+b.spent[a.id],0)),'building')+row('Rücklagen aufgebaut','In diesem Spielmonat',compact(b.spent.reserve),'wallet')+row('Zusätzlich getilgt','In diesem Spielmonat',compact(b.spent.repay),'bank')+row('Geschützte Liquidität','Für laufende Ausgaben in der Staatskasse',compact(Math.min(s.treasury,N.budgetFloor(s))),'shield')+'</div>'+
+ '<p class="small world-footnote">Die Verwaltung baut nur bei Bedarf und mit vorhandenem Budget. Unverbrauchtes Geld bleibt im Bereich; bei einer neuen Verteilung wird es neu zugeordnet. In einer Zahlungskrise stehen Bankrücklagen für fällige Ausgaben zur Verfügung.</p>';
+}
+function budgetDialog(area='',suggested=null){
+ const s=S(),b=s.budget,monthly=N.budgetMonthly(s),free=N.budgetFree(s)+N.budgetFunds(s);
+ budgetDraft={...b.plan};if(area&&Number.isFinite(suggested))budgetDraft=N.budgetRebalance(budgetDraft,area,suggested);
+ openDialog('Budget verteilen','<p class="help-text">Verteile 100 % deines freien Geldes. Wenn du einen Anteil änderst, werden die anderen automatisch angepasst.</p>'+
+ '<div class="budget-editor-top"><div class="metric-label">Monatlicher Überschuss</div><div class="metric xl">'+compact(monthly)+'</div><div id="budget-bar">'+budgetBar(budgetDraft)+'</div><div class="small">100 % verteilt'+(free>=1?' · '+compact(free)+' noch nicht verbautes Budget':'')+'</div></div>'+
+ '<div class="budget-edit-list">'+N.BUDGET_AREAS.map(a=>'<div class="budget-edit-row"><div class="summary-row"><label for="budget-'+a.id+'">'+a.name+'</label><strong id="budget-val-'+a.id+'">'+budgetDraft[a.id]+' %</strong></div><input type="range" min="0" max="100" step="1" value="'+budgetDraft[a.id]+'" id="budget-'+a.id+'" aria-label="'+a.name+'"><div class="summary-row small"><span>'+a.desc+'</span><strong id="budget-money-'+a.id+'">'+compact(monthly*budgetDraft[a.id]/100)+'/Mo.</strong></div></div>').join('')+'</div>'+
+ '<p class="small">Bereits beauftragte Projekte und angesparte Bankrücklagen bleiben unverändert. Ohne Kredite wird der Tilgungsanteil als Rücklage angelegt.</p><div id="budget-forecast" aria-live="polite"></div>'+
+ act('budget-preview','Entwicklung prüfen · 6 Monate','button secondary full')+act('budget-save','Budget übernehmen','button full')+act('budget-default','Ausgewogen verteilen','button tertiary full'));
+ for(const a of N.BUDGET_AREAS){
+  const el=$('#budget-'+a.id);el.value=String(budgetDraft[a.id]);
+  el.oninput=()=>{budgetDraft=N.budgetRebalance(budgetDraft,a.id,+el.value);refreshBudgetDraft();};
  }
- return act('government:construction','‹ Ausbau','back')+header(group.name,group.desc)+'<div class="list simple-build-list">'+options.map(id=>{const p=N.projectDef(id);return linkrow('simple-build:'+id,group.id==='work'&&id==='firm:consumer'?'Konsumgüterindustrie':esc(simpleProjectName(p)),simpleBenefit(p),compact(simpleCost(p)),p.kind==='power'?'bolt':p.kind==='firm'?'factory':group.icon)}).join('')+'</div>';}
- return header('Regierung','Öffentliche Infrastruktur und Betriebe.')+'<div class="seg live-gov-switch">'+act('government:','Politik','')+act('government:construction','Ausbau','active')+'</div>'+section('Ausbau')+'<div class="list simple-build-list">'+simpleGroups.map(g=>linkrow('government:'+g.id,g.name,g.desc,'',g.icon)).join('')+'</div>'+section('Bauprojekte',s.projects.length?'<span class="badge">'+s.projects.length+'</span>':'')+projectQueue(s,false)+'<p class="simple-note">Baumaterial wird automatisch während der Bauzeit beschafft. Du kannst mehrere Aufträge erteilen, ohne auf volle Lager zu warten.</p>';
+}
+function refreshBudgetDraft(){
+ const monthly=N.budgetMonthly(S());
+ for(const a of N.BUDGET_AREAS){
+  $('#budget-'+a.id).value=String(budgetDraft[a.id]);
+  $('#budget-val-'+a.id).textContent=budgetDraft[a.id]+' %';
+  $('#budget-money-'+a.id).textContent=compact(monthly*budgetDraft[a.id]/100)+'/Mo.';
+ }
+ $('#budget-bar').innerHTML=budgetBar(budgetDraft);
+ $('#budget-forecast').innerHTML='';clearTimeout(strategyTimer);
+}
+function budgetPreview(){
+ if(!N.budgetValid(budgetDraft))return;
+ const plan={...budgetDraft},token=dialogRevision;
+ $('#budget-forecast').innerHTML='<p class="small">Die Verwaltung simuliert die nächsten 180 Spieltage …</p>';
+ clearTimeout(strategyTimer);strategyTimer=setTimeout(()=>{
+  if(!dialog.open||token!==dialogRevision)return;
+  const r=N.projectBudget(world,plan),x=r.base,y=r.changed;
+    const labels={power:'Strom',water:'Wasser',housing:'Wohnraum',road:'Verkehr',education:'Bildung',health:'Gesundheit',digital:'Internet',sewage:'Abwasser',security:'Sicherheit',waste:'Entsorgung',park:'Erholung'};
+  const changes=Object.keys(labels).map(k=>({k,d:y.services[k]-x.services[k]})).filter(x=>Math.abs(x.d)>=.015).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+  $('#budget-forecast').innerHTML='<div class="notice"><strong>Prognose in 6 Spielmonaten</strong><p class="small">Unverändert → neuer Budgetplan</p>'+
+   row('Beauftragte Investitionen',compact(x.invested)+' → '+compact(y.invested),signed(y.invested-x.invested))+
+   row('Bankrücklagen',compact(x.savings)+' → '+compact(y.savings),signed(y.savings-x.savings))+
+   row('Kreditschulden',compact(x.debt)+' → '+compact(y.debt),signed(y.debt-x.debt))+
+   row('Arbeitslosigkeit',pct(x.unemployment)+' → '+pct(y.unemployment),fmt(y.unemployment-x.unemployment,1)+' Pkt.')+
+   changes.map(({k,d})=>row(labels[k],pct(x.services[k]*100)+' → '+pct(y.services[k]*100),fmt(d*100,1)+' Pkt.')).join('')+
+   '<p class="small">Prognose aus deinem tatsächlichen Spielstand, kein garantiertes Ergebnis.</p></div>';
+ },30);
 }
 function simpleBuildDialog(id){
- const p=N.projectDef(id);if(!p)return;const s=S(),err=simpleProjectError(p),quote=N.constructionQuote(s,p),cost=quote.total,cap=p.kind==='power'?fmt(p.capacity)+' MW':p.kind==='firm'?fmt(p.capacity)+' t/Monat':p.kind==='research'?'Forschungsleistung':p.kind==='port'?fmt(p.capacity)+' t/Monat':fmt(p.capacity)+' zusätzliche Kapazität';
+ const p=N.projectDef(id);if(!p)return;if(simpleMode()){budgetDialog(N.budgetAreaFor(p.kind));return;}const s=S(),err=simpleProjectError(p),quote=N.constructionQuote(s,p),cost=quote.total,cap=p.kind==='power'?fmt(p.capacity)+' MW':p.kind==='firm'?fmt(p.capacity)+' t/Monat':p.kind==='research'?'Forschungsleistung':p.kind==='port'?fmt(p.capacity)+' t/Monat':fmt(p.capacity)+' zusätzliche Kapazität';
  openDialog(esc(simpleProjectName(p)),'<p class="help-text">'+simpleBenefit(p)+'</p><div class="card simple-dialog-price"><div class="metric-label">Maximaler Gesamtpreis</div><div class="metric xl">'+compact(cost)+'</div><small>Inklusive benötigter Baumaterialien. Nicht benötigtes Materialbudget erhältst du automatisch zurück.</small></div>'+row('Bauzeit','Bei ausreichendem Material',(p.months*N.DAYS)+' Tage','clock')+row('Zusätzliche Leistung','',cap,'plus')+row('Arbeitsplätze','',fmt(p.jobs),'people')+row('Betrieb pro Monat','',compact(p.upkeep+p.jobs*1450),'wallet')+(err?'<div class="notice warning">'+err+'</div>':quote.budget>0?'<div class="notice">Baumaterial wird während der Bauzeit automatisch eingekauft. Bei Lieferengpässen kann sich die Fertigstellung verzögern.</div>':'')+act('build-confirm:'+id,'Bau beauftragen','button full',err?'disabled':''));
 }
 function applySimpleTax(s,v){return N.setStrategy(s,'income',v)}
@@ -309,13 +372,13 @@ function commitStrategy(k,v){
 }
 function simpleFinances(){
  const s=S(),f=s.lastFinance,debt=N.debt(s);
- return header('Finanzen','Behalte deine Staatskasse im Blick.')+'<div class="hero simple-hero"><div class="metric-label">Staatskasse</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+'">'+signed(s.balance)+' / Monat · Hochrechnung</div></div><div class="grid simple-finance-metrics">'+metric('Einnahmen',compact(f.income),'Hochrechnung pro Monat','trend')+metric('Ausgaben',compact(f.expense),'Hochrechnung pro Monat','wallet')+'</div>'+(world.lastDecision?.key==='income'?recentDecision():'')+section('Steuern')+'<div class="list">'+linkrow('simple-tax','Einkommensteuer','Satz für mittlere Einkommen',s.policies.taxMid+' %','wallet')+'</div>'+section('Bank')+'<div class="card tight">'+row('Kreditschulden','Laufende Kredite',compact(debt),'bank')+(s.deposit?row('Geld auf der Bank','Verfügbare Rücklagen',compact(s.deposit),'wallet'):'')+act('simple-loan','Kredit aufnehmen','button secondary full',N.creditLimit(world,s)<10000?'disabled':'')+(debt?act('repay','Kredit zurückzahlen','button tertiary full',s.treasury<1?'disabled':''):'')+(s.deposit?act('withdraw','Rücklagen abheben','button tertiary full'):'')+'</div>'+(s.crisis?'<div class="notice negative simple-note">Staatsbankrott: Neue Projekte sind gesperrt. Erhöhe die Einnahmen, bis dein Staat wieder einen Überschuss und Rücklagen hat.</div>':'');
+ return header('Finanzen','Behalte deine Staatskasse im Blick.')+'<div class="hero simple-hero"><div class="metric-label">Staatskasse</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+'">'+signed(s.balance)+' / Monat · Hochrechnung</div></div><div class="grid simple-finance-metrics">'+metric('Einnahmen',compact(f.income),'Hochrechnung pro Monat','trend')+metric('Ausgaben',compact(f.expense),'Hochrechnung pro Monat','wallet')+'</div>'+'<div class="card budget-finance-link">'+row('Freies Haushaltsbudget','Monatlicher Überschuss',compact(N.budgetMonthly(s)),'wallet')+act('budget-edit','Budget verteilen','button full')+'</div>'+(world.lastDecision?.key==='income'?recentDecision():'')+section('Steuern')+'<div class="list">'+linkrow('simple-tax','Einkommensteuer','Satz für mittlere Einkommen',s.policies.taxMid+' %','wallet')+'</div>'+section('Bank')+'<div class="card tight">'+row('Kreditschulden','Laufende Kredite',compact(debt),'bank')+row('Rücklagen','Verfügbares Bankguthaben',compact(s.deposit),'wallet')+act('simple-loan','Kredit aufnehmen','button secondary full',N.creditLimit(world,s)<10000?'disabled':'')+(debt?act('budget-edit:repay','Zusätzliche Tilgung planen','button tertiary full'):'')+(s.deposit?act('withdraw','Rücklagen abheben','button tertiary full'):'')+'</div>'+(s.crisis?'<div class="notice negative simple-note">Staatsbankrott: Neue Projekte sind gesperrt. Erhöhe die Einnahmen, bis dein Staat wieder einen Überschuss und Rücklagen hat.</div>':'');
 }
 function simpleLoanDialog(){
  const s=S(),max=N.creditLimit(world,s),amounts=[250000,500000,1000000,2000000,5000000].filter(v=>v<=max);
  if(!amounts.length&&max>=10000)amounts.push(max);
  if(!amounts.length)return notify('Kein Kreditrahmen verfügbar.');
- openDialog('Kredit aufnehmen','<p class="help-text">Der Kredit wird in 24 Monaten automatisch zurückgezahlt.</p><div class="field"><label for="simple-loan-amount">Wie viel benötigst du?</label><select id="simple-loan-amount">'+amounts.map(v=>'<option value="'+v+'">'+compact(v)+'</option>').join('')+'</select></div><div id="simple-loan-preview"></div>'+act('simple-loan-confirm','Kredit aufnehmen','button full'));
+ openDialog('Kredit aufnehmen','<p class="help-text">Der Kredit erhöht dein frei verfügbares Budget. Die vereinbarte Rate wird automatisch bezahlt. Mit dem Tilgungsanteil kannst du schneller zurückzahlen.</p><div class="field"><label for="simple-loan-amount">Wie viel benötigst du?</label><select id="simple-loan-amount">'+amounts.map(v=>'<option value="'+v+'">'+compact(v)+'</option>').join('')+'</select></div><div id="simple-loan-preview"></div>'+act('simple-loan-confirm','Kredit aufnehmen','button full'));
  const preview=()=>{const a=+$('#simple-loan-amount').value,rate=N.loanRate(world,s);$('#simple-loan-preview').innerHTML=row('Erste Monatsrate','Zinsen und Tilgung',compact(a/24+a*rate/12),'wallet')+row('Zinssatz pro Jahr','',pct(rate*100),'bank');};$('#simple-loan-amount').onchange=preview;$('#simple-loan-amount').value=String(amounts[0]);preview();
 }
 const goodsNames=ids=>ids.map(id=>N.G[id]?.name).filter(Boolean).join(', ');
@@ -324,7 +387,7 @@ const tradeValue=t=>t.imports.value+t.exports.value;
 function partnerLine(o){
  const s=S(),r=s.relations[o.id],t=N.tradeBetween(world,0,o.id),old=N.tradeBetween(world,0,o.id,true),p=N.foreignProfile(world,o);
  const status=r.embargo||o.relations[0].embargo?'Handel gesperrt':r.agreement?'Handelspartner':r.offer?'Abkommen angeboten':'';
- const main=p.exports.length?'Exportiert: '+goodsNames(p.exports):p.strengths.length?'Stärken: '+goodsNames(p.strengths):'Schwerpunkt: '+goodsNames(p.focus);
+ const main='Schwerpunkt: '+goodsNames(p.focus);
  const volume=tradeValue(t),last=tradeValue(old);
  return '<button class="clickrow country-row" data-action="simple-country:'+o.id+'">'+flag(o)+'<div class="grow"><h3>'+esc(o.name)+'</h3><div class="small">'+main+'</div>'+(status?'<span class="country-status '+(r.offer||r.agreement?'positive':'')+'">'+status+'</span>':'')+'</div><div class="country-volume"><strong>'+compact(volume||last)+'</strong><span class="small">'+(volume?'diesen Monat':last?'letzter Monat':'kein Handel')+'</span></div><span class="chev">›</span></button>';
 }
@@ -335,7 +398,7 @@ function simpleWorld(){
  const portFull=traffic>0&&traffic/(Math.max(1,portLimit)*days/N.DAYS)>.85;
  return header('Welt & Handel','Acht unabhängige Staaten. Du entscheidest, mit wem du enger zusammenarbeitest.')+
  '<div class="card simple-advice"><div class="row">'+iconbox('globe','#21815d')+'<div class="grow"><h2>Automatischer Handel</h2><div class="small">'+partners.length+' aktive '+(partners.length===1?'Partnerschaft':'Partnerschaften')+'</div></div></div><div class="grid">'+metricInner('Exporte',compact(s.tradeTotals.exports))+metricInner('Importe',compact(s.tradeTotals.imports))+'</div>'+row('Handelsbilanz','Laufender Spielmonat','<strong class="'+(s.tradeTotals.exports>=s.tradeTotals.imports?'positive':'negative')+'">'+signed(s.tradeTotals.exports-s.tradeTotals.imports)+'</strong>')+
- (portFull?'<div class="notice">Dein Hafen ist stark ausgelastet. Mehr Kapazität ermöglicht zusätzliche Lieferungen, wenn Waren verfügbar sind.'+act('simple-build:port','Hafenausbau prüfen','button secondary full')+'</div>':'')+'</div>'+
+ (portFull?'<div class="notice">Dein Hafen ist stark ausgelastet. Mehr Kapazität ermöglicht zusätzliche Lieferungen, wenn Waren verfügbar sind.'+act('budget-edit:economy','Wirtschaftsbudget prüfen','button secondary full')+'</div>':'')+'</div>'+
  (offers.length?'<div class="card world-offers"><div class="row">'+iconbox('ship','#21815d')+'<div class="grow"><h3>'+offers.length+' '+(offers.length===1?'Handelsangebot':'Handelsangebote')+'</h3><div class="small">'+offers.map(o=>esc(o.name)).join(', ')+' möchte'+(offers.length===1?'':'n')+' enger mit dir handeln.</div></div></div></div>':'')+
  section('Andere Staaten',act('world-compare','Vergleichen','text-btn'))+'<div class="list">'+sorted.map(partnerLine).join('')+'</div><p class="small world-footnote">Die Länder entwickeln sich eigenständig. Lieferungen und Verkäufe erfolgen automatisch.'+(world.bilateralIncomplete?' Länderumsätze werden seit diesem Update erfasst.':'')+'</p>'+act('country-map:0','Meine Insel ansehen','button secondary full','style="margin-top:8px"');
 }
@@ -407,7 +470,7 @@ function supplyRow(name,v,detail=''){return '<div class="row"><div class="grow">
 function projectsList(sectionId){let ps=N.PROJECTS.filter(p=>p.section===sectionId);if(sectionId==='farm'||sectionId==='economy')ps=ps.concat(N.GOODS.filter(g=>sectionId==='farm'?g.site!=='industry':g.site==='industry').map(g=>N.projectDef('firm:'+g.id)));return '<div class="stack project-grid">'+ps.map(projectCard).join('')+'</div>'}
 function projectCard(p){const s=S(),count=p.kind==='firm'?s.publicFirms[p.good]:(s.buildings[p.id]||0),available=N.available(s,p.site),pending=s.projects.filter(x=>x.id===p.id).length;let capLabel=p.kind==='power'?fmt(p.capacity)+' MW':p.kind==='firm'?fmt(p.capacity)+' t/Mo.':p.kind==='port'?fmt(p.capacity)+' t/Mo.':fmt(p.capacity)+' Kap.';
  return '<div class="card tight project"><div class="row">'+iconbox(p.kind==='power'?'bolt':p.kind==='firm'?'factory':p.kind==='health'?'health':p.kind==='education'?'education':p.kind==='water'?'droplet':'building')+'<div class="grow"><h3>'+esc(p.name)+'</h3><div class="small">'+count+' in Betrieb'+(pending?' · '+pending+' im Bau':'')+'</div></div></div><div class="project-meta"><div>Investition<strong>'+compact(p.cost)+'</strong></div><div>Kapazität<strong>'+capLabel+'</strong></div><div>Bauzeit<strong>'+p.months+' Mon.</strong></div></div><div class="small">'+siteNames[p.site]+' · '+available+' Standorte frei · '+p.jobs+' Arbeitsplätze</div><div class="project-actions">'+act('build:'+p.id,'Beauftragen','button secondary small',(s.treasury<p.cost||s.crisis||!available)?'disabled':'')+(count?act('retire:'+p.id,'Anlagen','text-btn'):'')+'</div></div>'}
-function projectQueue(s,mini=false){if(!s.projects.length)return '<div class="card empty">Keine laufenden Bauprojekte.</div>';return '<div class="list">'+s.projects.slice(0,mini?3:Infinity).map((p,i)=>{const d=N.projectDef(p.id);return '<div class="row"><div class="grow"><h3>'+esc(d.name)+'</h3><div class="small">Noch '+(N.projectNeedsMaterial(p)?'mind. ':'')+remainingDays(p)+'</div>'+(N.projectNeedsMaterial(p)?'<div class="small '+(!N.projectCanAdvance(p)?'warning':'')+'">'+(!N.projectCanAdvance(p)?'Wartet auf Material':'Material wird beschafft')+'</div>':'')+bar(100*(1-p.left/p.total))+'</div>'+(mini?'':act('cancel:'+i,'Abbrechen','text-btn'))+'</div>'}).join('')+'</div>'}
+function projectQueue(s,mini=false,readOnly=false){if(!s.projects.length)return '<div class="card empty">Keine laufenden Bauprojekte.</div>';return '<div class="list">'+s.projects.slice(0,mini?3:Infinity).map((p,i)=>{const d=N.projectDef(p.id);return '<div class="row"><div class="grow"><h3>'+esc(d.name)+'</h3><div class="small">Noch '+(N.projectNeedsMaterial(p)?'mind. ':'')+remainingDays(p)+'</div>'+(N.projectNeedsMaterial(p)?'<div class="small '+(!N.projectCanAdvance(p)?'warning':'')+'">'+(!N.projectCanAdvance(p)?'Wartet auf Material':'Material wird beschafft')+'</div>':'')+bar(100*(1-p.left/p.total))+'</div>'+(mini||readOnly?'':act('cancel:'+i,'Abbrechen','text-btn'))+'</div>'}).join('')+'</div>'}
 function ministry(id){const s=S(),d=D(),m=minist.find(x=>x[0]===id);if(!m)return government();let html=act('government:','‹ Regierung','back')+header(m[1],m[4]);let b='';
  if(id==='energy'){const use=d.energyNeed/Math.max(1,d.power);b='<div class="card"><div class="grid">'+metricInner('Verfügbare Leistung',fmt(d.power,1)+' MW')+metricInner('Aktueller Bedarf',fmt(d.energyNeed,1)+' MW')+'</div><div style="margin-top:16px"><div class="summary-row"><h3>Auslastung</h3><strong class="'+(use>.9?'warning':'positive')+'">'+pct(use*100)+'</strong></div>'+bar(use*100,true)+'<p class="small" style="margin-top:9px">Wind und Sonne schwanken. Strommangel senkt die Produktionsleistung. Kraftwerke brauchen geeignete Standorte.</p></div></div>'+section('Strompolitik')+policyList(['energyPrice'])+section('Kraftwerke')+projectsList(id)}
  else if(id==='economy'){b='<div class="grid">'+metric('BIP pro Monat',compact(s.stats.gdp),pct(s.stats.growth)+' Veränderung','trend')+metric('Privatbetriebe',fmt(Object.values(s.firms).reduce((a,b)=>a+b,0)+s.serviceFirms),'Arbeitsplätze '+fmt(d.privateJobs),'factory')+metric('Arbeitslosigkeit',pct(d.unemployment),fmt(d.unemployed)+' Personen','brief')+metric('Preisniveau',pct(d.costOfLiving*100),'100 % = Ausgangsniveau','wallet')+'</div>'+section('Wirtschaftspolitik')+policyList(['corp','wage','subsidy'])+section('Staatliche Industrie')+projectsList(id)+section('Wirtschaftsverlauf')+'<div class="card"><div class="metric-label">Bruttoinlandsprodukt monatlich</div><div class="metric">'+compact(s.stats.gdp)+'</div>'+chart(s.history,'gdp')+'</div>'}
@@ -423,7 +486,7 @@ function ministry(id){const s=S(),d=D(),m=minist.find(x=>x[0]===id);if(!m)return
 }
 function goodsTable(s,d){return '<div class="card tight"><div class="tablewrap"><table><thead><tr><th>Ware</th><th>Produktion</th><th>Bedarf</th><th>Bilanz</th></tr></thead><tbody>'+N.GOODS.map(g=>{const net=d.production[g.id]-d.demand[g.id];return '<tr><td>'+g.icon+' '+g.name+'</td><td>'+fmt(d.production[g.id],1)+'</td><td>'+fmt(d.demand[g.id],1)+'</td><td class="'+(net>=0?'positive':'negative')+'">'+(net>=0?'+':'')+fmt(net,1)+'</td></tr>'}).join('')+'</tbody></table></div><p class="small" style="margin-top:9px">Tonnen pro Spielmonat · aktuell erwartete Produktion und Nachfrage, vor Handel.</p></div>'}
 function finances(){const s=S(),debt=N.debt(s),f=s.lastFinance;let b=header('Finanzen','Haushalt, Steuern und internationale Bank.');b+='<div class="seg">'+[['budget','Haushalt'],['tax','Steuern'],['bank','Bank']].map(([k,n])=>act('finmode:'+k,n,financeMode===k?'active':'')).join('')+'</div><div style="height:14px"></div>';
- if(financeMode==='budget'){b+='<div class="hero"><div class="metric-label">Verfügbares Staatsvermögen</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+'">'+signed(s.balance)+' / Monat'+(world.month===0?' · Prognose':'')+'</div>'+chart(s.history,'cash',true)+'</div>'+(s.crisis?'<div class="notice negative" style="margin-top:12px">Staatsbankrott: Ausgaben werden reduziert. Der Staat bleibt spielbar; bei Überschuss und Rücklagen endet das Notprogramm.</div>':'')+'<div class="grid" style="margin-top:12px">'+metric('Einnahmen',compact(f.income),world.month?'Letzter Monat':'Prognose','trend')+metric('Ausgaben',compact(f.expense),world.month?'Letzter Monat':'Prognose','wallet')+metric('Staatsschulden',compact(debt),'Offene Kredite','bank')+metric('Rückstände',compact(s.arrears),s.arrears?'Offene Zahlungen':'Keine offenen Zahlungen','clock')+'</div>'+section('Haushaltsrechnung')+'<div class="card tight">'+f.rows.map(r=>'<div class="row budget-row"><div class="grow">'+esc(r.name)+'</div><div class="end mono '+(r.value>=0?'positive':'negative')+'">'+signed(r.value)+'</div></div>').join('')+'<div class="row"><strong class="grow">Monatliche Bilanz</strong><strong class="'+(f.balance>=0?'positive':'negative')+'">'+signed(f.balance)+'</strong></div></div><div class="small" style="margin-top:9px">Bauinvestitionen, Kreditaufnahmen und Umbuchungen sind einmalige Kontobewegungen, nicht laufender Haushalt.</div>'}
+ if(financeMode==='budget'){b+=act('budget-edit','Automatischen Haushalt verteilen','button full')+'<div style="height:12px"></div><div class="hero"><div class="metric-label">Verfügbares Staatsvermögen</div><div class="metric xl">'+compact(s.treasury)+'</div><div class="'+(s.balance>=0?'positive':'negative')+'">'+signed(s.balance)+' / Monat'+(world.month===0?' · Prognose':'')+'</div>'+chart(s.history,'cash',true)+'</div>'+(s.crisis?'<div class="notice negative" style="margin-top:12px">Staatsbankrott: Ausgaben werden reduziert. Der Staat bleibt spielbar; bei Überschuss und Rücklagen endet das Notprogramm.</div>':'')+'<div class="grid" style="margin-top:12px">'+metric('Einnahmen',compact(f.income),world.month?'Letzter Monat':'Prognose','trend')+metric('Ausgaben',compact(f.expense),world.month?'Letzter Monat':'Prognose','wallet')+metric('Staatsschulden',compact(debt),'Offene Kredite','bank')+metric('Rückstände',compact(s.arrears),s.arrears?'Offene Zahlungen':'Keine offenen Zahlungen','clock')+'</div>'+section('Haushaltsrechnung')+'<div class="card tight">'+f.rows.map(r=>'<div class="row budget-row"><div class="grow">'+esc(r.name)+'</div><div class="end mono '+(r.value>=0?'positive':'negative')+'">'+signed(r.value)+'</div></div>').join('')+'<div class="row"><strong class="grow">Monatliche Bilanz</strong><strong class="'+(f.balance>=0?'positive':'negative')+'">'+signed(f.balance)+'</strong></div></div><div class="small" style="margin-top:9px">Bauinvestitionen, Kreditaufnahmen und Umbuchungen sind einmalige Kontobewegungen, nicht laufender Haushalt.</div>'}
  else if(financeMode==='tax')b+='<div class="notice">Steuern wirken auf Einnahmen, Kaufkraft, Zufriedenheit und Unternehmensgründungen. Jede Änderung zeigt eine simulierte Monatsprognose.</div>'+section('Einkommensteuer')+policyList(['taxLow','taxMid','taxHigh'])+section('Unternehmen und Konsum')+policyList(['corp','vat','tariff']);
  else {b+='<div class="card"><div class="metric-label">Verfügbarer Kreditrahmen</div><div class="metric xl">'+compact(N.creditLimit(world,s))+'</div><div class="small">Aktueller Jahreszins: '+pct(N.loanRate(world,s)*100)+'</div><div class="finance-links" style="margin-top:16px">'+act('loan','Kredit aufnehmen','button',N.creditLimit(world,s)<10000?'disabled':'')+act('repay','Tilgen','button secondary',debt<1||s.treasury<1?'disabled':'')+'</div></div>'+section('Offene Kredite')+'<div class="card tight">'+(s.loans.length?s.loans.map(l=>row(compact(l.principal),pct(l.rate*100)+' jährlich · ca. '+Math.ceil(l.principal/Math.max(1,l.installment))+' Monate',compact(l.installment)+' / Mo.','bank')).join(''):'<div class="empty">Keine laufenden Kredite.</div>')+'</div>'+section('Rücklagen')+'<div class="card"><div class="metric-label">Bankguthaben · 2,5 % p. a.</div><div class="metric">'+compact(s.deposit)+'</div><div class="finance-links" style="margin-top:14px">'+act('deposit','Geld anlegen','button secondary',s.treasury<1?'disabled':'')+act('withdraw','Abheben','button tertiary',s.deposit<1?'disabled':'')+'</div></div><div class="notice" style="margin-top:12px">Die unabhängige Bank steht allen Staaten offen. Bei anhaltender Zahlungsunfähigkeit werden Schulden umgeschuldet und neue Staatsprojekte vorübergehend blockiert.</div>'}
  return b}
@@ -471,15 +534,19 @@ function handleAction(a){const [op,...arr]=a.split(':'),k=arr.join(':');const s=
  case 'flag-symbolcolor':flagEditorOpen=true;config.flag.symbolColor=k;renderSetup();break;
  case 'island':config.island=k;renderSetup();break;
  case 'difficulty':config.difficulty=k;renderSetup();break;
- case 'resume':screen='game';prepareTutorial();world.speed=tutorialActive()?0:1;progress=0;last=performance.now();tab='home';sub='';save();shell();window.scrollTo(0,0);break;
+ case 'resume':{const migrated=N.enableBudget(world);screen='game';prepareTutorial();world.speed=tutorialActive()||migrated?0:1;progress=0;last=performance.now();tab=migrated&&!tutorialActive()&&simpleMode()?'government':'home';sub=tab==='government'?'budget':'';save();shell();window.scrollTo(0,0);if(migrated&&!tutorialActive())notify('Neu: Verteile dein Haushaltsbudget. Die Zeit ist pausiert.');break;}
  case 'tab':if(arr[1]==='trade')foreignMode='trade';go(arr[0]);break;
  case 'government':go('government',k);break;
+ case 'budget-edit':budgetDialog(arr[0]||'',arr.length>1?+arr[1]:null);break;
+ case 'budget-preview':budgetPreview();break;
+ case 'budget-default':budgetDraft={...N.DEFAULT_BUDGET};refreshBudgetDraft();break;
+ case 'budget-save':if(N.setBudget(world,budgetDraft)){closeDialog();if(simpleMode())go('government','budget');update();notify('Budget übernommen. Die Verwaltung setzt es ab dem nächsten Spieltag um.')}break;
  case 'mode':{const running=world.speed;closeDialog();setMode(k==='detail'?'detail':'simple');world.speed=running;last=performance.now();update(true);window.scrollTo(0,0);notify(simpleMode()?'Einfache Ansicht · Warenhandel automatisch.':'Detailansicht · staatliche Handelsaufträge manuell.');break;}
  
  case 'employment':employmentDialog();break;
  case 'insight':insightDialog(k);break;
  case 'strategy-tip':if(strategyMeta[arr[0]])strategyDialog(arr[0],+arr[1]);break;
- case 'employment-energy':closeDialog();go('government','power');break;
+ case 'employment-energy':budgetDialog('energy');break;
  case 'simple-tax':simpleTaxDialog();break;
  case 'simple-tax-save':commitStrategy('income',+$('#simple-tax-range').value);break;
  case 'strategy':strategyDialog(k);break;
@@ -499,7 +566,7 @@ function handleAction(a){const [op,...arr]=a.split(':'),k=arr.join(':');const s=
  case 'policy':policyDialog(k);break;
  case 'policy-save':if(N.setPolicy(s,k,+$('#policy-range').value)){closeDialog();update();notify('Entscheidung übernommen. Wirkt ab dem nächsten Spieltag.')}break;
  case 'build':buildDialog(k);break;
- case 'build-confirm':{const err=N.build(world,s,k);if(err)notify(err);else{closeDialog();update();notify('Bauprojekt genehmigt.')}}break;
+ case 'build-confirm':{if(simpleMode()){const p=N.projectDef(k);if(p)budgetDialog(N.budgetAreaFor(p.kind));break;}const err=N.build(world,s,k);if(err)notify(err);else{closeDialog();update();notify('Bauprojekt genehmigt.')}}break;
  case 'cancel':confirm('Bauprojekt abbrechen?','Du erhältst 60 % der noch nicht verbauten Projektkosten sowie ungenutztes Materialbudget zurück.','cancel-confirm:'+k,'Projekt abbrechen');break;
  case 'cancel-confirm':if(N.cancelProject(s,+k)){closeDialog();update();notify('Projekt abgebrochen.')}break;
  case 'retire':{const p=N.projectDef(k);if(!p)return;openDialog(esc(p.name),row('Anzahl in Betrieb','',fmt(p.kind==='firm'?s.publicFirms[p.good]:s.buildings[p.id]))+row('Veräußerungserlös','17 % der Baukosten',compact(p.cost*.17))+ '<div class="notice warning">Der Verkauf einer Anlage verringert Kapazität und Arbeitsplätze sofort. Standort wird frei.</div>'+act('retire-confirm:'+k,'Eine Anlage veräußern','button danger full'))}break;

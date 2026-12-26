@@ -295,3 +295,58 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  const book=JSON.stringify(w.bilateral);N.advanceDay(w);assert.equal(JSON.stringify(w.previousBilateral),book);
  console.log('PASS: AI-to-AI deals, genuine player offers, decline, mutual cancellation, specialties and monthly trade memory.');
 }
+
+// Government controls funding priorities, not construction clicks. Each plan
+// allocates exactly 100%, routes unspent cash without creating new money,
+// protects operating liquidity and uses genuine construction contracts.
+{
+ const seed=N.createWorld({seed:81});seed.autoProcurement=true;
+ const s=seed.states[0];s.buildings.water=0;s.buildings.gas=0;s.buildings.wind=1;
+ s.treasury=8000000;
+ const before=JSON.stringify({cash:s.treasury,pop:s.pop,buildings:s.buildings,loans:s.loans});
+ assert(N.enableBudget(seed));assert(!N.enableBudget(seed));
+ assert.equal(JSON.stringify({cash:s.treasury,pop:s.pop,buildings:s.buildings,loans:s.loans}),before);
+ assert(!N.setBudget(seed,{energy:100}));
+ const plan=N.budgetRebalance(s.budget.plan,'infra',100);
+ assert(N.budgetValid(plan));assert.equal(plan.infra,100);
+ for(let i=0,p={...N.DEFAULT_BUDGET};i<100;i++){p=N.budgetRebalance(p,N.BUDGET_AREAS[i%6].id,i%101);assert(N.budgetValid(p));}
+ const infra=JSON.parse(JSON.stringify(seed)),energy=JSON.parse(JSON.stringify(seed)),reserve=JSON.parse(JSON.stringify(seed));
+ N.setBudget(infra,plan);N.setBudget(energy,N.budgetRebalance(s.budget.plan,'energy',100));N.setBudget(reserve,N.budgetRebalance(s.budget.plan,'reserve',100));
+ for(const w of [infra,energy,reserve]){N.advanceDay(w);invariant(w);const p=w.states[0];assert(N.budgetFunds(p)<=Math.max(0,p.treasury-N.budgetFloor(p))+.001);}
+ assert(infra.states[0].projects.some(p=>p.budgetArea==='infra'&&p.id==='water'));
+ assert(energy.states[0].projects.some(p=>p.budgetArea==='energy'));
+ assert.equal(reserve.states[0].projects.length,0);assert(reserve.states[0].deposit>1000000);
+ assert.equal(infra.states[0].budget.total.energy,0);assert.equal(energy.states[0].budget.total.infra,0);
+ for(let day=1;day<180;day++)for(const w of [infra,energy,reserve]){N.advanceDay(w);invariant(w);}
+ assert(infra.states[0].stats.services.water>energy.states[0].stats.services.water);
+ assert(energy.states[0].stats.services.power>infra.states[0].stats.services.power);
+ const original=JSON.stringify(seed),f=N.projectBudget(seed,plan,30);
+ assert.equal(JSON.stringify(seed),original);
+ const actual=JSON.parse(original);N.setBudget(actual,plan);N.tick(actual);
+ assert.equal(f.changed.cash,actual.states[0].treasury);
+ assert.equal(f.changed.savings,actual.states[0].deposit);
+ assert.equal(f.changed.debt,N.debt(actual.states[0]));
+ assert(N.validate(JSON.parse(JSON.stringify(actual))));
+ console.log('PASS: 100% allocations, actual sector contracts and service consequences, bank reserves, projections, old save and no phantom cash.');
+}
+{
+ const a=N.createWorld({seed:91}),b=N.createWorld({seed:91});for(const w of [a,b]){N.enableBudget(w);w.autoProcurement=true;assert.equal(N.borrow(w,w.states[0],1000000,24),null);}
+ N.setBudget(a,N.budgetRebalance(a.states[0].budget.plan,'repay',100));
+ N.setBudget(b,N.budgetRebalance(b.states[0].budget.plan,'reserve',100));
+ for(const w of [a,b])N.advanceDay(w);
+ assert(N.debt(a.states[0])<N.debt(b.states[0]));assert(a.states[0].budget.total.repay>900000);
+ assert(a.states[0].deposit>0,'unneeded repayment share becomes reserve');
+ // In an emergency, existing savings fund existing obligations and nothing
+ // is allocated again while the treasury is below its cash protection floor.
+ const w=N.createWorld({seed:92}),s=w.states[0];N.enableBudget(w);s.treasury=0;s.deposit=1000000;
+ for(const k of ['taxLow','taxMid','taxHigh','corp','vat'])N.setPolicy(s,k,0);
+ N.advanceDay(w);assert(s.budget.released>0);assert(s.deposit<1000000);assert.equal(s.arrears,0);assert.equal(s.projects.length,0);
+ console.log('PASS: additional debt repayment, debt-free fallback, emergency reserve liquidity and protection against new automatic contracts.');
+}
+{
+ const w=N.createWorld({seed:25});w.autoProcurement=true;N.enableBudget(w);
+ for(let i=0;i<120;i++){N.tick(w);invariant(w);const s=w.states[0];assert(N.budgetFunds(s)<=Math.max(0,s.treasury-N.budgetFloor(s))+.01);}
+ const s=w.states[0];assert(s.pop>30000);assert(s.stats.unemployment<12);assert(s.stats.food>.9);assert(s.deposit>0);
+ assert(N.BUDGET_AREAS.slice(0,4).every(a=>s.budget.total[a.id]>0));
+ console.log('PASS: 10 years of autonomous player infrastructure without clicks; '+s.pop+' inhabitants, '+s.stats.unemployment.toFixed(1)+'% unemployment.');
+}

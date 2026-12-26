@@ -483,6 +483,159 @@ function market(w,ctx,newMonth){
  }
 }
 
+// Government budget: cash earmarks, not newly created money. Only the player's
+// simplified government opts in. Existing saves retain every asset and loan.
+const BUDGET_AREAS=[
+ {id:'energy',name:'Energie',icon:'bolt',desc:'Stromversorgung und Kraftwerke',color:'#c79032'},
+ {id:'infra',name:'Infrastruktur',icon:'building',desc:'Wasser, Wohnraum, Straßen und Entsorgung',color:'#3978cf'},
+ {id:'society',name:'Gesellschaft',icon:'heart',desc:'Bildung, Gesundheit, Sicherheit und Erholung',color:'#8d69c5'},
+ {id:'economy',name:'Wirtschaft & Handel',icon:'trend',desc:'Häfen, Internet und Forschung',color:'#258b80'},
+ {id:'reserve',name:'Rücklagen',icon:'wallet',desc:'Bankguthaben für finanzielle Engpässe',color:'#78869c'},
+ {id:'repay',name:'Kredittilgung',icon:'bank',desc:'Zusätzliche Rückzahlung bestehender Kredite',color:'#c16d75'}
+];
+const DEFAULT_BUDGET={energy:20,infra:30,society:25,economy:15,reserve:5,repay:5};
+const budgetKeys=BUDGET_AREAS.map(a=>a.id),investKeys=budgetKeys.slice(0,4);
+const budgetZero=()=>Object.fromEntries(budgetKeys.map(k=>[k,0]));
+function budgetValid(plan){return !!plan&&budgetKeys.every(k=>Number.isInteger(plan[k])&&plan[k]>=0&&plan[k]<=100)&&sum(budgetKeys.map(k=>plan[k]))===100}
+function enableBudget(w){
+ const s=w.states[0];if(s.budget&&budgetValid(s.budget.plan))return false;
+ s.budget={plan:{...DEFAULT_BUDGET},funds:budgetZero(),spent:budgetZero(),total:budgetZero(),released:0,month:w.month};
+ return true;
+}
+function budgetRebalance(plan,key,value){
+ if(!budgetKeys.includes(key)||!budgetValid(plan)||!Number.isFinite(Number(value)))return {...plan};
+ const v=clamp(round(Number(value)),0,100),left=100-v,others=budgetKeys.filter(k=>k!==key),old=100-plan[key];
+ const weights=others.map(k=>old?plan[k]/old:1/others.length);
+ const out={...plan,[key]:v},remainders=others.map((k,i)=>({k,raw:weights[i]*left}));
+ for(const x of remainders)out[x.k]=Math.floor(x.raw);
+ remainders.sort((a,b)=>(b.raw-Math.floor(b.raw))-(a.raw-Math.floor(a.raw)));
+ let missed=100-sum(budgetKeys.map(k=>out[k]));for(let i=0;i<missed;i++)out[remainders[i%remainders.length].k]++;
+ return out;
+}
+function setBudget(w,plan){
+ if(!budgetValid(plan))return false;
+ enableBudget(w);const b=w.states[0].budget;
+ if(budgetKeys.every(k=>b.plan[k]===plan[k]))return true;
+ // Reallocate only uncommitted cash. Existing contracts and reserves remain.
+ b.plan=Object.fromEntries(budgetKeys.map(k=>[k,plan[k]]));b.funds=budgetZero();
+ return true;
+}
+function budgetFloor(s){return Math.max(350000,(s.lastFinance?.expense||0)*.75,-Math.min(0,s.balance||0)*3)}
+function budgetFunds(s){return sum(budgetKeys.map(k=>Math.max(0,Number(s.budget?.funds?.[k])||0)))}
+function reconcileBudget(s){
+ if(!s.budget)return;
+ const available=Math.max(0,s.treasury-budgetFloor(s)),total=budgetFunds(s);
+ if(total>available&&total>0)for(const k of budgetKeys)s.budget.funds[k]*=available/total;
+}
+function budgetFree(s){return Math.max(0,s.treasury-budgetFloor(s)-budgetFunds(s))}
+function budgetMonthly(s){
+ // Interest on bank deposits is not paid into the current account.
+ const interest=s.lastFinance?.rows?.find(r=>r.name==='Anlagezinsen')?.value||0;
+ return s.crisis||s.arrears>1?0:Math.max(0,s.balance-interest);
+}
+function budgetAreaFor(kind){return kind==='power'?'energy':['water','housing','sewage','road','waste'].includes(kind)?'infra':['education','health','security','park'].includes(kind)?'society':'economy'}
+const BUDGET_SERVICES={
+ energy:[['power',1.18,1.4,['solar','wind','hydro','gas','biomass']]],
+ infra:[['water',1.13,1.25,['water']],['housing',1.08,1.1,['housing']],['sewage',1.07,1,['sewage']],['road',1.13,1.1,['road','rail']],['waste',1.05,.94,['recycle']]],
+ society:[['education',1.10,1.12,['kita','school','vocational','university']],['health',1.09,1.2,['clinic','hospital']],['security',1.02,1,['police','fire','court']],['park',.95,.65,['park']]],
+ economy:[['digital',1.16,1.15,['digital']],['port',1.18,1.15,['port']],['research',1,0.55,['research']]]
+};
+function budgetCapacity(s,kind,d,w){
+ const queued=s.projects.filter(x=>projectDef(x.id)?.kind===kind);
+ const anticipated=sum(queued.map(x=>projectDef(x.id).capacity));
+ if(kind==='power')return {capacity:d.power+anticipated*.90,need:d.energyNeed*1.04};
+ if(kind==='port'){
+  // Port upgrades follow actual throughput, with a higher target only when
+  // a meaningful part of current capacity is used.
+  const day=w.day||DAYS;
+  const volume=previous=>sum(w.states.filter(o=>o.id!==s.id).map(o=>flow(w,s.id,o.id,previous).qty+flow(w,o.id,s.id,previous).qty));
+  const recent=day>=5?volume(false)*DAYS/day:volume(true);
+  return {capacity:cap(s,'port')+anticipated,need:Math.max(recent,Math.min(cap(s,'port')||550,s.pop*.025))};
+ }
+ if(kind==='research')return {capacity:cap(s,'research')+anticipated,need:Math.max(1000,s.pop*.065)};
+ const factor=['education','health','security'].includes(kind)?s.policies[kind]/100:1;
+ return {capacity:(cap(s,kind)+anticipated+(kind==='housing'?s.housingBase:0))*factor,need:s.pop*1.025};
+}
+function budgetCandidates(w,s,area,d=derive(w,s)){
+ const out=[];
+ for(const [kind,target,weight,ids] of BUDGET_SERVICES[area]||[]){
+  const q=budgetCapacity(s,kind,d,w),gap=target*q.need-q.capacity;
+  // Do not build to chase tiny shortfalls; count work already commissioned.
+  if(gap<=q.need*.025)continue;
+  if(kind==='research'&&(d.services.power<.98||d.services.digital<.9||s.balance<30000))continue;
+  if(kind==='port'&&q.capacity>=q.need*1.08&&cap(s,'port')>0)continue;
+  const options=ids.map(id=>projectDef(id)).filter(p=>available(s,p.site)>0&&s.projects.filter(x=>x.id===p.id).length<Math.max(2,Math.ceil(s.pop/20000)));
+  if(!options.length)continue;
+  const rank=p=>{
+   const effective=p.capacity*(kind==='power'&&['solar','wind'].includes(p.id)?.84:1);
+   const usable=Math.min(effective,Math.max(gap,effective*.40));
+   const expense=constructionQuote(s,p).total+(p.upkeep+p.jobs*1450)*12;
+   return expense/Math.max(1,usable)*(1+p.months*.018);
+  };
+  options.sort((a,b)=>rank(a)-rank(b)||a.id.localeCompare(b.id));
+  out.push({kind,id:options[0].id,options:options.map(p=>p.id),priority:gap/Math.max(1,q.need)*weight,coverage:q.capacity/Math.max(1,q.need)});
+ }
+ return out.sort((a,b)=>b.priority-a.priority);
+}
+function budgetPlanProjects(w,s){
+ const b=s.budget;if(!b||s.crisis||s.arrears>1)return;
+ const d=derive(w,s),limit=Math.min(24,Math.max(6,Math.ceil(s.pop/7000)+4));
+ // A project is paid in full from its own category. No borrowing or funds
+ // from another category happen without the player's decision.
+ for(const area of investKeys){
+  if(s.projects.length>=limit||!b.plan[area])continue;
+  const ranked=budgetCandidates(w,s,area,d),candidate=ranked[0];if(!candidate)continue;
+  const available=Math.min(b.funds[area],Math.max(0,s.treasury-budgetFloor(s)));
+  // Prefer the efficient option; allow a smaller alternative if funds permit
+  // and a severe shortage warrants action rather than waiting.
+  const best=projectDef(candidate.id);
+  let p=constructionQuote(s,best).total<=available?best:null;
+  if(!p&&candidate.coverage<.90)p=candidate.options.map(projectDef).find(x=>constructionQuote(s,x).total<=available);
+  if(!p)continue;
+  const cost=constructionQuote(s,p).total;
+  if(build(w,s,p.id)===null){
+   b.funds[area]=Math.max(0,b.funds[area]-cost);b.spent[area]+=cost;b.total[area]+=cost;
+   const project=s.projects[s.projects.length-1];project.budgetArea=area;
+  }
+ }
+}
+function budgetApply(w,s){
+ const b=s.budget;if(!b)return;
+ reconcileBudget(s);
+ if(s.crisis||s.arrears>1)return;
+ const free=budgetFree(s);
+ if(free>0)for(const k of budgetKeys)b.funds[k]+=free*b.plan[k]/100;
+ // Extra amortization follows the mandatory daily repayment. If there are no
+ // loans, the entire repayment share (or leftover) becomes a bank reserve.
+ const amount=Math.floor(Math.min(b.funds.repay,debt(s),s.treasury));
+ if(amount>0&&repay(s,amount)===null){b.funds.repay-=amount;b.spent.repay+=amount;b.total.repay+=amount;}
+ if(debt(s)<1){b.funds.reserve+=b.funds.repay;b.funds.repay=0;}
+ const savings=Math.floor(Math.min(b.funds.reserve,s.treasury));
+ if(savings>0&&deposit(s,savings)===null){b.funds.reserve-=savings;b.spent.reserve+=savings;b.total.reserve+=savings;}
+ if((w.day||0)%5===1||w.day===1)budgetPlanProjects(w,s);
+ reconcileBudget(s);
+}
+function budgetEmergency(s,needed){
+ if(!s.budget||s.treasury>=needed||s.deposit<=0)return;
+ const use=Math.min(s.deposit,needed-s.treasury);
+ s.deposit-=use;s.treasury+=use;s.budget.released+=use;
+}
+function budgetSnapshot(w){
+ const s=w.states[0],b=s.budget;
+ return {cash:s.treasury,savings:s.deposit,debt:debt(s),pop:s.pop,services:derive(w,s).services,unemployment:derive(w,s).unemployment,projects:s.projects.map(x=>x.id),spent:{...b?.total}};
+}
+function projectBudget(w,plan,days=180){
+ if(!budgetValid(plan))return null;
+ const run=change=>{
+  const copy=JSON.parse(JSON.stringify(w));enableBudget(copy);
+  if(change)setBudget(copy,plan);
+  const start=budgetSnapshot(copy);
+  for(let i=0;i<days;i++)advanceDay(copy);
+  const end=budgetSnapshot(copy);
+  return {...end,invested:sum(investKeys.map(k=>(end.spent[k]||0)-(start.spent[k]||0))),saved:(end.spent.reserve||0)-(start.spent.reserve||0),repaid:(end.spent.repay||0)-(start.spent.repay||0)};
+ };
+ return {days,base:run(false),changed:run(true)};
+}
 function ai(w,s){
  const d=derive(w,s),p=s.policies, q=s.projects;
  if(s.balance<0&&s.treasury<2200000){setPolicy(s,'taxMid',p.taxMid+1);setPolicy(s,'corp',p.corp+1);setPolicy(s,'subsidy',p.subsidy-1);if(s.treasury<900000){setPolicy(s,'pension',p.pension-50);setPolicy(s,'benefits',p.benefits-50)}}
@@ -514,6 +667,7 @@ function advanceDay(w){
  w.day=(w.day||0)+1;const monthEnd=w.day===DAYS;
  if(monthEnd){w.day=0;w.month++;}
  const cs=[];
+ if(newMonth&&w.states[0].budget){const b=w.states[0].budget;b.spent=budgetZero();b.month=w.month;}
  if(!w.bilateral&&!newMonth){w.bilateral={};w.bilateralIncomplete=true;w.bilateralMonth=w.month;}
  if(newMonth)aiDiplomacy(w);
  for(const s of w.states){finishProjects(w,s);if(s.id&&newMonth)ai(w,s);const d=derive(w,s);s.stats=d;
@@ -564,7 +718,7 @@ function advanceDay(w){
  const income=sum(revenueRows.map(x=>x[1])),expense=sum(expenseRows.map(x=>x[1])),balance=income-expense;
  // Trading and reserve sales already settled. Bank savings interest remains in deposits.
  s.treasury+=income-c.govSales-c.tradeIn-interestIncome;
- const op=expense-c.tradeOut-interest-principal;const opPaid=Math.min(s.treasury,op);s.treasury-=opPaid;s.arrears+=op-opPaid;
+ const op=expense-c.tradeOut-interest-principal;budgetEmergency(s,op+interest+principal);const opPaid=Math.min(s.treasury,op);s.treasury-=opPaid;s.arrears+=op-opPaid;
  const interestPaid=Math.min(s.treasury,interest);s.treasury-=interestPaid;s.arrears+=interest-interestPaid;
  const principalPaid=Math.min(s.treasury,principal);s.treasury-=principalPaid;let remaining=principalPaid;
  for(const l of s.loans){const v=Math.min(l.principal,l.installment*DT,remaining);l.principal-=v;remaining-=v;l.months=Math.max(0,l.months-DT)}
@@ -596,7 +750,7 @@ function advanceDay(w){
  // more investment capacity; a shortage can be reduced over multiple months.
  if((w.day||0)%5===0)investInJobs(w,s);
  if(monthEnd)resizeWeakBusinesses(w,s,derive(w,s));
- s.privateCash=Math.min(s.privateCash,s.pop*1800);const final=derive(w,s);final.food=d.food;final.goods=d.goods;final.gdp=(c.privateProduction+c.publicProduction+servicesTurnover+govWages+upkeep)*DAYS;final.growth=oldGDP>0?(final.gdp/oldGDP-1)*100:0;final.life=clamp(70+Math.min(1.2,final.services.health)*9+final.food*3+s.environment*.025,65,87);final.crime=clamp(1+final.poverty*18+final.unemployment*.12-Math.min(1.2,final.services.security)*1.3,0,20);final.trade=s.tradeTotals.exports-s.tradeTotals.imports;final.popChange=s.pop-oldPop;final.consumed=Object.fromEntries(GOODS.map(g=>[g.id,c.consumed[g.id]*DAYS]));final.production=Object.fromEntries(GOODS.map(g=>[g.id,c.production[g.id]*DAYS]));s.stats=final;if(monthEnd)record(s,w);
+ s.privateCash=Math.min(s.privateCash,s.pop*1800);const final=derive(w,s);final.food=d.food;final.goods=d.goods;final.gdp=(c.privateProduction+c.publicProduction+servicesTurnover+govWages+upkeep)*DAYS;final.growth=oldGDP>0?(final.gdp/oldGDP-1)*100:0;final.life=clamp(70+Math.min(1.2,final.services.health)*9+final.food*3+s.environment*.025,65,87);final.crime=clamp(1+final.poverty*18+final.unemployment*.12-Math.min(1.2,final.services.security)*1.3,0,20);final.trade=s.tradeTotals.exports-s.tradeTotals.imports;final.popChange=s.pop-oldPop;final.consumed=Object.fromEntries(GOODS.map(g=>[g.id,c.consumed[g.id]*DAYS]));final.production=Object.fromEntries(GOODS.map(g=>[g.id,c.production[g.id]*DAYS]));s.stats=final;if(s.id===0&&s.budget)budgetApply(w,s);if(monthEnd)record(s,w);
  if(monthEnd&&w.month%6===0&&final.food<.83)event(s,w,'Nahrungsversorgung nur '+round(final.food*100)+' %.','warn');
  }
  return w
@@ -630,6 +784,7 @@ function projectForecast(w,decision=null,days=60){
  const copy=JSON.parse(JSON.stringify(w)),s=copy.states[0];
  if(decision){
   if(decision.type==='build'){if(build(copy,s,decision.id))return null;}
+  else if(decision.type==='budget'){if(!setBudget(copy,decision.plan))return null;}
   else if(decision.type!=='policy'||!setStrategy(s,decision.key,decision.value))return null;
  }
  const immediate=forecastSnapshot(copy);
@@ -680,6 +835,16 @@ function adviceCandidates(w,key,baseline){
   deficits.push({type:'build',id,kind,days:p.months*DAYS+45,priority:target-expected});
  }
  deficits.sort((a,b)=>b.priority-a.priority);
+ if(s.budget){
+  const seen=new Set(),proposals=[];
+  // The actual alternative is a reallocation, not a secretly funded project.
+  for(const deficit of deficits){
+   const area=budgetAreaFor(deficit.kind),value=Math.min(100,s.budget.plan[area]+20);
+   if(value===s.budget.plan[area]||seen.has(area))continue;
+   seen.add(area);proposals.push({type:'budget',area,value,plan:budgetRebalance(s.budget.plan,area,value),kind:deficit.kind,days:180});
+  }
+  return [...list,...proposals.slice(0,2)];
+ }
  return [...list,...deficits.slice(0,2)];
 }
 function adviceScore(w,key,r){
@@ -701,7 +866,7 @@ function evaluateAdvice(w,key,baseline=projectForecast(w)){
   if(score>0)verified.push({action,result,score:score*60/action.days});
   // A capacity safeguard is displayed separately, not sold as a guaranteed
   // metric improvement. It still has to improve actual service coverage.
-  else if(action.type==='build'&&result&&!result.changed.crisis&&result.changed.cash>=100000&&result.changed.money>=0){
+  else if((action.type==='build'||action.type==='budget')&&result&&!result.changed.crisis&&result.changed.cash>=100000&&result.changed.money>=0){
    const gain=result.changed.services[action.kind]-result.base.services[action.kind];
    if(gain>=.035&&result.base.services[action.kind]<.99)capacity.push({action,result,gain});
   }
@@ -709,5 +874,5 @@ function evaluateAdvice(w,key,baseline=projectForecast(w)){
  return {baseline,verified:verified.sort((a,b)=>b.score-a.score).slice(0,3),capacity:capacity.sort((a,b)=>b.gain-a.gain).slice(0,1)};
 }
 function validate(w){return !!w&&w.version===VERSION&&Array.isArray(w.states)&&w.states.length===9&&w.states.every((s,i)=>s.id===i&&validName(s.name)&&validName(s.capital)&&s.stats&&s.policies&&s.stock&&s.reserve&&s.projects&&s.history&&s.relations&&Number.isFinite(s.treasury))&&Number.isInteger(w.month)&&w.month>=0&&(w.day===undefined||(Number.isInteger(w.day)&&w.day>=0&&w.day<DAYS))}
-return {VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,tradeBetween,foreignProfile,partnershipPotential,projectPartnership,demand,financeRows,clamp,round};
+return {VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,tradeBetween,foreignProfile,partnershipPotential,projectPartnership,BUDGET_AREAS,DEFAULT_BUDGET,budgetValid,enableBudget,budgetRebalance,setBudget,budgetFloor,budgetFunds,budgetFree,budgetMonthly,reconcileBudget,budgetCandidates,budgetAreaFor,projectBudget,demand,financeRows,clamp,round};
 });

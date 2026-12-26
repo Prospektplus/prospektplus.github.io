@@ -133,3 +133,34 @@
 #partner-forecast .row h3 {font-size:13px}
 #partner-forecast .row .end {font-size:13px}
 @media(max-width:360px){.country-row{gap:7px}.country-row .flag{width:37px;height:24px}.country-volume{font-size:12px}}
+
+/* The government dashboard is a household plan, not a construction shop. */
+.budget-hero{display:flex;flex-direction:column;gap:12px}
+.budget-hero .metric{margin:0}
+.allocation-bar{display:flex;height:12px;border-radius:20px;overflow:hidden;background:var(--panel2);gap:2px}
+.allocation-bar i{display:block;min-width:0;height:100%}
+.budget-free{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+.budget-free span{color:var(--muted)}
+.budget-area{align-items:flex-start;gap:10px;padding:14px 0}
+.budget-area>.section-icon{margin-top:4px}
+.budget-area .grow{min-width:0}
+.budget-area .small{line-height:1.4;overflow-wrap:anywhere}
+.budget-accrued{color:var(--text);font-weight:550;margin-top:3px}
+.budget-share{align-self:center;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;max-width:34%;font-variant-numeric:tabular-nums}
+.budget-share strong{font-size:20px;letter-spacing:-.04em}
+.budget-share small{font-size:11px;color:var(--muted);white-space:nowrap}
+.budget-area .chev{align-self:center}
+.budget-accounting,.budget-finance-link{margin-top:12px}
+.budget-editor-top{padding:15px;background:var(--panel2);border-radius:16px;display:flex;flex-direction:column;gap:10px}
+.budget-editor-top .metric{margin:0}
+.budget-edit-list{display:flex;flex-direction:column}
+.budget-edit-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.budget-edit-row:last-child{border-bottom:0}
+.budget-edit-row label{font-size:14px;font-weight:650}
+.budget-edit-row input[type=range]{width:100%;margin:12px 0 7px;accent-color:var(--blue)}
+.budget-edit-row .summary-row.small{align-items:flex-start;gap:9px;line-height:1.35}
+.budget-edit-row .summary-row.small strong{white-space:nowrap;font-size:11px}
+#budget-forecast .row h3{font-size:13px}
+#budget-forecast .row .end{font-size:12px}
+@media(max-width:360px){.budget-area{gap:7px}.budget-share strong{font-size:18px}.budget-share small{font-size:10px}}
+.budget-home .clickrow{padding:0;min-height:50px}
