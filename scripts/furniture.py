@@ -1,5 +1,8 @@
 """Collect dated furniture brochures from the official store listings."""
+import shutil
+import subprocess
 import json
+from zoneinfo import ZoneInfo
 import re
 from datetime import datetime
 from html.parser import HTMLParser
@@ -119,27 +122,47 @@ if __name__ == '__main__':
     data = json.loads(path.read_text())
     failures = []
     successes = 0
-    fallback = 'https://www.kaufda.de/Augsburg/Moemax/p-r134'
+    backups = {
+        'mömax': 'https://www.kaufda.de/Augsburg/Moemax/p-r134',
+        'XXXLutz': 'https://www.kaufda.de/Augsburg/XXXLutz-Moebelhaeuser/p-r145',
+    }
+    today = datetime.now(ZoneInfo('Europe/Berlin')).date()
+
+    def current(rows):
+        return {r[3]:r for r in rows if r[3] not in backups.values() and
+                (not r[2] or datetime.strptime(r[2], '%d.%m.%Y').date() >= today)}
+
+    def collect(name, url):
+        for mode in (['HTTP','Chrome'] if name in backups else ['HTTP']):
+            try:
+                if mode == 'HTTP':
+                    with urlopen(Request(url, headers={'User-Agent':'Mozilla/5.0 (compatible; ProspektPlus/1.0)'}), timeout=25) as response:
+                        html = response.read().decode('utf-8')
+                else:
+                    chrome = shutil.which('google-chrome') or 'chromium'
+                    html = subprocess.run([chrome,'--headless','--disable-gpu','--dump-dom',url],
+                        capture_output=True, timeout=45, check=True).stdout.decode('utf-8')
+                rows = parse_xxxlutz(html) if name == 'XXXLutz' else parse(url,html,name=='SEGMÜLLER')
+                valid = current(rows.values())
+                if valid:
+                    print(f'{name} {mode}: {len(valid)} Prospekte')
+                    return valid
+                print(f'{name} {mode}: keine aktuellen Prospekte')
+            except Exception as error:
+                print(f'{name} {mode}: {error}')
+        return {}
+
     for name,url in [('SEGMÜLLER','https://www.segmueller.de/prospekte/friedberg-prospekte'),('mömax','https://www.moemax.de/c/prospekte'),('XXXLutz','https://www.xxxlutz.de/c/unsere-prospekte')]:
-        try:
-            with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; ProspektPlus/1.0)'}),timeout=30) as response:
-                html = response.read().decode('utf-8')
-                fresh = parse_xxxlutz(html) if name == 'XXXLutz' else parse(url,html,name=='SEGMÜLLER')
-            if not fresh:
-                raise ValueError('Keine datierten Prospekte gefunden')
-            old = {r[3]:r for r in data.get(name, []) if not r[2] or datetime.strptime(r[2],'%d.%m.%Y').date() >= datetime.now().date()}
-            old = {k:v for k,v in old.items() if k != fallback}
-            data[name] = list(fresh.values()) if name == 'XXXLutz' else list((old | fresh).values())
+        old = current(data.get(name, []))
+        fresh = collect(name, url)
+        if fresh:
             successes += 1
-        except Exception as error:
-            print(f'::warning::{name}: {error}; vorhandene Daten bleiben erhalten')
+        else:
             failures.append(name)
-            if name == 'mömax':
-                rows = [r for r in data.get(name, []) if r[3] != fallback]
-                rows.append(['Aktuelle Prospekte · kaufDA (Ersatzquelle)', '', '', fallback])
-                data[name] = rows
+            print(f'::warning::{name}: Keine neuen Daten, gültige Einträge bleiben erhalten')
+        data[name] = list((fresh | {k:v for k,v in old.items() if k not in fresh}).values())
+        if not fresh and name in backups:
+            data[name].append(['Weitere Prospekte · kaufDA', '', '', backups[name]])
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     if not successes and failures:
         raise SystemExit(1)
-    if failures:
-        print('Teilaktualisierung: ' + ', '.join(failures))
