@@ -350,3 +350,30 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  assert(N.BUDGET_AREAS.slice(0,4).every(a=>s.budget.total[a.id]>0));
  console.log('PASS: 10 years of autonomous player infrastructure without clicks; '+s.pop+' inhabitants, '+s.stats.unemployment.toFixed(1)+'% unemployment.');
 }
+{
+ const seed=N.createWorld({seed:25,name:'Testland',capital:'Testhafen'});
+ N.enableBudget(seed);seed.autoProcurement=true;
+ for(let i=0;i<24;i++)N.tick(seed);
+ seed.states[0].treasury=N.budgetFloor(seed.states[0])+18510000;
+ const run=key=>{
+  const w=JSON.parse(JSON.stringify(seed)),s=w.states[0];
+  N.setBudget(w,N.budgetRebalance({energy:20,infra:20,society:20,economy:39,reserve:1,repay:0},key,60));
+  for(let i=0;i<6;i++){
+   N.tick(w);invariant(w);
+   if(i%3===2)assert.equal(w.states.reduce((n,a)=>n+a.contractJobs,0),w.contract.jobs);
+  }
+  assert(N.budgetFunds(s)<10000000);
+  return s;
+ };
+ const [e,i,h,b,r]=['energy','infra','society','economy','reserve'].map(run);
+ assert(e.stats.energyNeed<r.stats.energyNeed*.9);
+ assert(i.pop>r.pop+200);assert(h.education>r.education+1);
+ assert(b.stats.gdp>r.stats.gdp*1.04);assert(r.deposit>b.deposit);
+ assert(e.contractJobs>0&&!r.contractJobs);
+ const buyer=N.tender(seed).buyer,rel=seed.states[0].relations[buyer];
+ const score=()=>N.tender(seed).ranks.find(a=>!a.id).score;
+ rel.agreement=false;const base=score();rel.agreement=true;
+ assert(Math.abs(score()-base-12)<.001);
+ rel.embargo=true;assert(!N.tender(seed).ranks.some(a=>!a.id));
+ console.log('PASS: funded programs, idle surplus, rotating jobs, pact advantage and embargo.');
+}
