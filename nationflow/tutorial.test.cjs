@@ -44,7 +44,7 @@ const before=old.read().states[0].policies.corp;click(old,'strategy:corp');asser
 click(old,'strategy:social');old.el('#strategy-range').value='150';click(old,'strategy-save:social');assert(old.read().states[0].policies.pension>250);
 click(old,'government:budget');assert(old.el('#main').innerHTML.includes('Infrastruktur'));assert(!old.el('#main').innerHTML.includes('simple-build:'));
 const previousBudget=JSON.stringify(old.read().states[0].budget.plan),pre=old.read().states[0].treasury;
-click(old,'budget-edit:energy');old.el('#budget-energy').value='65';old.run("$('#budget-energy').oninput()");assert.equal(old.run('budgetDraft.energy'),65);assert.equal(old.run('Object.values(budgetDraft).reduce((a,b)=>a+b,0)'),100);
+click(old,'budget-edit:energy');old.el('#budget-energy').value='65';old.run("$('#budget-energy').onchange()");assert.equal(old.run('budgetDraft.energy'),65);assert.equal(old.run('Object.values(budgetDraft).reduce((a,b)=>a+b,0)'),100);
 assert.equal(JSON.stringify(old.read().states[0].budget.plan),previousBudget);
 click(old,'budget-preview');old.flush();assert(old.el('#budget-forecast').innerHTML.includes('Prognose in 6 Spielmonaten'));
 click(old,'budget-save');assert.equal(old.read().states[0].budget.plan.energy,65);assert.equal(old.read().states[0].treasury,pre);
@@ -60,7 +60,7 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  const w=N.createWorld({seed:71});w.viewMode='simple';w.autoProcurement=true;w.tutorial={status:'done'};
  const s=w.states[0];s.stock.wood=s.stock.stone=s.reserve.wood=s.reserve.stone=0;s.buildings.water=0;
  const h=harness(w);click(h,'resume');assert.equal(h.read().speed,0);assert(h.el('#main').innerHTML.includes('Budget verteilen'));
- click(h,'budget-edit:infra');h.el('#budget-infra').value='100';h.run("$('#budget-infra').oninput()");click(h,'budget-save');
+ click(h,'budget-edit:infra');h.el('#budget-infra').value='100';h.run("$('#budget-infra').onchange()");click(h,'budget-save');
  assert.equal(h.read().states[0].budget.plan.infra,100);
  click(h,'speed:1');frames(h);click(h,'speed:0');
  assert(h.read().states[0].projects.some(p=>p.id==='water'&&p.budgetArea==='infra'));
