@@ -246,7 +246,7 @@ function simpleGovernmentPage(){
  return header('Regierung','Deine politischen Entscheidungen.')+budgetSwitch(true)+((world.lastDecision&&world.lastDecision.key!=='income'&&world.lastDecision.key!=='tariff')?recentDecision():'')+section('Politik')+'<div class="list simple-build-list">'+strategyPolicies.map(([k,n,desc,ico])=>linkrow('strategy:'+k,n,desc,strategyLabel(k,strategyValue(s,k)),ico)).join('')+'</div><p class="simple-note">Jede Entscheidung verändert die laufende Simulation. Bevor du sie übernimmst, siehst du eine Prognose ihrer Folgen.</p>';
 }
 function budgetBar(plan){
- return '<div class="allocation-bar" role="img" aria-label="'+N.BUDGET_AREAS.map(a=>a.name+' '+plan[a.id]+' %').join(', ')+'">'+N.BUDGET_AREAS.map(a=>plan[a.id]>0?'<i style="width:'+plan[a.id]+'%;background:'+a.color+'"></i>':'').join('')+'</div>';
+ return '<div class="allocation-bar" role="img" aria-label="'+N.BUDGET_AREAS.map(a=>a.name+' '+plan[a.id]+' %').concat('Verfügbar '+N.budgetRemaining(plan)+' %').join(', ')+'">'+N.BUDGET_AREAS.map(a=>plan[a.id]>0?'<i style="width:'+plan[a.id]+'%;background:'+a.color+'"></i>':'').join('')+'</div>';
 }
 function budgetAreaStatus(a,s,candidates){
  const b=s.budget,k=a.id;
@@ -263,6 +263,8 @@ function simpleBuildPage(){
  const s=S(),b=s.budget,monthly=N.budgetMonthly(s),d=D(),free=N.budgetFree(s);
  return header('Regierung','Du legst die Prioritäten fest. Die Verwaltung setzt sie um.')+(simpleMode()?budgetSwitch():'')+
  '<div class="card budget-hero"><div class="metric-label">Freies Budget pro Monat</div><div class="metric xl '+(monthly>0?'positive':'')+'">'+compact(monthly)+'</div><p class="small">Nach laufenden Ausgaben und vereinbarten Kreditraten · Hochrechnung</p>'+budgetBar(b.plan)+
+ '<div class="budget-free"><span>Noch verfügbares Budget</span><strong>'+N.budgetRemaining(b.plan)+' %</strong></div>'+
+ (b.idle>=1?'<div class="small">'+compact(b.idle)+' unverplant in der Staatskasse</div>':'')+
  (free>=1?'<div class="budget-free"><span>Zusätzlich freie Staatskasse</span><strong>'+compact(free)+'</strong></div>':'')+
  act('budget-edit','Budget verteilen','button full')+'</div>'+
  (s.crisis||s.arrears>1?'<div class="notice warning">Dein Haushalt wird saniert. Neue Investitionen und zusätzliche Tilgungen bleiben vorübergehend ausgesetzt.</div>':s.balance<0?'<div class="notice warning">Der laufende Haushalt macht Verlust. Neues Budget steht nur aus Geld oberhalb der geschützten Liquiditätsreserve zur Verfügung.</div>':'')+
@@ -275,26 +277,34 @@ function simpleBuildPage(){
  '<p class="small world-footnote">Alle fünf Tage fließt Geld in laufende Programme. Bei Baubedarf hat der Ausbau Vorrang. Ab 60 % je Bereich läuft das Programm bei ausreichendem Geld mit voller Finanzierung. Die Wirkung baut sich über Monate auf und klingt bei Kürzungen ab. Ohne Baubedarf fließt Geld oberhalb des Baupuffers in die Rücklagen. In einer Zahlungskrise stehen Bankrücklagen für fällige Ausgaben zur Verfügung.</p>';
 }
 function budgetDialog(area='',suggested=null){
- const s=S(),b=s.budget,monthly=N.budgetMonthly(s),free=N.budgetFree(s)+N.budgetFunds(s);
- budgetDraft={...b.plan};if(area&&Number.isFinite(suggested))budgetDraft=N.budgetRebalance(budgetDraft,area,suggested);
- openDialog('Budget verteilen','<p class="help-text">Dein Plan verteilt auch das vorhandene Budget neu. Die übrigen Anteile passen sich automatisch an.</p>'+
- '<div class="budget-editor-top"><div class="metric-label">Monatlicher Überschuss</div><div class="metric xl">'+compact(monthly)+'</div><div id="budget-bar">'+budgetBar(budgetDraft)+'</div><div class="small">100 % verteilt'+(free>=1?' · '+compact(free)+' für Bau und Programme verfügbar':'')+'</div></div>'+
+ const s=S(),b=s.budget,monthly=N.budgetMonthly(s);
+ budgetDraft={...b.plan};if(area&&Number.isFinite(suggested))budgetDraft=N.budgetEdit(budgetDraft,area,suggested);
+ openDialog('Budget verteilen','<p class="help-text">Senke einen Anteil mit −, um Budget freizugeben. Mit + verteilst du es neu. Unverteiltes Geld bleibt in der Staatskasse.</p>'+
+ '<div class="small">Monatlicher Überschuss · '+compact(monthly)+'</div>'+
+ '<div class="budget-editor-top" style="position:sticky;top:0;z-index:3"><div class="summary-row"><strong>Noch verfügbares Budget</strong><strong id="budget-left" aria-live="polite"></strong></div><div id="budget-bar"></div><div class="small" id="budget-left-money"></div></div>'+
  '<div class="budget-edit-list">'+N.BUDGET_AREAS.map(a=>'<div class="budget-edit-row"><div class="summary-row"><label for="budget-'+a.id+'">'+a.name+'</label><strong id="budget-val-'+a.id+'">'+budgetDraft[a.id]+' %</strong></div><div style="display:flex;align-items:center;gap:12px;touch-action:pan-y"><button type="button" class="button secondary" style="min-width:44px;min-height:44px" id="budget-minus-'+a.id+'" aria-label="'+a.name+' senken">−</button><input type="number" inputmode="numeric" min="0" max="100" step="1" value="'+budgetDraft[a.id]+'" id="budget-'+a.id+'" aria-label="'+a.name+' Prozent" style="width:80px;text-align:center;min-height:44px;font-size:16px"><button type="button" class="button secondary" style="min-width:44px;min-height:44px" id="budget-plus-'+a.id+'" aria-label="'+a.name+' erhöhen">+</button></div><div class="summary-row small"><span>'+a.desc+(programEffect(s,a.id)?'<br>Aktuell · '+programEffect(s,a.id):'')+'</span><strong id="budget-money-'+a.id+'">'+compact(monthly*budgetDraft[a.id]/100)+'/Mo.</strong></div></div>').join('')+'</div>'+
  '<p class="small">Bereits beauftragte Projekte und angesparte Bankrücklagen bleiben unverändert. Ohne Kredite wird der Tilgungsanteil als Rücklage angelegt.</p><div id="budget-forecast" aria-live="polite"></div>'+
  act('budget-preview','Entwicklung prüfen · 6 Monate','button secondary full')+act('budget-save','Budget übernehmen','button full')+act('budget-default','Ausgewogen verteilen','button tertiary full'));
  for(const a of N.BUDGET_AREAS){
   const el=$('#budget-'+a.id);el.value=String(budgetDraft[a.id]);
-  const change=value=>{budgetDraft=N.budgetRebalance(budgetDraft,a.id,Math.max(0,Math.min(100,Math.round(value))));refreshBudgetDraft();};
+  const change=value=>{budgetDraft=N.budgetEdit(budgetDraft,a.id,Math.max(0,Math.min(100,Math.round(value))));refreshBudgetDraft();};
   el.onchange=()=>{if(el.value.trim()!==''&&Number.isFinite(+el.value))change(+el.value);else refreshBudgetDraft();};
   el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}};
   el.onwheel=()=>{if(document.activeElement===el)el.blur();};
   $('#budget-minus-'+a.id).onclick=()=>change(budgetDraft[a.id]-1);
   $('#budget-plus-'+a.id).onclick=()=>change(budgetDraft[a.id]+1);
  }
+ refreshBudgetDraft();
 }
 function refreshBudgetDraft(){
- const monthly=N.budgetMonthly(S());
+ const monthly=N.budgetMonthly(S()),left=N.budgetRemaining(budgetDraft);
+ $('#budget-left').textContent=left+' %';
+ $('#budget-left-money').textContent=left?compact(monthly*left/100)+' pro Monat unverplant':'Zum Erhöhen zuerst einen Anteil senken.';
  for(const a of N.BUDGET_AREAS){
+  $('#budget-'+a.id).max=String(budgetDraft[a.id]+left);
+  const plus=$('#budget-plus-'+a.id),minus=$('#budget-minus-'+a.id);
+  plus.disabled=left===0;minus.disabled=budgetDraft[a.id]===0;
+  for(const button of [plus,minus])button.style.opacity=button.disabled?'0.35':'1';
   $('#budget-'+a.id).value=String(budgetDraft[a.id]);
   $('#budget-val-'+a.id).textContent=budgetDraft[a.id]+' %';
   $('#budget-money-'+a.id).textContent=compact(monthly*budgetDraft[a.id]/100)+'/Mo.';
