@@ -1,25 +1,7 @@
 {
-  "updated": "25.12.2026 06:40",
+  "updated": "26.12.2026 06:28",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-2018923@www2.bistum-augsburg.de",
-      "start": "2026-12-25T10:00",
-      "title": "Festgottesdienst mit Kindersegnung",
-      "place": "St. Georg"
-    },
-    {
-      "id": "dfappointment-2018601@www2.bistum-augsburg.de",
-      "start": "2026-12-25T10:00",
-      "title": "Festgottesdienst mit Kindersegnung",
-      "place": "St. Ottilia"
-    },
-    {
-      "id": "dfappointment-2018599@www2.bistum-augsburg.de",
-      "start": "2026-12-25T19:00",
-      "title": "Festgottesdienst (Chor)",
-      "place": "St. Cosmas und Damian"
-    },
     {
       "id": "dfappointment-2018668@www2.bistum-augsburg.de",
       "start": "2026-12-26T08:45",
