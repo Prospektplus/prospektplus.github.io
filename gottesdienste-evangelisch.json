@@ -1,15 +1,8 @@
 {
-  "updated": "25.12.2026 10:41",
+  "updated": "26.12.2026 06:29",
   "live": true,
   "regions": {
     "86368": [
-      {
-        "id": "ev-8363240",
-        "start": "2026-12-25T17:00",
-        "title": "Weihnachtliche Gedanken mit Orgelmusik",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8363242",
         "start": "2026-12-27T10:00",
@@ -284,13 +277,6 @@
     ],
     "86462": [
       {
-        "id": "ev-8363240",
-        "start": "2026-12-25T17:00",
-        "title": "Weihnachtliche Gedanken mit Orgelmusik",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8363242",
         "start": "2026-12-27T10:00",
         "title": "Gottesdienst",
@@ -334,13 +320,6 @@
       }
     ],
     "86456": [
-      {
-        "id": "ev-8363240",
-        "start": "2026-12-25T17:00",
-        "title": "Weihnachtliche Gedanken mit Orgelmusik",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8363242",
         "start": "2026-12-27T10:00",
