@@ -49,3 +49,39 @@ let board=nav(match)
 while(match.time<4500&&!outcome(match))board=tick(match,think(match,board))
 assert.equal(outcome(match),'Niederlage')
 console.log('AI conquest OK',match.time)
+import {names,specialists,school,roster} from './eras.js'
+const journey=start({...cfg,maxAge:13})
+const leader=journey.players[0]
+leader.stock.fill(50000)
+leader.Werkzeuge=true
+const hall=journey.objects[0]
+add(journey,0,'Kaserne',4,4)
+let net=nav(journey)
+for(let i=1;i<14;i++){
+ if(i<13)assert.equal(order(journey,hall,names[i+1]),false)
+ assert.ok(order(journey,hall,names[i]))
+ for(let j=0;j<620;j++)net=tick(journey,net)
+ assert.equal(leader.age,i)
+ assert.ok(roster(leader,{k:school(specialists[i])}).includes(specialists[i]))
+}
+console.log('14 eras OK')
+const lake=start({...cfg,river:false,age:10})
+lake.objects=lake.objects.filter(o=>o.p>=0||o.k==='Fisch')
+lake.tiles=lake.tiles.map(t=>t===2?0:t)
+let water=nav(lake)
+const workers=lake.objects.filter(o=>!o.p&&o.mobile)
+assert.equal(build(lake,water,workers,'Hafen',{x:10,y:12}),undefined)
+const port=build(lake,water,workers,'Hafen',{x:17,y:24})
+assert.ok(port)
+water=nav(lake)
+function advance(n){while(n--)water=tick(lake,water)}
+advance(330)
+assert.equal(port.build,0)
+assert.ok(order(lake,port,'Fischerboot'))
+advance(110)
+const boat=lake.objects.find(o=>o.k==='Fischerboot')
+assert.ok(water.water.free(boat))
+boat.q=[{id:lake.objects.find(o=>o.k==='Fisch').id}]
+advance(350)
+assert.ok(lake.players[0].gain[0]>0)
+console.log('Fishing OK')

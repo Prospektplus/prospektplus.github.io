@@ -8,11 +8,12 @@ export function world(n,river){
  }
  return {n,tiles,objects,time:0,id:0}
 }
-export function nav(s){
+export const naval=k=>['Fischerboot','Fregatte','U-Boot'].includes(k)
+export function nav(s,sea=false){
  const {n,tiles,objects}=s
  const index=p=>Math.round(p.y)*n+Math.round(p.x)
- const blocked=new Set(objects.filter(o=>!o.mobile).map(index))
- const free=p=>p.x>=0&&p.x<n&&p.y>=0&&p.y<n&&!tiles[index(p)]&&!blocked.has(index(p))
+ const blocked=new Set(objects.filter(o=>!o.mobile&&o.k!=='Fisch').map(index))
+ const free=p=>p.x>=0&&p.x<n&&p.y>=0&&p.y<n&&tiles[index(p)]===(sea?1:0)&&!blocked.has(index(p))
  const cache=new Map()
  function next(a,b,range=0){
  const k=index(b)+'/'+range
@@ -23,7 +24,7 @@ export function nav(s){
  if(free({x,y})&&dist({x,y},b)<=range+.001){cost[y*n+x]=0;q.push(y*n+x)}
  for(let j=0;j<q.length;j++){
  const i=q[j]
- for(const h of [i-1,i+1,i-n,i+n])if(cost[h]===-1&&Math.abs(i%n-h%n)<=1&&!tiles[h]&&!blocked.has(h)){
+ for(const h of [i-1,i+1,i-n,i+n])if(cost[h]===-1&&Math.abs(i%n-h%n)<=1&&tiles[h]===(sea?1:0)&&!blocked.has(h)){
  cost[h]=cost[i]+1;q.push(h)
  }}
  if(cache.size>100)cache.clear()
@@ -35,5 +36,5 @@ export function nav(s){
  const h=[i-1,i+1,i-n,i+n].find(h=>c[h]===c[i]-1&&Math.abs(i%n-h%n)<=1)
  return {x:h%n,y:Math.floor(h/n)}
  }
- return {free,next,cache}
+ return {n,free,next,cache,water:sea?null:nav(s,true)}
 }
