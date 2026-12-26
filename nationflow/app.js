@@ -242,11 +242,25 @@ function strategyLabel(k,v){return fmt(v)+' %'}
 function budgetSwitch(policy=false){return '<div class="seg live-gov-switch">'+act('government:budget','Haushalt',policy?'':'active')+act('government:policy','Politik',policy?'active':'')+'</div>'}
 function simpleGovernmentPage(){
  const s=S();
- if(sub!=='policy')return simpleBuildPage();
+ if(sub!=='policy'){
+  try{return simpleBuildPage()}catch(error){
+   console.error(error);
+   return header('Regierung','Haushalt')+budgetSwitch()+'<div class="card"><p>Einige Haushaltsdetails konnten nicht geladen werden.</p>'+act('budget-edit','Budget verteilen','button full')+'</div>';
+  }
+ }
  return header('Regierung','Deine politischen Entscheidungen.')+budgetSwitch(true)+((world.lastDecision&&world.lastDecision.key!=='income'&&world.lastDecision.key!=='tariff')?recentDecision():'')+section('Politik')+'<div class="list simple-build-list">'+strategyPolicies.map(([k,n,desc,ico])=>linkrow('strategy:'+k,n,desc,strategyLabel(k,strategyValue(s,k)),ico)).join('')+'</div><p class="simple-note">Jede Entscheidung verändert die laufende Simulation. Bevor du sie übernimmst, siehst du eine Prognose ihrer Folgen.</p>';
 }
+// An already installed PWA may still serve the preceding simulation script.
+function remainingShare(plan){
+ return N.budgetRemaining?N.budgetRemaining(plan):Math.max(0,100-N.BUDGET_AREAS.reduce((n,a)=>n+plan[a.id],0));
+}
+function editShare(plan,key,value){
+ if(N.budgetEdit)return N.budgetEdit(plan,key,value);
+ if(!N.BUDGET_AREAS.some(a=>a.id===key)||!Number.isFinite(value))return {...plan};
+ return {...plan,[key]:Math.max(0,Math.min(plan[key]+remainingShare(plan),Math.round(value)))};
+}
 function budgetBar(plan){
- return '<div class="allocation-bar" role="img" aria-label="'+N.BUDGET_AREAS.map(a=>a.name+' '+plan[a.id]+' %').concat('Verfügbar '+N.budgetRemaining(plan)+' %').join(', ')+'">'+N.BUDGET_AREAS.map(a=>plan[a.id]>0?'<i style="width:'+plan[a.id]+'%;background:'+a.color+'"></i>':'').join('')+'</div>';
+ return '<div class="allocation-bar" role="img" aria-label="'+N.BUDGET_AREAS.map(a=>a.name+' '+plan[a.id]+' %').concat('Verfügbar '+remainingShare(plan)+' %').join(', ')+'">'+N.BUDGET_AREAS.map(a=>plan[a.id]>0?'<i style="width:'+plan[a.id]+'%;background:'+a.color+'"></i>':'').join('')+'</div>';
 }
 function budgetAreaStatus(a,s,candidates){
  const b=s.budget,k=a.id;
@@ -263,7 +277,7 @@ function simpleBuildPage(){
  const s=S(),b=s.budget,monthly=N.budgetMonthly(s),d=D(),free=N.budgetFree(s);
  return header('Regierung','Du legst die Prioritäten fest. Die Verwaltung setzt sie um.')+(simpleMode()?budgetSwitch():'')+
  '<div class="card budget-hero"><div class="metric-label">Freies Budget pro Monat</div><div class="metric xl '+(monthly>0?'positive':'')+'">'+compact(monthly)+'</div><p class="small">Nach laufenden Ausgaben und vereinbarten Kreditraten · Hochrechnung</p>'+budgetBar(b.plan)+
- '<div class="budget-free"><span>Noch verfügbares Budget</span><strong>'+N.budgetRemaining(b.plan)+' %</strong></div>'+
+ '<div class="budget-free"><span>Noch verfügbares Budget</span><strong>'+remainingShare(b.plan)+' %</strong></div>'+
  (b.idle>=1?'<div class="small">'+compact(b.idle)+' unverplant in der Staatskasse</div>':'')+
  (free>=1?'<div class="budget-free"><span>Zusätzlich freie Staatskasse</span><strong>'+compact(free)+'</strong></div>':'')+
  act('budget-edit','Budget verteilen','button full')+'</div>'+
@@ -278,7 +292,7 @@ function simpleBuildPage(){
 }
 function budgetDialog(area='',suggested=null){
  const s=S(),b=s.budget,monthly=N.budgetMonthly(s);
- budgetDraft={...b.plan};if(area&&Number.isFinite(suggested))budgetDraft=N.budgetEdit(budgetDraft,area,suggested);
+ budgetDraft={...b.plan};if(area&&Number.isFinite(suggested))budgetDraft=editShare(budgetDraft,area,suggested);
  openDialog('Budget verteilen','<p class="help-text">Senke einen Anteil mit −, um Budget freizugeben. Mit + verteilst du es neu. Unverteiltes Geld bleibt in der Staatskasse.</p>'+
  '<div class="small">Monatlicher Überschuss · '+compact(monthly)+'</div>'+
  '<div class="budget-editor-top" style="position:sticky;top:0;z-index:3"><div class="summary-row"><strong>Noch verfügbares Budget</strong><strong id="budget-left" aria-live="polite"></strong></div><div id="budget-bar"></div><div class="small" id="budget-left-money"></div></div>'+
@@ -287,7 +301,7 @@ function budgetDialog(area='',suggested=null){
  act('budget-preview','Entwicklung prüfen · 6 Monate','button secondary full')+act('budget-save','Budget übernehmen','button full')+act('budget-default','Ausgewogen verteilen','button tertiary full'));
  for(const a of N.BUDGET_AREAS){
   const el=$('#budget-'+a.id);el.value=String(budgetDraft[a.id]);
-  const change=value=>{budgetDraft=N.budgetEdit(budgetDraft,a.id,Math.max(0,Math.min(100,Math.round(value))));refreshBudgetDraft();};
+  const change=value=>{budgetDraft=editShare(budgetDraft,a.id,Math.max(0,Math.min(100,Math.round(value))));refreshBudgetDraft();};
   el.onchange=()=>{if(el.value.trim()!==''&&Number.isFinite(+el.value))change(+el.value);else refreshBudgetDraft();};
   el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}};
   el.onwheel=()=>{if(document.activeElement===el)el.blur();};
@@ -297,7 +311,7 @@ function budgetDialog(area='',suggested=null){
  refreshBudgetDraft();
 }
 function refreshBudgetDraft(){
- const monthly=N.budgetMonthly(S()),left=N.budgetRemaining(budgetDraft);
+ const monthly=N.budgetMonthly(S()),left=remainingShare(budgetDraft);
  $('#budget-left').textContent=left+' %';
  $('#budget-left-money').textContent=left?compact(monthly*left/100)+' pro Monat unverplant':'Zum Erhöhen zuerst einen Anteil senken.';
  for(const a of N.BUDGET_AREAS){
@@ -313,7 +327,7 @@ function refreshBudgetDraft(){
  $('#budget-forecast').innerHTML='';clearTimeout(strategyTimer);
 }
 function budgetPreview(){
- if(!N.budgetValid(budgetDraft))return;
+ if(!N.budgetValid(budgetDraft)){notify('Bitte aktualisiere das Spiel, um unverteiltes Budget zu verwenden.');return;}
  const plan={...budgetDraft},token=dialogRevision;
  $('#budget-forecast').innerHTML='<p class="small">Die Verwaltung simuliert die nächsten 180 Spieltage …</p>';
  clearTimeout(strategyTimer);strategyTimer=setTimeout(()=>{
@@ -579,7 +593,7 @@ function handleAction(a){const [op,...arr]=a.split(':'),k=arr.join(':');const s=
  case 'budget-edit':budgetDialog(arr[0]||'',arr.length>1?+arr[1]:null);break;
  case 'budget-preview':budgetPreview();break;
  case 'budget-default':budgetDraft={...N.DEFAULT_BUDGET};refreshBudgetDraft();break;
- case 'budget-save':if(N.setBudget(world,budgetDraft)){closeDialog();if(simpleMode())go('government','budget');update();notify('Budget übernommen. Die Verwaltung setzt es ab dem nächsten Spieltag um.')}break;
+ case 'budget-save':if(!N.budgetValid(budgetDraft)){notify('Bitte aktualisiere das Spiel, um unverteiltes Budget zu speichern.');break;}if(N.setBudget(world,budgetDraft)){closeDialog();if(simpleMode())go('government','budget');update();notify('Budget übernommen. Die Verwaltung setzt es ab dem nächsten Spieltag um.')}break;
  case 'mode':{const running=world.speed;closeDialog();setMode(k==='detail'?'detail':'simple');world.speed=running;last=performance.now();update(true);window.scrollTo(0,0);notify(simpleMode()?'Einfache Ansicht · Warenhandel automatisch.':'Detailansicht · staatliche Handelsaufträge manuell.');break;}
  
  case 'employment':employmentDialog();break;
