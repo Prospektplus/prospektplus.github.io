@@ -45,20 +45,14 @@ click(old,'strategy:social');old.el('#strategy-range').value='150';click(old,'st
 click(old,'government:budget');assert(old.el('#main').innerHTML.includes('Infrastruktur'));assert(!old.el('#main').innerHTML.includes('simple-build:'));
 const previousBudget=JSON.stringify(old.read().states[0].budget.plan),pre=old.read().states[0].treasury;
 click(old,'budget-edit:energy');
-assert(old.el('#budget-plus-energy').disabled);
-old.el('#budget-energy').value='65';old.run("$('#budget-energy').onchange()");
-assert.equal(old.run('JSON.stringify(budgetDraft)'),previousBudget);
-old.run("$('#budget-minus-infra').onclick()");
-assert.equal(old.el('#budget-left').textContent,'1 %');
-assert(!old.el('#budget-plus-energy').disabled);
-old.run("$('#budget-plus-energy').onclick()");
-assert.equal(old.run('budgetDraft.energy'),21);
-assert.equal(old.run('budgetDraft.infra'),29);
-for(const k of ['infra','society']){old.el('#budget-'+k).value='0';old.run("$('#budget-"+k+"').onchange()");}
-old.el('#budget-energy').value='65';old.run("$('#budget-energy').onchange()");assert.equal(old.run('budgetDraft.energy'),65);assert.equal(old.run('Object.values(budgetDraft).reduce((a,b)=>a+b,0)'),90);
+const infra=old.run('budgetDraft.infra');
+old.el('#budget-energy').value='5000000';old.run("$('#budget-energy').oninput()");
+assert.equal(old.run('budgetDraft.infra'),infra);
+assert(old.el('#budget-left').textContent.includes('⚠'));
+assert(!old.read().states[0].budget.amounts);
 assert.equal(JSON.stringify(old.read().states[0].budget.plan),previousBudget);
 click(old,'budget-preview');old.flush();assert(old.el('#budget-forecast').innerHTML.includes('Prognose in 6 Spielmonaten'));
-click(old,'budget-save');assert.equal(old.read().states[0].budget.plan.energy,65);assert.equal(old.read().states[0].treasury,pre);
+click(old,'budget-save');assert.equal(old.read().states[0].budget.amounts.energy,5000000);assert.equal(old.read().states[0].treasury,pre);
 click(old,'tab:finance');assert(old.el('#main').innerHTML.includes('Einkommensteuer'));assert(!old.el('#main').innerHTML.includes('Mehrwertsteuer'));
 const oldTax=old.read().states[0].policies;click(old,'simple-tax');old.el('#simple-tax-range').value=String(oldTax.taxMid+3);click(old,'simple-tax-save');for(const k of ['taxLow','taxMid','taxHigh'])assert.equal(old.read().states[0].policies[k],oldTax[k]+3);
 click(old,'tab:foreign');assert(old.el('#main').innerHTML.includes('Automatischer Handel'));assert(!old.el('#main').innerHTML.includes('Handelskontor'));assert(!old.el('#main').innerHTML.includes('Importzoll'));assert(old.el('#main').innerHTML.includes('Handelsbilanz'));
@@ -72,10 +66,10 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  const s=w.states[0];s.stock.wood=s.stock.stone=s.reserve.wood=s.reserve.stone=0;s.buildings.water=0;
  const h=harness(w);click(h,'resume');assert.equal(h.read().speed,0);assert(h.el('#main').innerHTML.includes('Budget verteilen'));
  click(h,'budget-edit:infra');
- for(const k of ['energy','society','economy','reserve','repay']){h.el('#budget-'+k).value='0';h.run("$('#budget-"+k+"').onchange()");}
- h.el('#budget-infra').value='100';h.run("$('#budget-infra').onchange()");click(h,'budget-save');
- assert.equal(h.read().states[0].budget.plan.infra,100);
- click(h,'speed:1');frames(h);click(h,'speed:0');
+ for(const k of ['energy','society','economy','reserve','repay']){h.el('#budget-'+k).value='0';h.run("$('#budget-"+k+"').oninput()");}
+ h.el('#budget-infra').value='2000000';h.run("$('#budget-infra').oninput()");click(h,'budget-save');
+ assert.equal(h.read().states[0].budget.amounts.infra,2000000);
+ click(h,'speed:1');frames(h,155);click(h,'speed:0');
  assert(h.read().states[0].projects.some(p=>p.id==='water'&&p.budgetArea==='infra'));
  click(h,'government:budget');assert(h.el('#main').innerHTML.includes('Wasserwerk'));
  assert(!h.el('#main').innerHTML.includes('build-confirm:'));
@@ -156,9 +150,31 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
   click(h,'tab:government');assert(h.el('#main').innerHTML.includes('Noch verfügbares Budget'));
   click(h,'government:policy');assert(h.el('#main').innerHTML.includes('Unternehmenssteuer'));
   click(h,'government:budget');click(h,'budget-edit');
-  h.run("$('#budget-minus-infra').onclick()");assert.equal(h.el('#budget-left').textContent,'1 %');
+  h.run("$('#budget-minus-infra').onclick()");assert(h.el('#budget-left').textContent.includes('G/Mo.'));
   h.run("$('#budget-plus-energy').onclick()");click(h,'budget-save');
-  assert.equal(h.read().states[0].budget.plan.energy,21);
+  assert(h.read().states[0].budget.amounts.energy>=10000);
   console.log('PASS: government navigation and budget with previous helper API.');
  }finally{N.budgetRemaining=remaining;N.budgetEdit=edit;}
+}
+{
+ const w=N.createWorld({seed:25});N.enableBudget(w);
+ const s=w.states[0],p=N.monthlyPlan(s);
+ p.infra+=500000;
+ const cash=s.treasury;
+ assert(N.setMonthly(w,p));assert.equal(N.debt(s),0);assert.equal(cash,s.treasury);
+ const preview=N.projectBudget(w,p,30,true);
+ assert.equal(N.debt(s),0);
+ N.tick(w);assert.equal(N.debt(s),preview.changed.debt);
+ assert(N.debt(s)>400000&&s.budget.flow.drawn>N.debt(s));
+ assert.equal(s.loans.length,1);assert(s.loans[0].rate>0);
+ const oldDebt=N.debt(s),zero=Object.fromEntries(Object.keys(p).map(k=>[k,0]));
+ N.setMonthly(w,zero);N.tick(w);
+ assert.equal(s.budget.flow.drawn,0);assert(N.debt(s)<oldDebt);
+ assert.deepEqual(N.monthlyPlan(s),zero);assert(N.ledger(s).left>0);
+ const copy=JSON.parse(JSON.stringify(w)),a=copy.states[0];
+ N.setMonthly(copy,{...zero,infra:999999999});
+ N.advanceDay(copy);
+ assert(a.budget.shortfall>0);assert(N.creditLimit(copy,a)<=1);
+ assert(a.treasury>=0);assert(N.validate(copy));
+ console.log('PASS: confirmed monthly amounts, true shortfall, forecast, repayment and credit ceiling.');
 }
