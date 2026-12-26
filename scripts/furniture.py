@@ -62,6 +62,8 @@ if __name__ == '__main__':
     path = Path('furniture-flyers.json')
     data = json.loads(path.read_text())
     failures = []
+    successes = 0
+    fallback = 'https://www.kaufda.de/Augsburg/Moemax/p-r134'
     for name,url in [('SEGMÜLLER','https://www.segmueller.de/prospekte/friedberg-prospekte'),('mömax','https://www.moemax.de/c/prospekte')]:
         try:
             with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; ProspektPlus/1.0)'}),timeout=30) as response:
@@ -69,10 +71,18 @@ if __name__ == '__main__':
             if not fresh:
                 raise ValueError('Keine datierten Prospekte gefunden')
             old = {r[3]:r for r in data[name] if not r[2] or datetime.strptime(r[2],'%d.%m.%Y').date() >= datetime.now().date()}
-            data[name] = list((fresh | old).values())
+            old = {k:v for k,v in old.items() if k != fallback}
+            data[name] = list((old | fresh).values())
+            successes += 1
         except Exception as error:
-            print(name,error)
+            print(f'::warning::{name}: {error}; vorhandene Daten bleiben erhalten')
             failures.append(name)
+            if name == 'mömax':
+                rows = [r for r in data.get(name, []) if r[3] != fallback]
+                rows.append(['Aktuelle Prospekte · kaufDA (Ersatzquelle)', '', '', fallback])
+                data[name] = rows
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-    if failures:
+    if not successes and failures:
         raise SystemExit(1)
+    if failures:
+        print('Teilaktualisierung: ' + ', '.join(failures))
