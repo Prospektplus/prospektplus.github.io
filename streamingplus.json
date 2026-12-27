@@ -1,12 +1,6 @@
 {
-  "updated": "2026-12-26T05:33:39.044430+00:00",
+  "updated": "2026-12-27T05:37:12.513220+00:00",
   "films": [
-    {
-      "title": "Die Feuerzangenbowle",
-      "channel": "ZDFneo",
-      "minutes": 96,
-      "url": "https://www.zdf.de/filme/die-feuerzangenbowle-movie-100"
-    },
     {
       "title": "Die Wannseekonferenz",
       "channel": "ZDF",
