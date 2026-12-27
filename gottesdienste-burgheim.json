@@ -1,31 +1,7 @@
 {
-  "updated": "26.12.2026 06:28",
+  "updated": "27.12.2026 06:30",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-2018668@www2.bistum-augsburg.de",
-      "start": "2026-12-26T08:45",
-      "title": "Festgottesdienst mit Kindersegnung",
-      "place": "Mariä Himmelfahrt"
-    },
-    {
-      "id": "dfappointment-2018665@www2.bistum-augsburg.de",
-      "start": "2026-12-26T08:45",
-      "title": "Festgottesdienst zum Patrozinium \"St. Stephanus\" mit Kindersegnung",
-      "place": "St. Stephan"
-    },
-    {
-      "id": "dfappointment-2018785@www2.bistum-augsburg.de",
-      "start": "2026-12-26T10:00",
-      "title": "Festgottesdienst mit Kindersegnung",
-      "place": "St. Cosmas und Damian"
-    },
-    {
-      "id": "dfappointment-2018635@www2.bistum-augsburg.de",
-      "start": "2026-12-26T10:00",
-      "title": "Festgottesdienst mit Kindersegnung",
-      "place": "St. Johannes Baptist"
-    },
     {
       "id": "dfappointment-2018638@www2.bistum-augsburg.de",
       "start": "2026-12-27T08:45",
