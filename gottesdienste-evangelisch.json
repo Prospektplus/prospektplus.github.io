@@ -1,5 +1,5 @@
 {
-  "updated": "26.12.2026 06:29",
+  "updated": "27.12.2026 06:32",
   "live": true,
   "regions": {
     "86368": [
@@ -446,13 +446,6 @@
     ],
     "86316": [
       {
-        "id": "ev-8304635",
-        "start": "2026-12-26T10:00",
-        "title": "Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8304637",
         "start": "2026-12-27T10:00",
         "title": "Sing-Gottesdienst",
@@ -503,13 +496,6 @@
       }
     ],
     "86666": [
-      {
-        "id": "ev-8334215",
-        "start": "2026-12-26T10:30",
-        "title": "Gottesdienst in der St. Georgskapelle in Burgheim",
-        "place": "St. Georgskapelle Burgheim",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8334218",
         "start": "2026-12-31T17:00",
