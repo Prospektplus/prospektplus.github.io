@@ -1,8 +1,12 @@
-/* ProspektPlus – Monatskalender für Veranstaltungen in Burgheim */
+/* ProspektPlus – gemeinsamer Monatskalender für regionale Veranstaltungen */
 (() => {
   "use strict";
-  const SOURCE="https://www.heimat-info.de/gemeinden/burgheim/veranstaltungen";
-  const RAW="https://raw.githubusercontent.com/Prospektplus/prospektplus.github.io/main/burgheim-events.json";
+  const CONFIGS={
+    burgheim:{name:"Burgheim",source:"https://www.heimat-info.de/gemeinden/burgheim/veranstaltungen",sourceName:"Heimat-Info",linkLabel:"Alle Veranstaltungen bei Heimat-Info ↗",file:"burgheim-events.json"},
+    augsburg:{name:"Augsburg",source:"https://www.augsburg.de/veranstaltungen",sourceName:"der Stadt Augsburg",linkLabel:"Alle städtischen Veranstaltungen ↗",file:"augsburg-events.json",more:"https://www.augsburg-city.de/events-kultur/veranstaltungskalender/"}
+  };
+  let config=CONFIGS.burgheim;
+  const rawURL=()=> "https://raw.githubusercontent.com/Prospektplus/prospektplus.github.io/main/"+config.file;
   const zone="Europe/Berlin";
   const monthFormat=new Intl.DateTimeFormat("de-DE",{month:"long",year:"numeric",timeZone:"UTC"});
   const dayFormat=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
@@ -13,14 +17,14 @@
   const move=(d,n)=>new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1,12));
   const text=(tag,value,className)=>{const n=document.createElement(tag);n.textContent=value;if(className)n.className=className;return n};
   const sourceLink=(url,label)=>{const a=text("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
-  const safeURL=s=>{try{const u=new URL(s);return u.protocol==="https:"&&u.hostname==="www.heimat-info.de"&&/^\/veranstaltungen\/[\w-]+\/?$/.test(u.pathname)?u.href:null}catch{return null}};
+  const safeURL=s=>{try{const u=new URL(s);if(u.protocol!=="https:")return null;const allowed=config===CONFIGS.augsburg?(["www.augsburg.de","augsburg.de"].includes(u.hostname)&&/^\/detail-kalender\/[^/]+\/\d+-\d+-\d{8}\/?$/.test(u.pathname)):(u.hostname==="www.heimat-info.de"&&/^\/veranstaltungen\/[\w-]+\/?$/.test(u.pathname));return allowed?u.href:null}catch{return null}};
   let panel,dialog,grid,heading,status,nextButton,trigger,selectedDay,selectedButton,month,items=[],loaded=false,loading=false,updated=null,lastFetch=0,byDate=new Map();
 
   function adopt(data){
-    if(!Array.isArray(data?.events)||!Number.isFinite(Date.parse(data.updated)))throw Error("Ungültige Termindaten");
+    if(!Array.isArray(data?.events)||!Number.isFinite(Date.parse(data.updated))||(data.source&&data.source!==config.source))throw Error("Ungültige Termindaten");
     const rows=data.events.filter(e=>typeof e.title==="string"&&e.title.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&safeURL(e.url));
     if(data.events.length&&!rows.length)throw Error("Keine lesbaren Termindaten");
-    items=rows.sort((a,b)=>a.date.localeCompare(b.date)||String(a.time||"").localeCompare(String(b.time||"")));
+    items=rows.sort((a,b)=>a.date.localeCompare(b.date)||String(a.time||"99:99").localeCompare(String(b.time||"99:99")));
     updated=new Date(data.updated);byDate=new Map();
     for(const e of items){if(!byDate.has(e.date))byDate.set(e.date,[]);byDate.get(e.date).push(e)}
     loaded=true;render();
@@ -32,10 +36,10 @@
   async function refresh(){
     if(loading||loaded&&Date.now()-lastFetch<300000)return;
     loading=true;lastFetch=Date.now();if(!loaded)render();
-    try{adopt(await get("./burgheim-events.json"))}catch{}
+    try{adopt(await get("./"+config.file))}catch{}
     // GitHub Pages may retain an older deployment than the data branch.
     if(!loaded||Date.now()-updated.getTime()>36*3600000){
-      try{const fresh=await get(RAW);if(!loaded||Date.parse(fresh.updated)>updated.getTime())adopt(fresh)}catch{}
+      try{const fresh=await get(rawURL());if(!loaded||Date.parse(fresh.updated)>updated.getTime())adopt(fresh)}catch{}
     }
     loading=false;render();
     if(dialog?.open&&selectedDay)fillDay(selectedDay);
@@ -46,10 +50,10 @@
     const list=dialog.querySelector(".pp-event-list");list.replaceChildren();
     const rows=byDate.get(date)||[];
     if(!loaded){list.append(text("p",loading?"Termine werden geladen …":"Termine sind derzeit nicht verfügbar."));return}
-    if(!rows.length){list.append(text("p","Für diesen Tag sind keine Termine von Heimat-Info veröffentlicht."));return}
+    if(!rows.length){list.append(text("p","Für diesen Tag sind im Kalender "+config.sourceName+" keine Termine veröffentlicht."));return}
     for(const item of rows){
       const a=sourceLink(safeURL(item.url),"");a.className="pp-event-item";
-      const time=text("span",item.time?item.time+" Uhr":"Uhrzeit offen","pp-event-time");
+      const time=text("span",item.time?item.time+(item.endTime?"–"+item.endTime:"")+" Uhr":item.timeNote||"Uhrzeit offen","pp-event-time");
       const title=text("strong",item.title);
       const desc=text("small",[item.place,item.organizer].filter(Boolean).join(" · "));
       const details=document.createElement("span");details.append(title);if(desc.textContent)details.append(desc);
@@ -94,9 +98,9 @@
   function create(b){
     trigger=b;
     const style=document.createElement("style");style.id="pp-burgheim-calendar-style";style.textContent=CSS;document.head.append(style);
-    panel=document.createElement("section");panel.id="pp-burgheim-calendar";panel.hidden=true;panel.setAttribute("aria-label","Veranstaltungskalender Burgheim");
+    panel=document.createElement("section");panel.id="pp-burgheim-calendar";panel.hidden=true;panel.setAttribute("aria-label","Veranstaltungskalender "+config.name);
     panel.innerHTML='<div class="pp-cal-top"><button type="button" class="pp-cal-prev" aria-label="Vorheriger Monat">‹</button><strong class="pp-cal-month" aria-live="polite"></strong><button type="button" class="pp-cal-next" aria-label="Nächster Monat">›</button></div><div class="pp-cal-week" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div><div class="pp-cal-grid" role="group" aria-label="Kalendertage"></div><div class="pp-cal-legend"><span><i class="pp-legend-today"></i> Heute</span><span><i class="pp-legend-dot"></i> Veranstaltung</span></div><p class="pp-cal-status" role="status"></p><button class="pp-cal-upcoming" type="button" hidden></button>';
-    panel.append(sourceLink(SOURCE,"Alle Veranstaltungen bei Heimat-Info ↗"));b.after(panel);
+    panel.append(sourceLink(config.source,config.linkLabel));if(config.more)panel.append(sourceLink(config.more,"Weitere Events bei Augsburg Marketing ↗"));b.after(panel);
     b.setAttribute("aria-controls",panel.id);b.setAttribute("aria-expanded","false");
     grid=panel.querySelector(".pp-cal-grid");heading=panel.querySelector(".pp-cal-month");status=panel.querySelector(".pp-cal-status");nextButton=panel.querySelector(".pp-cal-upcoming");
     panel.querySelector(".pp-cal-prev").onclick=()=>{month=move(month,-1);render()};
@@ -109,8 +113,8 @@
     dialog.addEventListener("close",()=>{const current=selectedDay&&grid.querySelector('[data-date="'+selectedDay+'"]');(current||selectedButton||trigger)?.focus({preventScroll:true})});
     document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!panel.hidden){render();refresh()}});
   }
-  window.ppBurgheimCalendar=b=>{
-    if(!panel)create(b);
+  window.ppEventsCalendar=window.ppBurgheimCalendar=(b,city="burgheim")=>{
+    if(!panel){config=CONFIGS[city]||CONFIGS.burgheim;create(b)}
     if(!panel.hidden){panel.hidden=true;b.setAttribute("aria-expanded","false");b.querySelector("i").textContent="⌄";return}
     panel.hidden=false;b.setAttribute("aria-expanded","true");b.querySelector("i").textContent="⌃";
     month=monthStart(parse(todayKey()));render();refresh();
@@ -144,8 +148,8 @@
     '#pp-burgheim-event-day .pp-event-heading{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}'+
     '#pp-burgheim-event-day h2{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.5px}'+
     '#pp-burgheim-event-day .pp-event-close{flex:none;display:grid;place-items:center;width:38px;min-height:38px;height:38px;padding:0;margin:0;box-shadow:none;border:0;background:#e1e8e1;color:#293d31;border-radius:50%;font-size:26px;line-height:1}'+
-    '#pp-burgheim-event-day .pp-event-item{display:grid;grid-template-columns:auto minmax(0,1fr) 12px;gap:10px;align-items:start;min-height:0;padding:12px 10px;border:1px solid var(--ev-line);border-radius:11px;margin:8px 0;box-shadow:none;color:inherit;text-decoration:none;background:#f6f7f0}'+
-    '#pp-burgheim-event-day .pp-event-time{font-size:12px;font-weight:750;white-space:nowrap;color:var(--ev-muted)}'+
+    '#pp-burgheim-event-day .pp-event-item{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) 12px;gap:10px;align-items:start;min-height:0;padding:12px 10px;border:1px solid var(--ev-line);border-radius:11px;margin:8px 0;box-shadow:none;color:inherit;text-decoration:none;background:#f6f7f0}'+
+    '#pp-burgheim-event-day .pp-event-time{font-size:12px;font-weight:750;white-space:normal;line-height:1.35;color:var(--ev-muted)}'+
     '#pp-burgheim-event-day .pp-event-item strong{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}'+
     '#pp-burgheim-event-day .pp-event-item small{display:block;font-size:12px;line-height:1.4;margin-top:4px;color:var(--ev-muted)}'+
     '#pp-burgheim-event-day .pp-event-arrow{font-size:20px;line-height:1;color:var(--ev-muted)}'+
