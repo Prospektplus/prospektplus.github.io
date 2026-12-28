@@ -1,50 +1,8 @@
 {
-  "updated": "27.12.2026 06:55",
+  "updated": "28.12.2026 07:13",
   "live": true,
   "failed": [],
   "events": [
-    {
-      "id": "dfappointment-2025927@bistum-augsburg-portal.de",
-      "start": "2026-12-27T08:30",
-      "title": "Heilige Messe",
-      "place": "St. Maximilian",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025947@bistum-augsburg-portal.de",
-      "start": "2026-12-27T09:00",
-      "title": "St. Simpert: Heilige Messe",
-      "place": "St. Georg",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025948@bistum-augsburg-portal.de",
-      "start": "2026-12-27T09:30",
-      "title": "Beichtgelegenheit",
-      "place": "St. Georg",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025949@bistum-augsburg-portal.de",
-      "start": "2026-12-27T10:00",
-      "title": "Pfarrgottesdienst",
-      "place": "St. Georg",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025928@bistum-augsburg-portal.de",
-      "start": "2026-12-27T11:00",
-      "title": "Pfarrgottesdienst",
-      "place": "St. Maximilian",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025950@bistum-augsburg-portal.de",
-      "start": "2026-12-27T18:00",
-      "title": "Heilige Messe",
-      "place": "St. Georg",
-      "denomination": "Katholisch"
-    },
     {
       "id": "dfappointment-2025936@bistum-augsburg-portal.de",
       "start": "2026-12-28T18:00",
@@ -321,22 +279,8 @@
   ],
   "sources": {
     "max": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-2025927@bistum-augsburg-portal.de",
-          "start": "2026-12-27T08:30",
-          "title": "Heilige Messe",
-          "place": "St. Maximilian",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2025928@bistum-augsburg-portal.de",
-          "start": "2026-12-27T11:00",
-          "title": "Pfarrgottesdienst",
-          "place": "St. Maximilian",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2025936@bistum-augsburg-portal.de",
           "start": "2026-12-28T18:00",
@@ -459,36 +403,8 @@
       ]
     },
     "georg": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-2025947@bistum-augsburg-portal.de",
-          "start": "2026-12-27T09:00",
-          "title": "St. Simpert: Heilige Messe",
-          "place": "St. Georg",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2025948@bistum-augsburg-portal.de",
-          "start": "2026-12-27T09:30",
-          "title": "Beichtgelegenheit",
-          "place": "St. Georg",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2025949@bistum-augsburg-portal.de",
-          "start": "2026-12-27T10:00",
-          "title": "Pfarrgottesdienst",
-          "place": "St. Georg",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2025950@bistum-augsburg-portal.de",
-          "start": "2026-12-27T18:00",
-          "title": "Heilige Messe",
-          "place": "St. Georg",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2025951@bistum-augsburg-portal.de",
           "start": "2026-12-29T18:00",
@@ -646,7 +562,7 @@
       ]
     },
     "120791": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
         {
           "id": "dfappointment-2023127@www2.bistum-augsburg.de",
@@ -749,15 +665,8 @@
       ]
     },
     "120792": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-2023138@www2.bistum-augsburg.de",
-          "start": "2026-12-27T11:00",
-          "title": "Heilige Messe",
-          "place": "St. Thomas Morus",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2023139@www2.bistum-augsburg.de",
           "start": "2026-12-31T17:00",
@@ -796,22 +705,8 @@
       ]
     },
     "13672": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-2000680@www2.bistum-augsburg.de",
-          "start": "2026-12-27T08:50",
-          "title": "Rosenkranz",
-          "place": "St. Elisabeth",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2000681@www2.bistum-augsburg.de",
-          "start": "2026-12-27T09:30",
-          "title": "Hl. Messe für die lebenden und verstorbenen Angehörigen der Pfarrei und mit Familiensegnung",
-          "place": "St. Elisabeth",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2000682@www2.bistum-augsburg.de",
           "start": "2026-12-28T14:30",
@@ -1410,15 +1305,8 @@
       ]
     },
     "13673": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-1995608@www2.bistum-augsburg.de",
-          "start": "2026-12-27T10:30",
-          "title": "Pfarrgottesdienst",
-          "place": "Zum Hlgst. Erlöser",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-1995610@www2.bistum-augsburg.de",
           "start": "2026-12-28T17:00",
@@ -1702,15 +1590,8 @@
       ]
     },
     "13681": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-1997702@www2.bistum-augsburg.de",
-          "start": "2026-12-27T10:30",
-          "title": "Heilige Messe mit Johanneswein- und Familiensegnung",
-          "place": "St. Konrad",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-1997703@www2.bistum-augsburg.de",
           "start": "2026-12-29T18:00",
@@ -1847,29 +1728,8 @@
       ]
     },
     "13690": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-1993252@www2.bistum-augsburg.de",
-          "start": "2026-12-27T08:00",
-          "title": "Pfarrgottesdienst mit Monatsprozession der Bruderschaft",
-          "place": "St. Pankratius",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-1993253@www2.bistum-augsburg.de",
-          "start": "2026-12-27T09:30",
-          "title": "Heilige Messe",
-          "place": "St. Pankratius",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-1993320@www2.bistum-augsburg.de",
-          "start": "2026-12-27T17:00",
-          "title": "Rosenkranz",
-          "place": "St. Pankratius",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-1993254@www2.bistum-augsburg.de",
           "start": "2026-12-29T08:30",
@@ -2146,29 +2006,8 @@
       ]
     },
     "13698": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-1993318@www2.bistum-augsburg.de",
-          "start": "2026-12-27T09:55",
-          "title": "Rosenkranz",
-          "place": "Unsere Liebe Frau",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-1993319@www2.bistum-augsburg.de",
-          "start": "2026-12-27T10:00",
-          "title": "Beichtgelegenheit",
-          "place": "Unsere Liebe Frau",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-1993370@www2.bistum-augsburg.de",
-          "start": "2026-12-27T10:30",
-          "title": "Heilige Messe",
-          "place": "Unsere Liebe Frau",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-1993371@www2.bistum-augsburg.de",
           "start": "2026-12-29T16:25",
@@ -2326,29 +2165,8 @@
       ]
     },
     "13707": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-2020848@www2.bistum-augsburg.de",
-          "start": "2026-12-27T09:00",
-          "title": "Klinikgottesdienst",
-          "place": "St. Georg und Michael",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2020849@www2.bistum-augsburg.de",
-          "start": "2026-12-27T09:00",
-          "title": "Eucharistiefeier",
-          "place": "St. Georg und Michael",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2020809@www2.bistum-augsburg.de",
-          "start": "2026-12-27T11:00",
-          "title": "Eucharistiefeier",
-          "place": "St. Georg und Michael",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2020851@www2.bistum-augsburg.de",
           "start": "2026-12-28T16:00",
@@ -2653,29 +2471,8 @@
       ]
     },
     "13953": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-2039743@www2.bistum-augsburg.de",
-          "start": "2026-12-27T10:00",
-          "title": "Pfarrmesse für die Lebenden und Verstorbene der Pfarrei; Familiensegnung, Segnung des Johanniswein",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2039744@www2.bistum-augsburg.de",
-          "start": "2026-12-27T11:30",
-          "title": "Hl. Messe",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2039745@www2.bistum-augsburg.de",
-          "start": "2026-12-27T18:30",
-          "title": "Hl. Messe",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2039707@www2.bistum-augsburg.de",
           "start": "2026-12-29T18:00",
@@ -3064,15 +2861,8 @@
       ]
     },
     "14663": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-2023177@www2.bistum-augsburg.de",
-          "start": "2026-12-27T09:30",
-          "title": "Heilige Messe  -  9:00 Uhr Rosenkranz",
-          "place": "Mariä Himmelfahrt",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2023178@www2.bistum-augsburg.de",
           "start": "2027-01-01T18:00",
@@ -3139,22 +2929,8 @@
       ]
     },
     "13978": {
-      "updated": "27.12.2026 06:55",
+      "updated": "28.12.2026 07:13",
       "events": [
-        {
-          "id": "dfappointment-1994556@www2.bistum-augsburg.de",
-          "start": "2026-12-27T08:30",
-          "title": "Pfarrgottesdienst",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-1994557@www2.bistum-augsburg.de",
-          "start": "2026-12-27T10:15",
-          "title": "Hl. Messe",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-1994558@www2.bistum-augsburg.de",
           "start": "2026-12-28T19:00",
