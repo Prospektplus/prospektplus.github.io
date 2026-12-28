@@ -1,5 +1,5 @@
 {
-  "updated": "28.12.2026 07:13",
+  "updated": "28.12.2026 11:40",
   "live": true,
   "failed": [],
   "events": [
@@ -279,7 +279,7 @@
   ],
   "sources": {
     "13672": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-2000682@www2.bistum-augsburg.de",
@@ -879,7 +879,7 @@
       ]
     },
     "13673": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-1995610@www2.bistum-augsburg.de",
@@ -1164,7 +1164,7 @@
       ]
     },
     "13681": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-1997703@www2.bistum-augsburg.de",
@@ -1302,7 +1302,7 @@
       ]
     },
     "13690": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-1993254@www2.bistum-augsburg.de",
@@ -1580,7 +1580,7 @@
       ]
     },
     "13698": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-1993371@www2.bistum-augsburg.de",
@@ -1739,7 +1739,7 @@
       ]
     },
     "13707": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-2020851@www2.bistum-augsburg.de",
@@ -2045,7 +2045,7 @@
       ]
     },
     "13953": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-2039707@www2.bistum-augsburg.de",
@@ -2435,7 +2435,7 @@
       ]
     },
     "13978": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-1994558@www2.bistum-augsburg.de",
@@ -2874,7 +2874,7 @@
       ]
     },
     "14663": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-2023178@www2.bistum-augsburg.de",
@@ -2942,7 +2942,7 @@
       ]
     },
     "120791": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-2023127@www2.bistum-augsburg.de",
@@ -3045,7 +3045,7 @@
       ]
     },
     "120792": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-2023139@www2.bistum-augsburg.de",
@@ -3085,7 +3085,7 @@
       ]
     },
     "max": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-2025936@bistum-augsburg-portal.de",
@@ -3209,7 +3209,7 @@
       ]
     },
     "georg": {
-      "updated": "28.12.2026 07:13",
+      "updated": "28.12.2026 11:40",
       "events": [
         {
           "id": "dfappointment-2025951@bistum-augsburg-portal.de",
@@ -3369,38 +3369,38 @@
     }
   },
   "regionKeys": {
+    "86368": [
+      "13978"
+    ],
     "86153": [
+      "max",
+      "georg"
+    ],
+    "86152-jakobervorstadt": [
       "max",
       "georg"
     ],
     "86156": [
       "13681"
     ],
+    "86199": [
+      "13707",
+      "13673"
+    ],
     "86165": [
       "13672",
       "13690",
       "13698"
     ],
-    "86199": [
-      "13707",
-      "13673"
-    ],
-    "86316": [
-      "13953"
-    ],
     "86356": [
       "14663"
-    ],
-    "86368": [
-      "13978"
-    ],
-    "86152-jakobervorstadt": [
-      "max",
-      "georg"
     ],
     "86356-neusaess": [
       "120791",
       "120792"
+    ],
+    "86316": [
+      "13953"
     ]
   }
 }
