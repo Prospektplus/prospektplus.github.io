@@ -6,7 +6,6 @@
     augsburg:{name:"Augsburg",source:"https://www.augsburg.de/veranstaltungen",sourceName:"der Stadt Augsburg",linkLabel:"Alle städtischen Veranstaltungen ↗",file:"augsburg-events.json",more:"https://www.augsburg-city.de/events-kultur/veranstaltungskalender/"}
   };
   let config=CONFIGS.burgheim;
-  const rawURL=()=> "https://raw.githubusercontent.com/Prospektplus/prospektplus.github.io/main/"+config.file;
   const zone="Europe/Berlin";
   const monthFormat=new Intl.DateTimeFormat("de-DE",{month:"long",year:"numeric",timeZone:"UTC"});
   const dayFormat=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
@@ -37,10 +36,6 @@
     if(loading||loaded&&Date.now()-lastFetch<300000)return;
     loading=true;lastFetch=Date.now();if(!loaded)render();
     try{adopt(await get("./"+config.file))}catch{}
-    // GitHub Pages may retain an older deployment than the data branch.
-    if(!loaded||Date.now()-updated.getTime()>36*3600000){
-      try{const fresh=await get(rawURL());if(!loaded||Date.parse(fresh.updated)>updated.getTime())adopt(fresh)}catch{}
-    }
     loading=false;render();
     if(dialog?.open&&selectedDay)fillDay(selectedDay);
   }
