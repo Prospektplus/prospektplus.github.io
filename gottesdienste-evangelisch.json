@@ -1,7 +1,44 @@
 {
-  "updated": "28.12.2026 06:50",
+  "updated": "28.12.2026 11:40",
   "live": true,
   "regions": {
+    "86368": [
+      {
+        "id": "ev-8363243",
+        "start": "2026-12-31T17:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363245",
+        "start": "2027-01-03T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363254",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363255",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363258",
+        "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      }
+    ],
     "86150": [
       {
         "id": "ev-8256600",
@@ -66,6 +103,66 @@
         "start": "2027-01-17T11:00",
         "title": "Gottesdienst",
         "place": "Heilig Kreuz Kirche",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86152-jakobervorstadt": [
+      {
+        "id": "ev-8254334",
+        "start": "2027-01-06T18:00",
+        "title": "Gottesdienst",
+        "place": "Evang. Kirche St. Jakob",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86199": [
+      {
+        "id": "ev-7983748",
+        "start": "2026-12-31T17:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983336",
+        "start": "2027-01-03T10:00",
+        "title": "Gottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7983784",
+        "start": "2027-01-06T18:00",
+        "title": "Andacht",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265349",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265371",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265589",
+        "start": "2027-01-17T17:00",
+        "title": "Kindergottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265361",
+        "start": "2027-01-24T18:00",
+        "title": "Abendgottesdienst",
+        "place": "Dreifaltigkeitskirche",
         "denomination": "Evangelisch"
       }
     ],
@@ -143,139 +240,7 @@
         "denomination": "Evangelisch"
       }
     ],
-    "86199": [
-      {
-        "id": "ev-7983748",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983336",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-7983784",
-        "start": "2027-01-06T18:00",
-        "title": "Andacht",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8265349",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8265371",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8265589",
-        "start": "2027-01-17T17:00",
-        "title": "Kindergottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8265361",
-        "start": "2027-01-24T18:00",
-        "title": "Abendgottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86316": [
-      {
-        "id": "ev-8304640",
-        "start": "2026-12-31T15:30",
-        "title": "Jugendgottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304642",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304644",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304646",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304649",
-        "start": "2027-01-24T10:00",
-        "title": "Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8304651",
-        "start": "2027-01-24T18:00",
-        "title": "Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86356": [
-      {
-        "id": "ev-8310180",
-        "start": "2026-12-31T17:00",
-        "title": "Jahresschlussgottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341568",
-        "start": "2027-01-06T10:00",
-        "title": "Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341641",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8341645",
-        "start": "2027-01-17T10:00",
-        "title": "Kindergottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8228692",
-        "start": "2027-01-24T10:00",
-        "title": "Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86368": [
+    "86462": [
       {
         "id": "ev-8363243",
         "start": "2026-12-31T17:00",
@@ -349,86 +314,40 @@
         "denomination": "Evangelisch"
       }
     ],
-    "86462": [
+    "86356": [
       {
-        "id": "ev-8363243",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363245",
-        "start": "2027-01-03T10:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363254",
-        "start": "2027-01-10T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363255",
-        "start": "2027-01-17T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
-        "id": "ev-8363258",
-        "start": "2027-01-24T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86666": [
-      {
-        "id": "ev-8334218",
+        "id": "ev-8310180",
         "start": "2026-12-31T17:00",
         "title": "Jahresschlussgottesdienst",
-        "place": "St. Michaelskirche Rain",
+        "place": "Philippuskirche",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8334221",
-        "start": "2027-01-03T09:00",
+        "id": "ev-8341568",
+        "start": "2027-01-06T10:00",
         "title": "Gottesdienst",
-        "place": "St. Michaelskirche Rain",
+        "place": "Philippuskirche",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8334223",
-        "start": "2027-01-10T10:30",
+        "id": "ev-8341641",
+        "start": "2027-01-10T10:00",
         "title": "Gottesdienst mit Abendmahl",
-        "place": "St. Michaelskirche Rain",
+        "place": "Philippuskirche",
         "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8334225",
-        "start": "2027-01-20T19:00",
-        "title": "Ökumenischer Gottesdienst",
-        "place": "St. Michaelskirche Rain",
-        "denomination": "Ökumenisch"
+        "id": "ev-8341645",
+        "start": "2027-01-17T10:00",
+        "title": "Kindergottesdienst",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
       },
       {
-        "id": "ev-8334226",
-        "start": "2027-01-24T10:30",
+        "id": "ev-8228692",
+        "start": "2027-01-24T10:00",
         "title": "Gottesdienst",
-        "place": "St. Michaelskirche Rain",
-        "denomination": "Evangelisch"
-      }
-    ],
-    "86152-jakobervorstadt": [
-      {
-        "id": "ev-8254334",
-        "start": "2027-01-06T18:00",
-        "title": "Gottesdienst",
-        "place": "Evang. Kirche St. Jakob",
+        "place": "Philippuskirche",
         "denomination": "Evangelisch"
       }
     ],
@@ -466,6 +385,87 @@
         "start": "2027-01-24T10:00",
         "title": "Gottesdienst",
         "place": "Emmauskirche",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86316": [
+      {
+        "id": "ev-8304640",
+        "start": "2026-12-31T15:30",
+        "title": "Jugendgottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304642",
+        "start": "2027-01-03T10:00",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304644",
+        "start": "2027-01-10T10:00",
+        "title": "Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304646",
+        "start": "2027-01-17T10:00",
+        "title": "Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304649",
+        "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304651",
+        "start": "2027-01-24T18:00",
+        "title": "Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
+      }
+    ],
+    "86666": [
+      {
+        "id": "ev-8334218",
+        "start": "2026-12-31T17:00",
+        "title": "Jahresschlussgottesdienst",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8334221",
+        "start": "2027-01-03T09:00",
+        "title": "Gottesdienst",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8334223",
+        "start": "2027-01-10T10:30",
+        "title": "Gottesdienst mit Abendmahl",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8334225",
+        "start": "2027-01-20T19:00",
+        "title": "Ökumenischer Gottesdienst",
+        "place": "St. Michaelskirche Rain",
+        "denomination": "Ökumenisch"
+      },
+      {
+        "id": "ev-8334226",
+        "start": "2027-01-24T10:30",
+        "title": "Gottesdienst",
+        "place": "St. Michaelskirche Rain",
         "denomination": "Evangelisch"
       }
     ]
