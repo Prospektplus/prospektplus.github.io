@@ -1,3 +1,4 @@
+from service_titles import minimize_titles
 import re,json,io
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
@@ -52,6 +53,6 @@ for day,(_,items) in sorted(days.items()):
 if not events: raise ValueError("No future services")
 p=Path("gottesdienste-moritz.json")
 tmp=p.with_suffix(".tmp")
-tmp.write_text(json.dumps(dict(updated=now.strftime("%d.%m.%Y %H:%M"),live=True,events=events),ensure_ascii=False,indent=2),encoding="utf-8")
+tmp.write_text(json.dumps(minimize_titles(dict(updated=now.strftime("%d.%m.%Y %H:%M"),live=True,events=events)),ensure_ascii=False,indent=2),encoding="utf-8")
 tmp.replace(p)
 print("Imported",len(events))

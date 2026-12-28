@@ -1,3 +1,4 @@
+from service_titles import minimize_titles
 import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -32,6 +33,6 @@ if not events:
     raise RuntimeError("No matching future events; preserving previous data")
 path = Path("gottesdienste-burgheim.json")
 tmp = path.with_suffix(".tmp")
-tmp.write_text(json.dumps(dict(updated=now.strftime("%d.%m.%Y %H:%M"),live=True,events=sorted(events.values(),key=lambda e:(e["start"],e["place"]))),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+tmp.write_text(json.dumps(minimize_titles(dict(updated=now.strftime("%d.%m.%Y %H:%M"),live=True,events=sorted(events.values(),key=lambda e:(e["start"],e["place"])))),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 tmp.replace(path)
 print("Successfully imported",len(events),"events")

@@ -1,3 +1,4 @@
+from service_titles import minimize_titles
 import json,re
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -48,5 +49,5 @@ for key,events in regions.items():
     print(key,len(regions[key]))
 p=Path("gottesdienste-evangelisch.json")
 tmp=p.with_suffix(".tmp")
-tmp.write_text(json.dumps(dict(updated=now.strftime("%d.%m.%Y %H:%M"),live=True,regions=regions),ensure_ascii=False,indent=2),encoding="utf-8")
+tmp.write_text(json.dumps(minimize_titles(dict(updated=now.strftime("%d.%m.%Y %H:%M"),live=True,regions=regions)),ensure_ascii=False,indent=2),encoding="utf-8")
 tmp.replace(p)

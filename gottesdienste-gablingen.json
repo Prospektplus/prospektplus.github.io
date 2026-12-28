@@ -23,7 +23,7 @@
     {
       "id": "dfappointment-1995010@www2.bistum-augsburg.de",
       "start": "2027-01-01T10:00",
-      "title": "Hochfest der Gottesmutter Maria",
+      "title": "Festgottesdienst",
       "place": "St. Martin Gablingen"
     },
     {
@@ -41,25 +41,25 @@
     {
       "id": "dfappointment-2005524@www2.bistum-augsburg.de",
       "start": "2027-01-05T19:00",
-      "title": "Festgottesdienst mit Dreikönigsweihe",
+      "title": "Festgottesdienst",
       "place": "St. Martin Gablingen"
     },
     {
       "id": "dfappointment-2005525@www2.bistum-augsburg.de",
       "start": "2027-01-08T08:00",
-      "title": "Laudes mit Heiliger Messe",
+      "title": "Heilige Messe",
       "place": "St. Martin Gablingen"
     },
     {
       "id": "dfappointment-2005526@www2.bistum-augsburg.de",
       "start": "2027-01-08T19:00",
-      "title": "Bibelteilen im Pfarrheim Gablingen/Obergemach",
+      "title": "Kirchlicher Termin",
       "place": "St. Martin Gablingen"
     },
     {
       "id": "dfappointment-2005527@www2.bistum-augsburg.de",
       "start": "2027-01-10T08:30",
-      "title": "Pfarrgottesdienst (für die Lebenden und Verstorbenen der Pfarrei), anschließend Konvent der Marianischen Männerkongregation",
+      "title": "Pfarrgottesdienst",
       "place": "St. Martin Gablingen"
     },
     {
@@ -77,7 +77,7 @@
     {
       "id": "dfappointment-2005532@www2.bistum-augsburg.de",
       "start": "2027-01-15T08:00",
-      "title": "Laudes mit Heiliger Messe anschließend Frauen- und Seniorenfrühstück",
+      "title": "Heilige Messe",
       "place": "St. Martin Gablingen"
     },
     {
@@ -125,7 +125,7 @@
     {
       "id": "dfappointment-2031592@www2.bistum-augsburg.de",
       "start": "2027-01-29T08:00",
-      "title": "Laudes mit Heiliger Messe",
+      "title": "Heilige Messe",
       "place": "St. Martin Gablingen"
     }
   ]

@@ -1,3 +1,4 @@
+from service_titles import minimize_titles
 import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -65,5 +66,5 @@ def regional(keys):
 out=regional(regions["86153"])
 out.update(sources=saved,regionKeys=regions,failed=failed)
 tmp=path.with_suffix(".tmp")
-tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+tmp.write_text(json.dumps(minimize_titles(out),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 tmp.replace(path)
