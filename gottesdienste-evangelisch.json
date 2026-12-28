@@ -1,15 +1,8 @@
 {
-  "updated": "27.12.2026 06:32",
+  "updated": "28.12.2026 06:50",
   "live": true,
   "regions": {
     "86368": [
-      {
-        "id": "ev-8363242",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8363243",
         "start": "2026-12-31T17:00",
@@ -48,13 +41,6 @@
     ],
     "86150": [
       {
-        "id": "ev-8067217",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "St. Anna Kirche",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8256600",
         "start": "2027-01-01T11:00",
         "title": "Gottesdienst",
@@ -91,13 +77,6 @@
       }
     ],
     "86153": [
-      {
-        "id": "ev-7878477",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "Heilig Kreuz Kirche",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-7878479",
         "start": "2026-12-31T17:00",
@@ -137,13 +116,6 @@
       }
     ],
     "86199": [
-      {
-        "id": "ev-7983743",
-        "start": "2026-12-27T10:00",
-        "title": "Liedergottesdienst",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-7983748",
         "start": "2026-12-31T17:00",
@@ -233,13 +205,6 @@
     ],
     "86167": [
       {
-        "id": "ev-8071560",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "St. Petrus",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8071561",
         "start": "2026-12-31T17:30",
         "title": "Silvestergottesdienst mit Einzel-, Paar- und Familiensegen",
@@ -276,13 +241,6 @@
       }
     ],
     "86462": [
-      {
-        "id": "ev-8363242",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8363243",
         "start": "2026-12-31T17:00",
@@ -321,13 +279,6 @@
     ],
     "86456": [
       {
-        "id": "ev-8363242",
-        "start": "2026-12-27T10:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8363243",
         "start": "2026-12-31T17:00",
         "title": "Gottesdienst",
@@ -364,13 +315,6 @@
       }
     ],
     "86356": [
-      {
-        "id": "ev-8310181",
-        "start": "2026-12-27T19:00",
-        "title": "Weihnachtslieder-Sing-Gottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8310180",
         "start": "2026-12-31T17:00",
@@ -445,13 +389,6 @@
       }
     ],
     "86316": [
-      {
-        "id": "ev-8304637",
-        "start": "2026-12-27T10:00",
-        "title": "Sing-Gottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8304640",
         "start": "2026-12-31T15:30",
