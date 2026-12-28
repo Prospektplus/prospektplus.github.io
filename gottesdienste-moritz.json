@@ -1,5 +1,5 @@
 {
-  "updated": "28.12.2026 06:56",
+  "updated": "28.12.2026 11:40",
   "live": true,
   "events": [
     {
@@ -68,6 +68,111 @@
     {
       "id": "moritz-2027-01-03T18:00",
       "start": "2027-01-03T18:00",
+      "title": "Abendmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-04T12:15",
+      "start": "2027-01-04T12:15",
+      "title": "Mittagsmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-05T12:15",
+      "start": "2027-01-05T12:15",
+      "title": "Mittagsmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-05T18:00",
+      "start": "2027-01-05T18:00",
+      "title": "Abendmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-06T10:00",
+      "start": "2027-01-06T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-06T18:00",
+      "start": "2027-01-06T18:00",
+      "title": "Festgottesdienst",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-07T12:15",
+      "start": "2027-01-07T12:15",
+      "title": "Mittagsmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-07T18:00",
+      "start": "2027-01-07T18:00",
+      "title": "Abendmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-07T18:30",
+      "start": "2027-01-07T18:30",
+      "title": "Anbetung",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-07T19:00",
+      "start": "2027-01-07T19:00",
+      "title": "Gottesdienst",
+      "place": "St. Anna",
+      "denomination": "Ökumenisch"
+    },
+    {
+      "id": "moritz-2027-01-08T10:00",
+      "start": "2027-01-08T10:00",
+      "title": "Wort-Gottes-Feier",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-08T12:15",
+      "start": "2027-01-08T12:15",
+      "title": "Mittagsmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-08T18:00",
+      "start": "2027-01-08T18:00",
+      "title": "Abendmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-09T18:00",
+      "start": "2027-01-09T18:00",
+      "title": "Abendmesse",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-10T10:00",
+      "start": "2027-01-10T10:00",
+      "title": "Pfarrgottesdienst",
+      "place": "St. Moritz",
+      "denomination": "Katholisch"
+    },
+    {
+      "id": "moritz-2027-01-10T18:00",
+      "start": "2027-01-10T18:00",
       "title": "Abendmesse",
       "place": "St. Moritz",
       "denomination": "Katholisch"
