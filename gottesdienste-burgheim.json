@@ -1,31 +1,7 @@
 {
-  "updated": "27.12.2026 06:30",
+  "updated": "28.12.2026 06:47",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-2018638@www2.bistum-augsburg.de",
-      "start": "2026-12-27T08:45",
-      "title": "Pfarrgottesdienst",
-      "place": "St. Georg"
-    },
-    {
-      "id": "dfappointment-2018636@www2.bistum-augsburg.de",
-      "start": "2026-12-27T08:45",
-      "title": "Pfarrgottesdienst",
-      "place": "St. Johannes Baptist"
-    },
-    {
-      "id": "dfappointment-2018807@www2.bistum-augsburg.de",
-      "start": "2026-12-27T10:00",
-      "title": "Pfarrgottesdienst",
-      "place": "St. Cosmas und Damian"
-    },
-    {
-      "id": "dfappointment-2018629@www2.bistum-augsburg.de",
-      "start": "2026-12-27T10:00",
-      "title": "Festgottesdienst zum Patrozinium \"St. Johannes der Evangelist\" in Eschling mit Segnung und Austeilung des Johannisweins",
-      "place": "St. Ottilia"
-    },
     {
       "id": "dfappointment-2018639@www2.bistum-augsburg.de",
       "start": "2026-12-29T18:30",
