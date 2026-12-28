@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T15:50:19+01:00",
+  "updated": "2026-12-28T07:44:33+01:00",
   "source": "https://www.augsburg.de/veranstaltungen",
   "events": [
     {
@@ -454,32 +454,21 @@
     },
     {
       "date": "2026-12-26",
-      "title": "Sonderausstellung „Ermordet in Grafeneck, Hartheim und Pirna-Sonnenstein. Die Opfer der ‚Aktion T4‘ aus Bayern“",
-      "url": "https://www.augsburg.de/detail-kalender/erinnerungskultur/10451-10451-20261226?cHash=a2be15bae0e7e0323b5cc70eb0bb987a",
-      "place": "Halle 116 Karl-Nolan-Straße 2 86157 Augsburg",
-      "organizer": "",
-      "time": "11:00",
-      "endTime": "16:00"
-    },
-    {
-      "date": "2026-12-26",
       "title": "Advent im Botanischen Garten",
       "url": "https://www.augsburg.de/detail-kalender/botanischer-garten/10021-10021-20261226?cHash=d2df15086fabb54097286444e0890298",
-      "place": "Dr.-Ziegenspeck-Weg 10 86161 Augsburg",
-      "organizer": "Bot. Garten Augsburg",
+      "place": "",
+      "organizer": "Botanischer Garten",
       "time": "",
-      "endTime": "",
-      "timeNote": "Zeiten siehe Quelle"
+      "endTime": ""
     },
     {
       "date": "2026-12-26",
       "title": "Traditionelle Orientalische Krippe",
       "url": "https://www.augsburg.de/detail-kalender/botanischer-garten/10020-10020-20261226?cHash=cb56d2f47433e0a571bd6c07187a0064",
-      "place": "Pflanzenwelt unter Glas Dr.-Ziegenspeck-Weg 10 86161 Augsburg",
-      "organizer": "Bot. Garten Augsburg",
+      "place": "",
+      "organizer": "Botanischer Garten",
       "time": "",
-      "endTime": "",
-      "timeNote": "Zeiten siehe Quelle"
+      "endTime": ""
     },
     {
       "date": "2026-12-27",
