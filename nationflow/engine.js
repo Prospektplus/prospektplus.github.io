@@ -239,7 +239,7 @@ function resizeWeakBusinesses(w,s,d){
    }
  }
 }
-function creditLimit(w,s){const monthly=Math.max(0,s.lastFinance.income||s.stats.wageBill*.16);return Math.max(0,round(Math.min((monthly*8+s.pop*180)*DIFFICULTY[w.difficulty].credit,120000000)-debt(s)-s.arrears))}
+function creditLimit(w,s){const monthly=Math.max(0,s.lastFinance.income||s.stats.wageBill*.16);return Math.max(0,Math.floor(Math.min((monthly*8+s.pop*180)*DIFFICULTY[w.difficulty].credit,120000000)-debt(s)-s.arrears))}
 function debt(s){return sum(s.loans.map(l=>l.principal))}
 function loanRate(w,s){return clamp((.04+debt(s)/Math.max(1,s.stats.gdp*12||s.pop*1000)*.10+(s.crisis?.035:0))*DIFFICULTY[w.difficulty].interest,.025,.18)}
 function borrow(w,s,amount,term=24){amount=Math.floor(Number(amount));term=Number(term);if(![12,24,60].includes(term)||!Number.isFinite(amount)||amount<10000||amount>creditLimit(w,s))return 'Kreditbetrag liegt außerhalb des verfügbaren Rahmens.';
@@ -247,7 +247,7 @@ function borrow(w,s,amount,term=24){amount=Math.floor(Number(amount));term=Numbe
 function repay(s,amount){amount=Math.floor(Number(amount));if(amount>s.treasury||amount>debt(s)+1)return 'Betrag nicht verfügbar.';amount=Math.min(amount,debt(s));if(!(amount>0))return 'Kein Betrag verfügbar.';s.treasury-=amount;for(const l of s.loans){const a=Math.min(l.principal,amount);l.principal-=a;amount-=a;if(amount<=0)break}s.loans=s.loans.filter(l=>l.principal>.01);return null}
 function deposit(s,amount){amount=Math.floor(Number(amount));if(!Number.isFinite(amount)||!amount||amount>s.treasury||-amount>s.deposit)return 'Betrag nicht verfügbar.';s.treasury-=amount;s.deposit+=amount;return null}
 function setPolicy(s,key,value){const p=POLICIES[key];value=Number(value);if(!p||!Number.isFinite(value))return false;s.policies[key]=clamp(Math.round(value/p.step)*p.step,p.min,p.max);return true}
-function setOrder(s,g,key,value){if(!G[g]||!['buy','sell'].includes(key)||!Number.isFinite(Number(value)))return false;s.orders[g][key]=clamp(Math.round(Number(value)),0,1000000);if(s.orders[g].sell&&s.orders[g].buy>=s.orders[g].sell){if(key==='buy')s.orders[g].sell=s.orders[g].buy+1;else s.orders[g].buy=Math.max(0,s.orders[g].sell-1)}return true}
+function setOrder(s,g,key,value){if(!G[g]||!['buy','sell'].includes(key)||!Number.isFinite(Number(value)))return false;s.orders[g][key]=clamp(Math.round(Number(value)),0,1000000);if(s.orders[g].sell&&s.orders[g].buy>=s.orders[g].sell){if(key==='buy'){s.orders[g].buy=Math.min(s.orders[g].buy,999999);s.orders[g].sell=s.orders[g].buy+1;}else s.orders[g].buy=Math.max(0,s.orders[g].sell-1)}return true}
 function projectDef(id){if(P[id])return P[id];if(id.startsWith('firm:')&&G[id.slice(5)]){const g=G[id.slice(5)];return {id,name:'Staatsbetrieb · '+g.name,section:g.site==='industry'?'economy':'farm',cost:230000+g.jobs*2600,months:3,capacity:g.output,upkeep:g.jobs*200,jobs:g.jobs,site:g.site,kind:'firm',good:g.id,label:g.name}}return null}
 // Construction contracts are prepaid. The material budget covers the highest
 // possible market price; actual unused gold is automatically returned.
@@ -458,7 +458,7 @@ function market(w,ctx,newMonth){
  const seller=a.c.s,epsilon=construction?1e-6:.01;if(buyer.id===seller.id||Boolean(buyer.relations[seller.id]?.agreement)!==preferred||tradeBlocked(buyer,seller)||a.qty<epsilon||b.qty<epsilon)continue;
  const taxable=!b.public&&!buyer.relations[seller.id]?.agreement;
  const tax=taxable?buyer.policies.tariff/100:0;
- const unit=price*(1+tax),availableMoney=construction?sum(buyer.projects.map(p=>p.materialBudget||0)):b.public?buyer.treasury:buyer.privateCash;
+ const unit=price*(1+tax),availableMoney=construction?sum(buyer.projects.map(p=>p.materialBudget||0)):b.public?(w.autoProcurement===true&&buyer.id===0&&buyer.budget?budgetFree(buyer):buyer.treasury):buyer.privateCash;
  let sold=Math.min(a.qty,b.qty,availableMoney/unit,a.c.port,b.c.port,construction?Math.min(a.c.constructionPort,b.c.constructionPort):Infinity);
  if(sold<epsilon)continue;
  if(construction){sold=deliverMaterial(buyer,g.id,sold,price);if(sold<=1e-8)continue;a.c.constructionPort-=sold;b.c.constructionPort-=sold;}
@@ -675,28 +675,42 @@ function monthlyPlan(s){
 function ledger(s,plan=monthlyPlan(s)){
  const f=s.lastFinance,interest=f.rows.find(r=>r.name==='Anlagezinsen')?.value||0;
  const assigned=sum(budgetKeys.map(k=>plan[k]));
- return {income:f.income,expense:f.expense,interest,assigned,left:f.income-interest-f.expense-assigned};
+ return {income:f.income,expense:f.expense,interest,assigned,investment:sum(investKeys.map(k=>plan[k])),left:f.income-interest-f.expense-assigned};
 }
 function setMonthly(w,plan){
  if(!plan||!budgetKeys.every(k=>Number.isSafeInteger(plan[k])&&plan[k]>=0&&plan[k]<=999999999))return false;
- const s=w.states[0],b=s.budget;
+ enableBudget(w);const s=w.states[0],b=s.budget;
+ const old=monthlyPlan(s);
+ // A reduced or abolished allocation must not leave cash locked in a
+ // department that can no longer spend it. Keep already ordered projects.
+ for(const k of budgetKeys){
+  if(plan[k]===0)b.funds[k]=0;
+  else if(old[k]>plan[k])b.funds[k]*=plan[k]/old[k];
+ }
  b.amounts=Object.fromEntries(budgetKeys.map(k=>[k,plan[k]]));
  b.idle=0;
+ b.shortfall=0;
  return true;
 }
 function fundMonthly(w,s){
  const b=s.budget,f=ledger(s),day=s.lastDayFinance;
  // Only actual cash income enters the treasury. Carry earlier surplus
  // through the month before drawing on the bank.
- if(w.day===1||!b.flow)b.flow={surplus:0,drawn:0};
+ const period=w.month-(w.day===0?1:0);
+ if(!b.flow||w.day===1||(b.flow.period!==undefined&&b.flow.period!==period))b.flow={period,surplus:0,drawn:0};
+ else b.flow.period=period;
  const flow=b.flow;
  const net=day.balance-(day.rows.find(r=>r.name==='Anlagezinsen')?.value||0);
  const target=f.assigned/DAYS;
- const gap=target-net-flow.surplus;
- flow.surplus=Math.max(0,-gap);
- const draw=Math.min(creditLimit(w,s),Math.max(0,gap));
+ const investment=sum(investKeys.map(k=>b.amounts[k]))/DAYS;
+ // Incoming operating surplus can finance all areas. Borrow only for the
+ // investment part, never to deposit cash or refinance an extra repayment.
+ const own=Math.max(0,net+flow.surplus);
+ const ownPaid=Math.min(target,own,budgetFree(s));
+ flow.surplus=Math.max(0,own-ownPaid);
+ const ownInvestment=Math.min(investment,ownPaid);
+ const draw=Math.min(creditLimit(w,s),Math.max(0,investment-ownInvestment));
  if(draw>.01){
-  const period=w.month-(w.day===0?1:0);
   let loan=s.loans.find(l=>l.budgetPeriod===period);
   if(!loan){
    loan={budgetPeriod:period,principal:0,installment:0,rate:loanRate(w,s),months:60};
@@ -705,9 +719,14 @@ function fundMonthly(w,s){
   loan.principal+=draw;loan.installment+=draw/60;
   flow.drawn+=draw;s.treasury+=draw;
  }
- b.shortfall=Math.max(0,gap-draw);
- const paid=Math.min(budgetFree(s),Math.max(0,target-b.shortfall));
- if(f.assigned>0)for(const k of budgetKeys)b.funds[k]+=paid*b.amounts[k]/f.assigned;
+ // Cash protection can limit even a funded plan. Report the actual
+ // unpaid allocation, not solely the difference to the credit ceiling.
+ const investPaid=Math.min(investment,ownInvestment+draw,budgetFree(s));
+ if(investment>0)for(const k of investKeys)b.funds[k]+=investPaid*(b.amounts[k]/DAYS)/investment;
+ const savingTarget=target-investment;
+ const savingPaid=Math.min(savingTarget,Math.max(0,ownPaid-ownInvestment),budgetFree(s));
+ if(savingTarget>0)for(const k of ['reserve','repay'])b.funds[k]+=savingPaid*(b.amounts[k]/DAYS)/savingTarget;
+ b.shortfall=Math.max(0,target-investPaid-savingPaid);
  if(w.day===0){
   if(f.left>0&&f.left-b.lastRoom>=Math.max(50000,f.income*.025))event(s,w,'Mehr frei im Monat · '+round(f.left).toLocaleString('de-DE')+' G','good');
   b.lastRoom=f.left;
@@ -744,7 +763,7 @@ function budgetSnapshot(w){
  return {happy:s.wellbeing,gdp:s.stats.gdp,education:s.education,need:derive(w,s).energyNeed,contract:s.contractJobs||0,cash:s.treasury,savings:s.deposit,debt:debt(s),pop:s.pop,services:derive(w,s).services,unemployment:derive(w,s).unemployment,projects:s.projects.map(x=>x.id),spent:{...b?.total}};
 }
 function projectBudget(w,plan,days=180,fixed=false){
- if(!fixed&&!budgetValid(plan))return null;
+ if(fixed?(!plan||!budgetKeys.every(k=>Number.isSafeInteger(plan[k])&&plan[k]>=0&&plan[k]<=999999999)):!budgetValid(plan))return null;
  const run=change=>{
   const copy=JSON.parse(JSON.stringify(w));enableBudget(copy);
   if(change)(fixed?setMonthly:setBudget)(copy,plan);
@@ -863,9 +882,10 @@ function advanceDay(w){
  const migration=clamp(.009*(s.budget?.levels?.infra||0)+(s.wellbeing-69)*.00040+(1-d.unemployment/15)*.0015+(d.businessClimate-55)*.00009+(d.purchasingPower-1)*.003-Math.max(0,d.unemployment-8)*.00032-(1-Math.min(1,housing))*.030,-.018,.015+.009*(s.budget?.levels?.infra||0));
  const fractional=(s.popRemainder||0)+s.pop*(birth-death+migration)*DT;
  const change=Math.trunc(fractional);s.pop=Math.max(100,s.pop+change);s.popRemainder=fractional-change;
- const constructionCapacity=island(s).sites.land*750+cap(s,'housing');
- if(monthEnd&&s.pop>s.housingBase*.92&&s.housingBase<constructionCapacity&&s.privateCash>150000&&d.businessClimate>25&&housing<1.25&&available(s,'land')>0){
- const added=Math.max(40,round(s.pop*.018*(d.businessClimate/100+.2)));s.housingBase+=added;s.privateCash=Math.max(0,s.privateCash-added*650);}
+ if(monthEnd&&s.pop>s.housingBase*.92&&s.privateCash>150000&&d.businessClimate>25&&housing<1.25){
+ const freeHousing=Math.max(0,(Math.ceil(s.housingBase/700)+available(s,'land'))*700-s.housingBase);
+ const added=Math.min(freeHousing,Math.floor((s.privateCash-150000)/650),Math.max(40,round(s.pop*.018*(d.businessClimate/100+.2))));
+ if(added>0){s.housingBase+=added;s.privateCash-=added*650;}}
  // Six hiring decisions per game month. Healthier and larger economies have
  // more investment capacity; a shortage can be reduced over multiple months.
  if((w.day||0)%5===0)investInJobs(w,s);
@@ -997,3 +1017,4 @@ function evaluateAdvice(w,key,baseline=projectForecast(w)){
 function validate(w){return !!w&&w.version===VERSION&&Array.isArray(w.states)&&w.states.length===9&&w.states.every((s,i)=>s.id===i&&validName(s.name)&&validName(s.capital)&&s.stats&&s.policies&&s.stock&&s.reserve&&s.projects&&s.history&&s.relations&&Number.isFinite(s.treasury))&&Number.isInteger(w.month)&&w.month>=0&&(w.day===undefined||(Number.isInteger(w.day)&&w.day>=0&&w.day<DAYS))}
 return {monthlyPlan,ledger,setMonthly,tender,VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,tradeBetween,foreignProfile,partnershipPotential,projectPartnership,BUDGET_AREAS,DEFAULT_BUDGET,budgetRemaining,budgetEdit,budgetValid,enableBudget,budgetRebalance,setBudget,budgetFloor,budgetFunds,budgetFree,budgetMonthly,reconcileBudget,budgetCandidates,budgetAreaFor,projectBudget,demand,financeRows,clamp,round};
 });
+

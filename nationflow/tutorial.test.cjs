@@ -4,13 +4,14 @@ const N=require('./engine.js'),source=fs.readFileSync(path.join(__dirname,'app.j
 function harness(saved){
  const nodes=new Map(),timers=new Map();let nextTimer=0;const storage=saved?{[key]:JSON.stringify(saved)}:{};
  function el(id){if(nodes.has(id))return nodes.get(id);const e={id,innerHTML:'',value:'',textContent:'',style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},insertAdjacentHTML(){},open:false,close(){this.open=false},showModal(){this.open=true}};nodes.set(id,e);return e}
- const document={hidden:false,querySelector:el,querySelectorAll:()=>[],addEventListener(){}};
+ const document={createElement:tag=>el(tag),head:{append(){}},hidden:false,querySelector:el,querySelectorAll:()=>[],addEventListener(){}};
  const context={NF:N,NFMap:{draw(){}},document,window:{addEventListener(){},scrollTo(){}},navigator:{},location:{protocol:'http:'},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},performance:{now:()=>0},requestAnimationFrame(){},setTimeout(fn,delay){const id=++nextTimer;if(delay<1000)timers.set(id,fn);return id},clearTimeout(id){timers.delete(id)},console};
  vm.createContext(context);vm.runInContext(source,context);return {run:x=>vm.runInContext(x,context),el,read:()=>JSON.parse(storage[key]),flush:()=>{const pending=[...timers.values()];timers.clear();for(const f of pending)f();}};
 }
 function click(h,action){h.run('handleAction('+JSON.stringify(action)+')')}
 function fresh(){
  const h=harness();h.run("handleAction('new');config.name='Testland';config.capital='Testhafen';handleAction('setup-next');handleAction('setup-next');handleAction('setup-next')");
+ assert.equal(h.read().tutorial.status,'skipped');assert.equal(h.read().firstChoice,true);assert.equal(h.read().speed,0);click(h,'tutorial-start');
  assert.equal(h.read().tutorial.status,'active');assert.equal(h.read().tutorial.step,0);assert(h.el('#main').innerHTML.includes('Willkommen in Testland'));return h;
 }
 let h=fresh(),initial=h.read();
@@ -21,7 +22,7 @@ click(h,'speed:8');h.run('frame(100000)');assert.equal(h.run('world.day'),0);ass
 click(h,'tutorial-next');assert.equal(h.read().tutorial.step,1);assert(h.el('#main').innerHTML.includes('keine Rohstoffe'));
 const restored=harness(h.read());click(restored,'resume');assert.equal(restored.run('world.tutorial.step'),1);
 click(restored,'tutorial-next');click(restored,'tutorial-day');assert.equal(restored.read().day,1);click(restored,'tutorial-day');assert.equal(restored.read().day,1);
-click(restored,'tutorial-next');assert.equal(restored.read().tutorial.status,'done');assert(restored.el('#main').innerHTML.includes('Dein Staat'));assert.equal(restored.read().speed,1);
+click(restored,'tutorial-next');assert.equal(restored.read().tutorial.status,'done');assert(restored.el('#main').innerHTML.includes('Staatskasse'));assert.equal(restored.read().speed,1);
 assert(!restored.el('#app').innerHTML.includes('Nächster Monat'));assert(restored.el('#app').innerHTML.includes('Normale Geschwindigkeit'));
 assert(!restored.el('#main').innerHTML.includes('Empfehlung'));
 const done=restored.read();click(restored,'settings');assert(restored.el('#dialog').innerHTML.includes('Tutorial wiederholen'));click(restored,'tutorial-start');assert.equal(restored.read().day,done.day);assert.equal(restored.read().states[0].treasury,done.states[0].treasury);click(restored,'tutorial-skip');
@@ -178,3 +179,4 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  assert(a.treasury>=0);assert(N.validate(copy));
  console.log('PASS: confirmed monthly amounts, true shortfall, forecast, repayment and credit ceiling.');
 }
+

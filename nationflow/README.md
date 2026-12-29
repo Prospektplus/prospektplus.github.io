@@ -52,3 +52,8 @@ NationFlow ist eine eigenständige, offlinefähige, smartphoneorientierte Staats
 
 ## Erweiterbarkeit
 Neue Anlagen werden als Katalogeinträge definiert, neue Politikmaßnahmen im Policy-Katalog sowie Modellgleichungen. Staatseigentum und bilaterale Beziehungen sind getrennt modelliert, damit Diplomatie und optionale Konflikte später ergänzt werden können. Der wirtschaftliche Endlosmodus bleibt unabhängig davon spielbar.
+
+
+## Korrekturen bei festen Monatsbudgets
+- Feste Monatsbudgets können automatische Investitionskredite auslösen. Rücklagen und Sondertilgungen werden dagegen nur aus eigenen liquiden Überschüssen finanziert; Investitionen haben hierbei Vorrang. Nicht gedeckte Beträge werden angezeigt. Eine Kürzung gibt anteilig bisher unverbrauchte Ressortmittel wieder frei, ohne bereits beauftragte Bauprojekte anzutasten.
+- Der automatische staatliche Warenkauf greift nicht auf geschützte Liquidität oder bereits zugeordnete Ressortmittel zu. Private Wohnungen benötigen tatsächlich freie Baufläche und finanzierbare Baukosten.

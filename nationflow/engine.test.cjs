@@ -377,3 +377,53 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  rel.embargo=true;assert(!N.tender(seed).ranks.some(a=>!a.id));
  console.log('PASS: funded programs, idle surplus, rotating jobs, pact advantage and embargo.');
 }
+
+
+// Regression: fixed monthly plans cannot borrow for reserve deposits or
+// discretionary repayment, and reduced earmarks release actual cash.
+{
+ const w=fresh(),s=w.states[0];
+ N.enableBudget(w);
+ const zero=Object.fromEntries(N.BUDGET_AREAS.map(a=>[a.id,0]));
+ assert(N.setMonthly(w,{...zero,reserve:999999999,repay:999999999}));
+ N.tick(w);
+ assert.equal(N.debt(s),0);
+ assert.equal(s.budget.flow.drawn,0);
+ assert(s.budget.shortfall>0);
+ assert(N.setMonthly(w,{...zero,infra:1000000}));
+ s.budget.funds.infra=200000;
+ const cash=s.treasury;
+ assert(N.setMonthly(w,{...zero,infra:500000}));
+ assert.equal(s.budget.funds.infra,100000);
+ assert(N.setMonthly(w,zero));
+ assert.equal(s.budget.funds.infra,0);
+ assert.equal(s.treasury,cash);
+ assert.equal(N.projectBudget(w,{...zero,infra:-1},30,true),null);
+ // A huge investment allocation still draws an automatic investment loan.
+ assert(N.setMonthly(w,{...zero,infra:999999999}));
+ N.advanceDay(w);
+ assert(s.budget.flow.drawn>0);
+ assert(s.budget.shortfall>0);
+ assert(N.creditLimit(w,s)<=1);
+ invariant(w);
+ console.log('PASS: fixed budget credit purpose, released earmarks, forecast validation and credit limits.');
+}
+{
+ const w=fresh(),s=w.states[0];
+ N.setOrder(s,'grain','buy',1000000);
+ assert(s.orders.grain.buy<s.orders.grain.sell);
+ assert(s.orders.grain.sell<=1000000);
+ // At the last available plot, extra private housing must not use a
+ // second plot, even if a large population urgently needs homes.
+ s.pop=100000;s.housingBase=100800;s.privateCash=1e8;
+ s.buildings.gas=25;s.buildings.digital=9;s.buildings.water=24;s.buildings.road=25;
+ s.buildings.park+=N.available(s,'land')-1;
+ assert.equal(N.available(s,'land'),1);
+ w.day=29;const before=s.housingBase;
+ N.advanceDay(w);
+ assert(s.housingBase>before);
+ assert(s.housingBase<=before+700);
+ assert(N.usedSites(s,'land')<=N.island(s).sites.land);
+ invariant(w);
+ console.log('PASS: overlapping trade thresholds and finite housing plots.');
+}
