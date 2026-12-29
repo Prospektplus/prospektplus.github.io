@@ -1,15 +1,8 @@
 {
-  "updated": "28.12.2026 11:40",
+  "updated": "29.12.2026 07:39",
   "live": true,
   "failed": [],
   "events": [
-    {
-      "id": "dfappointment-2025936@bistum-augsburg-portal.de",
-      "start": "2026-12-28T18:00",
-      "title": "Heilige Messe",
-      "place": "St. Maximilian",
-      "denomination": "Katholisch"
-    },
     {
       "id": "dfappointment-2025937@bistum-augsburg-portal.de",
       "start": "2026-12-29T09:00",
@@ -279,22 +272,8 @@
   ],
   "sources": {
     "13672": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
-        {
-          "id": "dfappointment-2000682@www2.bistum-augsburg.de",
-          "start": "2026-12-28T14:30",
-          "title": "Kirchlicher Termin",
-          "place": "St. Elisabeth",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2000683@www2.bistum-augsburg.de",
-          "start": "2026-12-28T16:30",
-          "title": "Rosenkranz",
-          "place": "St. Elisabeth",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2000982@www2.bistum-augsburg.de",
           "start": "2026-12-29T08:00",
@@ -879,15 +858,8 @@
       ]
     },
     "13673": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
-        {
-          "id": "dfappointment-1995610@www2.bistum-augsburg.de",
-          "start": "2026-12-28T17:00",
-          "title": "Rosenkranz",
-          "place": "Zum Hlgst. Erlöser",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-1995653@www2.bistum-augsburg.de",
           "start": "2026-12-29T09:00",
@@ -1164,7 +1136,7 @@
       ]
     },
     "13681": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
         {
           "id": "dfappointment-1997703@www2.bistum-augsburg.de",
@@ -1293,8 +1265,71 @@
           "denomination": "Katholisch"
         },
         {
-          "id": "dfappointment-2018835@www2.bistum-augsburg.de",
+          "id": "dfappointment-2040532@www2.bistum-augsburg.de",
           "start": "2027-01-24T10:30",
+          "title": "Heilige Messe",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040901@www2.bistum-augsburg.de",
+          "start": "2027-01-26T18:00",
+          "title": "Rosenkranz",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040902@www2.bistum-augsburg.de",
+          "start": "2027-01-26T18:30",
+          "title": "Heilige Messe",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040904@www2.bistum-augsburg.de",
+          "start": "2027-01-28T08:30",
+          "title": "Heilige Messe",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040916@www2.bistum-augsburg.de",
+          "start": "2027-01-31T10:30",
+          "title": "Heilige Messe",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040917@www2.bistum-augsburg.de",
+          "start": "2027-02-02T18:00",
+          "title": "Rosenkranz",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040920@www2.bistum-augsburg.de",
+          "start": "2027-02-02T18:30",
+          "title": "Heilige Messe",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040921@www2.bistum-augsburg.de",
+          "start": "2027-02-04T08:30",
+          "title": "Heilige Messe",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040878@www2.bistum-augsburg.de",
+          "start": "2027-02-04T10:00",
+          "title": "Wort-Gottes-Feier",
+          "place": "St. Konrad",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040879@www2.bistum-augsburg.de",
+          "start": "2027-02-07T10:30",
           "title": "Heilige Messe",
           "place": "St. Konrad",
           "denomination": "Katholisch"
@@ -1302,7 +1337,7 @@
       ]
     },
     "13690": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
         {
           "id": "dfappointment-1993254@www2.bistum-augsburg.de",
@@ -1576,11 +1611,179 @@
           "title": "Gottesdienst",
           "place": "St. Pankratius",
           "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040616@www2.bistum-augsburg.de",
+          "start": "2027-01-23T11:00",
+          "title": "Kirchlicher Termin",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040617@www2.bistum-augsburg.de",
+          "start": "2027-01-23T16:00",
+          "title": "Kirchlicher Termin",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040618@www2.bistum-augsburg.de",
+          "start": "2027-01-23T17:00",
+          "title": "Beichtgelegenheit",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040619@www2.bistum-augsburg.de",
+          "start": "2027-01-23T17:25",
+          "title": "Rosenkranz",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040620@www2.bistum-augsburg.de",
+          "start": "2027-01-23T18:00",
+          "title": "Vorabendmesse",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040621@www2.bistum-augsburg.de",
+          "start": "2027-01-24T08:00",
+          "title": "Pfarrgottesdienst",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040689@www2.bistum-augsburg.de",
+          "start": "2027-01-24T09:30",
+          "title": "Heilige Messe",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040690@www2.bistum-augsburg.de",
+          "start": "2027-01-24T17:00",
+          "title": "Rosenkranz",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040691@www2.bistum-augsburg.de",
+          "start": "2027-01-26T08:30",
+          "title": "Heilige Messe",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040692@www2.bistum-augsburg.de",
+          "start": "2027-01-27T16:25",
+          "title": "Rosenkranz",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040693@www2.bistum-augsburg.de",
+          "start": "2027-01-27T17:00",
+          "title": "Heilige Messe",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040694@www2.bistum-augsburg.de",
+          "start": "2027-01-28T08:30",
+          "title": "Gottesdienst",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040695@www2.bistum-augsburg.de",
+          "start": "2027-01-30T08:00",
+          "title": "Heilige Messe",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040696@www2.bistum-augsburg.de",
+          "start": "2027-01-30T17:00",
+          "title": "Beichtgelegenheit",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040697@www2.bistum-augsburg.de",
+          "start": "2027-01-30T17:25",
+          "title": "Rosenkranz",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040698@www2.bistum-augsburg.de",
+          "start": "2027-01-30T18:00",
+          "title": "Vorabendmesse",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040769@www2.bistum-augsburg.de",
+          "start": "2027-01-31T08:00",
+          "title": "Pfarrgottesdienst",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040770@www2.bistum-augsburg.de",
+          "start": "2027-01-31T09:30",
+          "title": "Heilige Messe",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040772@www2.bistum-augsburg.de",
+          "start": "2027-01-31T09:30",
+          "title": "Kirchlicher Termin",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040773@www2.bistum-augsburg.de",
+          "start": "2027-01-31T17:00",
+          "title": "Rosenkranz",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040774@www2.bistum-augsburg.de",
+          "start": "2027-02-02T08:30",
+          "title": "Heilige Messe",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040775@www2.bistum-augsburg.de",
+          "start": "2027-02-03T16:25",
+          "title": "Rosenkranz",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040791@www2.bistum-augsburg.de",
+          "start": "2027-02-03T17:00",
+          "title": "Heilige Messe",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040792@www2.bistum-augsburg.de",
+          "start": "2027-02-04T08:30",
+          "title": "Gottesdienst",
+          "place": "St. Pankratius",
+          "denomination": "Katholisch"
         }
       ]
     },
     "13698": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
         {
           "id": "dfappointment-1993371@www2.bistum-augsburg.de",
@@ -1735,19 +1938,103 @@
           "title": "Heilige Messe",
           "place": "Unsere Liebe Frau",
           "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040793@www2.bistum-augsburg.de",
+          "start": "2027-01-24T09:55",
+          "title": "Rosenkranz",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040794@www2.bistum-augsburg.de",
+          "start": "2027-01-24T10:00",
+          "title": "Beichtgelegenheit",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040771@www2.bistum-augsburg.de",
+          "start": "2027-01-24T10:30",
+          "title": "Jugendgottesdienst",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040757@www2.bistum-augsburg.de",
+          "start": "2027-01-26T16:25",
+          "title": "Rosenkranz",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040758@www2.bistum-augsburg.de",
+          "start": "2027-01-26T17:00",
+          "title": "Heilige Messe",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040759@www2.bistum-augsburg.de",
+          "start": "2027-01-27T08:30",
+          "title": "Heilige Messe",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040760@www2.bistum-augsburg.de",
+          "start": "2027-01-29T08:30",
+          "title": "Heilige Messe",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040761@www2.bistum-augsburg.de",
+          "start": "2027-01-31T09:55",
+          "title": "Rosenkranz",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040762@www2.bistum-augsburg.de",
+          "start": "2027-01-31T10:00",
+          "title": "Beichtgelegenheit",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040763@www2.bistum-augsburg.de",
+          "start": "2027-01-31T10:30",
+          "title": "Heilige Messe",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040784@www2.bistum-augsburg.de",
+          "start": "2027-02-02T17:00",
+          "title": "Kirchlicher Termin",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040776@www2.bistum-augsburg.de",
+          "start": "2027-02-03T08:30",
+          "title": "Heilige Messe",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
+        },
+        {
+          "id": "dfappointment-2040777@www2.bistum-augsburg.de",
+          "start": "2027-02-05T08:30",
+          "title": "Heilige Messe",
+          "place": "Unsere Liebe Frau",
+          "denomination": "Katholisch"
         }
       ]
     },
     "13707": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
-        {
-          "id": "dfappointment-2020851@www2.bistum-augsburg.de",
-          "start": "2026-12-28T16:00",
-          "title": "Rosenkranz",
-          "place": "St. Georg und Michael",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2020293@www2.bistum-augsburg.de",
           "start": "2026-12-29T09:00",
@@ -2045,7 +2332,7 @@
       ]
     },
     "13953": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
         {
           "id": "dfappointment-2039707@www2.bistum-augsburg.de",
@@ -2435,15 +2722,8 @@
       ]
     },
     "13978": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
-        {
-          "id": "dfappointment-1994558@www2.bistum-augsburg.de",
-          "start": "2026-12-28T19:00",
-          "title": "Heilige Messe",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-1994559@www2.bistum-augsburg.de",
           "start": "2026-12-29T19:00",
@@ -2874,7 +3154,7 @@
       ]
     },
     "14663": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
         {
           "id": "dfappointment-2023178@www2.bistum-augsburg.de",
@@ -2942,7 +3222,7 @@
       ]
     },
     "120791": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
         {
           "id": "dfappointment-2023127@www2.bistum-augsburg.de",
@@ -3045,7 +3325,7 @@
       ]
     },
     "120792": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
         {
           "id": "dfappointment-2023139@www2.bistum-augsburg.de",
@@ -3085,15 +3365,8 @@
       ]
     },
     "max": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
-        {
-          "id": "dfappointment-2025936@bistum-augsburg-portal.de",
-          "start": "2026-12-28T18:00",
-          "title": "Heilige Messe",
-          "place": "St. Maximilian",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2025937@bistum-augsburg-portal.de",
           "start": "2026-12-29T09:00",
@@ -3209,7 +3482,7 @@
       ]
     },
     "georg": {
-      "updated": "28.12.2026 11:40",
+      "updated": "29.12.2026 07:39",
       "events": [
         {
           "id": "dfappointment-2025951@bistum-augsburg-portal.de",
