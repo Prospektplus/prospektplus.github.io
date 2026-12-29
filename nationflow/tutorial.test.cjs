@@ -2,11 +2,11 @@
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const N=require('./engine.js'),source=fs.readFileSync(path.join(__dirname,'app.js'),'utf8'),key='prospektplus:nationflow:v1';
 function harness(saved){
- const nodes=new Map(),timers=new Map();let nextTimer=0;const storage=saved?{[key]:JSON.stringify(saved)}:{};
+ const nodes=new Map(),timers=new Map(),events={};let nextTimer=0;const storage=saved?{[key]:JSON.stringify(saved)}:{};
  function el(id){if(nodes.has(id))return nodes.get(id);const e={id,innerHTML:'',value:'',textContent:'',style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},insertAdjacentHTML(){},open:false,close(){this.open=false},showModal(){this.open=true}};nodes.set(id,e);return e}
- const document={createElement:tag=>el(tag),head:{append(){}},hidden:false,querySelector:el,querySelectorAll:()=>[],addEventListener(){}};
+ const document={createElement:tag=>el(tag),head:{append(){}},hidden:false,querySelector:el,querySelectorAll:()=>[],addEventListener(type,fn){(events[type]??=[]).push(fn)}};
  const context={NF:N,NFMap:{draw(){}},document,window:{addEventListener(){},scrollTo(){}},navigator:{},location:{protocol:'http:'},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},performance:{now:()=>0},requestAnimationFrame(){},setTimeout(fn,delay){const id=++nextTimer;if(delay<1000)timers.set(id,fn);return id},clearTimeout(id){timers.delete(id)},console};
- vm.createContext(context);vm.runInContext(source,context);return {run:x=>vm.runInContext(x,context),el,read:()=>JSON.parse(storage[key]),flush:()=>{const pending=[...timers.values()];timers.clear();for(const f of pending)f();}};
+ vm.createContext(context);vm.runInContext(source,context);return {emit:(type,event)=>{for(const fn of events[type]||[])fn(event)},run:x=>vm.runInContext(x,context),el,read:()=>JSON.parse(storage[key]),flush:()=>{const pending=[...timers.values()];timers.clear();for(const f of pending)f();}};
 }
 function click(h,action){h.run('handleAction('+JSON.stringify(action)+')')}
 function fresh(){
@@ -38,22 +38,29 @@ const frames=(h,count=5)=>h.run('for(let i=0;i<'+count+';i++)frame(last+250)');
 const date0=timeOf(old),cash0=old.read().states[0].treasury;frames(old);assert.equal(timeOf(old),date0+1);assert.notEqual(old.read().states[0].treasury,cash0);
 click(old,'speed:0');const paused=timeOf(old);frames(old,15);assert.equal(timeOf(old),paused);
 click(old,'speed:1');old.run('document.hidden=true');frames(old,20);assert.equal(timeOf(old),paused);old.run('document.hidden=false');frames(old);assert.equal(timeOf(old),paused+1);
+click(old,'speed:3');const threeStart=timeOf(old);frames(old);assert.equal(timeOf(old),threeStart+3);
 click(old,'speed:8');const speedStart=timeOf(old);frames(old);assert.equal(timeOf(old),speedStart+8);click(old,'speed:0');
 click(old,'tab:home');assert(old.el('#main').innerHTML.includes('Arbeitslosigkeit'));click(old,'employment');assert(old.el('#dialog').innerHTML.includes('Arbeitsmarkt'));old.flush();assert(old.el('#insight-advice').innerHTML.includes('Passende Maßnahmen'));click(old,'strategy:corp');assert(old.el('#strategy-preview').innerHTML.includes('Private Arbeitsplätze'));assert(old.el('#strategy-preview').innerHTML.includes('Arbeitslosenquote'));assert(old.el('#strategy-preview').innerHTML.includes('2 Spielmonaten'));click(old,'close-dialog');
-click(old,'tab:government');assert(old.el('#main').innerHTML.includes('Budget verteilen'));click(old,'government:policy');assert(old.el('#main').innerHTML.includes('Unternehmenssteuer'));assert(old.el('#main').innerHTML.includes('Sozialleistungen'));
+click(old,'tab:government');assert(old.el('#main').innerHTML.includes('Haushaltsstrategie einstellen'));click(old,'government:policy');assert(old.el('#main').innerHTML.includes('Unternehmenssteuer'));assert(old.el('#main').innerHTML.includes('Sozialleistungen'));
 const before=old.read().states[0].policies.corp;click(old,'strategy:corp');assert(old.el('#strategy-preview').innerHTML.includes('Wirtschaftsklima'));click(old,'speed:1');let dialogDay=timeOf(old);frames(old,15);assert.equal(timeOf(old),dialogDay);old.el('#strategy-range').value=String(before-5);click(old,'strategy-save:corp');assert.equal(old.read().states[0].policies.corp,before-5);assert(old.read().lastDecision.climate>0);assert(old.el('#main').innerHTML.includes('Letzte Entscheidung'));click(old,'speed:0');
 click(old,'strategy:social');old.el('#strategy-range').value='150';click(old,'strategy-save:social');assert(old.read().states[0].policies.pension>250);
 click(old,'government:budget');assert(old.el('#main').innerHTML.includes('Infrastruktur'));assert(!old.el('#main').innerHTML.includes('simple-build:'));
-const previousBudget=JSON.stringify(old.read().states[0].budget.plan),pre=old.read().states[0].treasury;
+const previousBudget=JSON.stringify(old.read().states[0].budget.adaptive.stages),pre=old.read().states[0].treasury;
 click(old,'budget-edit:energy');
 const infra=old.run('budgetDraft.infra');
-old.el('#budget-energy').value='5000000';old.run("$('#budget-energy').oninput()");
+// Simulate dragging across a funding button, then a genuine tap.
+const stageButton={dataset:{action:'budget-stage:energy:150'},classList:{contains:x=>x==='nf-stage'}};
+const pointer=(x,y)=>({target:{closest:()=>stageButton},clientX:x,clientY:y,detail:1,preventDefault(){}});
+old.emit('pointerdown',pointer(10,10));old.emit('pointermove',pointer(10,80));old.emit('click',pointer(10,80));
+assert.equal(old.run('budgetDraft.energy'),100);
+old.emit('pointerdown',pointer(10,10));old.emit('click',pointer(10,10));
+assert.equal(old.run('budgetDraft.energy'),150);
 assert.equal(old.run('budgetDraft.infra'),infra);
-assert(old.el('#budget-left').textContent.includes('⚠'));
-assert(!old.read().states[0].budget.amounts);
-assert.equal(JSON.stringify(old.read().states[0].budget.plan),previousBudget);
+assert(old.el('#adaptive-budget-content').innerHTML.includes('Bedarf bei 100 %'));
+assert(!old.el('#adaptive-budget-content').innerHTML.includes('type="range"'));
+assert.equal(JSON.stringify(old.read().states[0].budget.adaptive.stages),previousBudget);
 click(old,'budget-preview');old.flush();assert(old.el('#budget-forecast').innerHTML.includes('Prognose in 6 Spielmonaten'));
-click(old,'budget-save');assert.equal(old.read().states[0].budget.amounts.energy,5000000);assert.equal(old.read().states[0].treasury,pre);
+click(old,'budget-save');assert.equal(old.read().states[0].budget.adaptive.stages.energy,150);assert.equal(old.read().states[0].treasury,pre);
 click(old,'tab:finance');assert(old.el('#main').innerHTML.includes('Einkommensteuer'));assert(!old.el('#main').innerHTML.includes('Mehrwertsteuer'));
 const oldTax=old.read().states[0].policies;click(old,'simple-tax');old.el('#simple-tax-range').value=String(oldTax.taxMid+3);click(old,'simple-tax-save');for(const k of ['taxLow','taxMid','taxHigh'])assert.equal(old.read().states[0].policies[k],oldTax[k]+3);
 click(old,'tab:foreign');assert(old.el('#main').innerHTML.includes('Automatischer Handel'));assert(!old.el('#main').innerHTML.includes('Handelskontor'));assert(!old.el('#main').innerHTML.includes('Importzoll'));assert(old.el('#main').innerHTML.includes('Handelsbilanz'));
@@ -65,11 +72,11 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
 {
  const w=N.createWorld({seed:71});w.viewMode='simple';w.autoProcurement=true;w.tutorial={status:'done'};
  const s=w.states[0];s.stock.wood=s.stock.stone=s.reserve.wood=s.reserve.stone=0;s.buildings.water=0;
- const h=harness(w);click(h,'resume');assert.equal(h.read().speed,0);assert(h.el('#main').innerHTML.includes('Budget verteilen'));
+ const h=harness(w);click(h,'resume');assert.equal(h.read().speed,0);assert(h.el('#main').innerHTML.includes('Haushaltsstrategie einstellen'));
  click(h,'budget-edit:infra');
- for(const k of ['energy','society','economy','reserve','repay']){h.el('#budget-'+k).value='0';h.run("$('#budget-"+k+"').oninput()");}
- h.el('#budget-infra').value='2000000';h.run("$('#budget-infra').oninput()");click(h,'budget-save');
- assert.equal(h.read().states[0].budget.amounts.infra,2000000);
+ for(const k of ['energy','society','economy'])click(h,'budget-stage:'+k+':0');
+ click(h,'budget-stage:infra:150');click(h,'budget-save');
+ assert.equal(h.read().states[0].budget.adaptive.stages.infra,150);
  click(h,'speed:1');frames(h,155);click(h,'speed:0');
  assert(h.read().states[0].projects.some(p=>p.id==='water'&&p.budgetArea==='infra'));
  click(h,'government:budget');assert(h.el('#main').innerHTML.includes('Wasserwerk'));
@@ -96,7 +103,7 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
  const before=h.read().states[0].policies[match[1]];click(h,'strategy-tip:'+match[1]+':'+match[2]);
  assert.equal(h.el('#strategy-range').value,match[2]);assert.equal(h.read().states[0].policies[match[1]],before);
  assert(h.el('#strategy-preview').innerHTML.includes('Ohne Änderung → mit deiner Entscheidung'));assert(h.el('#strategy-preview').innerHTML.includes('Beschäftigte'));assert(h.el('#strategy-preview').innerHTML.includes('Arbeitslosenquote'));
- h.el('#strategy-range').value=String(before);h.run("$('#strategy-range').oninput()");h.flush();assert(h.el('#strategy-preview').innerHTML.includes('Regler steht auf dem aktuellen Wert'));
+ h.el('#strategy-range').value=String(before);h.run("$('#strategy-range').oninput()");h.flush();assert(h.el('#strategy-preview').innerHTML.includes('aktuelle Wert ist ausgewählt'));
  click(h,'close-dialog');click(h,'tab:foreign');assert(h.el('#main').innerHTML.includes('Handelsbilanz'));assert(!h.el('#main').innerHTML.includes('strategy:tariff'));
  console.log('PASS: four calculated insight cards, exact preselected action without automatic decision, live comparison, simplified trade.');
 }
@@ -145,17 +152,15 @@ console.log('PASS: tutorial, live daily clock, pause, multiple speeds, hidden an
 {
  const w=N.createWorld({seed:25});N.enableBudget(w);w.viewMode='simple';w.tutorial={status:'done'};N.tick(w);
  const h=harness(w);click(h,'resume');
- const remaining=N.budgetRemaining,edit=N.budgetEdit;
- try{
-  delete N.budgetRemaining;delete N.budgetEdit;
-  click(h,'tab:government');assert(h.el('#main').innerHTML.includes('Noch verfügbares Budget'));
-  click(h,'government:policy');assert(h.el('#main').innerHTML.includes('Unternehmenssteuer'));
-  click(h,'government:budget');click(h,'budget-edit');
-  h.run("$('#budget-minus-infra').onclick()");assert(h.el('#budget-left').textContent.includes('G/Mo.'));
-  h.run("$('#budget-plus-energy').onclick()");click(h,'budget-save');
-  assert(h.read().states[0].budget.amounts.energy>=10000);
-  console.log('PASS: government navigation and budget with previous helper API.');
- }finally{N.budgetRemaining=remaining;N.budgetEdit=edit;}
+ click(h,'tab:government');assert(h.el('#main').innerHTML.includes('Investitionsbedarf'));
+ click(h,'budget-edit');click(h,'budget-preset:75');click(h,'budget-stage:energy:125');
+ click(h,'budget-surplus:save');click(h,'budget-pause');click(h,'budget-save');
+ assert.equal(h.read().states[0].budget.adaptive.stages.energy,125);
+ assert.equal(h.read().states[0].budget.adaptive.stages.infra,75);
+ assert.equal(h.read().states[0].budget.adaptive.surplusMode,'save');
+ assert.equal(h.read().states[0].budget.adaptive.pauseImportant,true);
+ console.log('PASS: independent funding stages, presets, savings and optional pause.');
+
 }
 {
  const w=N.createWorld({seed:25});N.enableBudget(w);

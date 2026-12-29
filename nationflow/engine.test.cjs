@@ -427,3 +427,59 @@ console.log('PASS: setup, deterministic simulation, taxes, geography, constructi
  invariant(w);
  console.log('PASS: overlapping trade thresholds and finite housing plots.');
 }
+
+// Adaptive government: migration releases earmarks, without minting cash.
+{
+ const w=fresh(),s=w.states[0];N.enableBudget(w);
+ assert.equal(N.build(w,s,'solar'),null);
+ N.borrow(w,s,200000,24);N.deposit(s,100000);
+ N.setMonthly(w,{energy:500000,infra:100000,society:0,economy:0,reserve:0,repay:0});
+ s.budget.funds.energy=200000;
+ const snapshot=JSON.stringify([s.treasury,s.deposit,s.loans,s.projects]);
+ assert(N.enableAdaptive(w));assert(!N.enableAdaptive(w));
+ assert.equal(JSON.stringify([s.treasury,s.deposit,s.loans,s.projects]),snapshot);
+ assert.equal(N.budgetFunds(s),0);assert(!s.budget.amounts);
+ assert.deepEqual(s.budget.adaptive.stages,{energy:100,infra:100,society:100,economy:100});
+}
+{
+ const w=fresh(),s=w.states[0];N.enableAdaptive(w);w.autoProcurement=true;
+ s.buildings.water=0;s.reserve.wood=s.reserve.stone=s.stock.wood=s.stock.stone=0;
+ const stages={energy:0,infra:100,society:0,economy:0};
+ assert(N.setAdaptive(w,stages));
+ const q=N.adaptiveRecommendations(w);assert(q.projects[0].urgent);assert(q.items.find(x=>x.key==='infra').need>0);
+ const old=s.treasury;N.advanceDay(w);
+ assert(s.projects.some(p=>p.id==='water'&&p.budgetArea==='infra'));
+ assert(s.treasury<old);assert.equal(N.budgetFunds(s),0);assert.equal(N.debt(s),0);
+ const save=JSON.stringify(w);const p=N.projectAdaptive(w,{...stages,infra:150},'cash',30);assert(p.changed);assert.equal(JSON.stringify(w),save);
+ N.setAdaptive(w,{energy:0,infra:0,society:0,economy:0});
+ const count=s.projects.length;for(let i=0;i<15;i++)N.advanceDay(w);
+ assert(s.projects.length<=count);assert.equal(N.debt(s),0);
+ invariant(w);
+ console.log('PASS: shared treasury, urgent construction without earmarks, funding stop, forecast isolation.');
+}
+{
+ const w=fresh(),s=w.states[0];N.enableAdaptive(w);w.autoProcurement=true;
+ s.treasury=0;N.setAdaptive(w,{energy:150,infra:150,society:150,economy:150},'save');
+ N.advanceDay(w);assert.equal(N.debt(s),0);assert.equal(s.projects.length,0);assert.equal(s.deposit,0);
+ assert(N.adaptiveRecommendations(w).projects.some(q=>q.reason));
+}
+for(const stage of [75,100,150]){
+ const w=fresh(),s=w.states[0];N.enableAdaptive(w);w.autoProcurement=true;
+ N.setAdaptive(w,{energy:stage,infra:stage,society:stage,economy:stage});
+ for(let i=0;i<24;i++){N.tick(w);invariant(w);assert.equal(N.debt(s),0);assert.equal(N.budgetFunds(s),0);}
+ assert(s.budget.adaptive.report.days===30);assert(s.budget.adaptive.yearReport.months===12);
+ assert(s.pop>10000);assert(s.treasury>=0);
+ console.log('PASS: adaptive stage '+stage+' · 2 years · no automatic debt.');
+}
+{
+ const w=fresh(),s=w.states[0];N.enableAdaptive(w);
+ for(const k of ['energy','infra','economy'])s.budget.adaptive.stages[k]=0;
+ s.treasury=20000000;s.balance=0;
+ const q=N.adaptiveRecommendations(w).projects.find(x=>x.approval&&!x.reason);
+ assert(q);const old=s.treasury;
+ assert(N.adaptiveBuild(w,q.id));assert.equal(s.treasury,old);
+ assert.equal(N.adaptiveBuild(w,q.id,true),null);
+ assert(s.treasury<old);assert.equal(N.debt(s),0);
+ assert(s.budget.adaptive.monthly.builds>0);
+ console.log('PASS: explicit approval for risky investments, immediate cash payment.');
+}

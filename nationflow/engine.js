@@ -578,10 +578,11 @@ function budgetCapacity(s,kind,d,w){
  const factor=['education','health','security'].includes(kind)?s.policies[kind]/100:1;
  return {capacity:(cap(s,kind)+anticipated+(kind==='housing'?s.housingBase:0))*factor,need:s.pop*1.025};
 }
-function budgetCandidates(w,s,area,d=derive(w,s)){
+function budgetCandidates(w,s,area,d=derive(w,s),stage=100){
  const out=[];
  for(const [kind,target,weight,ids] of BUDGET_SERVICES[area]||[]){
-  const q=budgetCapacity(s,kind,d,w),gap=target*q.need-q.capacity;
+  const q=budgetCapacity(s,kind,d,w),mult=stage===75?.88:stage===125?1.10:stage===150?1.20:1,gap=target*mult*q.need-q.capacity;
+  if(stage===0)continue;
   // Do not build to chase tiny shortfalls; count work already commissioned.
   if(gap<=q.need*.025)continue;
   if(kind==='research'&&(d.services.power<.98||d.services.digital<.9||s.balance<30000))continue;
@@ -670,7 +671,7 @@ function award(w){
 }
 function monthlyPlan(s){
  const b=s.budget;
- return b.amounts?{...b.amounts}:Object.fromEntries(budgetKeys.map(k=>[k,Math.floor(budgetMonthly(s)*b.plan[k]/100)]));
+ return b.adaptive?budgetZero():b.amounts?{...b.amounts}:Object.fromEntries(budgetKeys.map(k=>[k,Math.floor(budgetMonthly(s)*b.plan[k]/100)]));
 }
 function ledger(s,plan=monthlyPlan(s)){
  const f=s.lastFinance,interest=f.rows.find(r=>r.name==='Anlagezinsen')?.value||0;
@@ -732,8 +733,126 @@ function fundMonthly(w,s){
   b.lastRoom=f.left;
  }
 }
+// Shared treasury: stages describe desired service development, not cash pots.
+const FUNDING_STAGES=[0,75,100,125,150];
+const adaptiveDefaults=()=>Object.fromEntries(investKeys.map(k=>[k,100]));
+function enableAdaptive(w){
+ enableBudget(w);const b=w.states[0].budget;
+ if(b.adaptive)return false;
+ // Earmarks were always part of treasury. Clearing them releases funds without
+ // increasing cash. Prepaid contracts, loans and bank reserves are untouched.
+ b.adaptive={stages:adaptiveDefaults(),surplusMode:'cash',pauseImportant:false,report:null};
+ b.funds=budgetZero();b.idle=0;delete b.amounts;delete b.flow;delete b.shortfall;
+ b.spent??=budgetZero();b.total??=budgetZero();
+ return true;
+}
+function setAdaptive(w,stages,surplusMode='cash',pauseImportant=false){
+ if(!stages||!investKeys.every(k=>FUNDING_STAGES.includes(stages[k]))||!['cash','save','repay'].includes(surplusMode))return false;
+ enableAdaptive(w);const a=w.states[0].budget.adaptive;
+ a.stages=Object.fromEntries(investKeys.map(k=>[k,stages[k]]));a.surplusMode=surplusMode;a.pauseImportant=!!pauseImportant;
+ return true;
+}
+function operatingCash(s){
+ return s.balance-(s.lastFinance?.rows?.find(r=>r.name==='Anlagezinsen')?.value||0);
+}
+function adaptiveRecommendations(w,stages=w.states[0].budget?.adaptive?.stages||adaptiveDefaults()){
+ const s=w.states[0],d=derive(w,s),scale=s.pop*24;
+ const pendingOperating=sum(s.projects.map(x=>{const p=projectDef(x.id);return p?p.upkeep+p.jobs*1450:0}));
+ const available=Math.max(0,s.treasury-budgetFloor(s)),surplus=operatingCash(s);
+ const items=investKeys.map(key=>{
+  const stage=stages[key],base=budgetCandidates(w,s,key,d,100),selected=budgetCandidates(w,s,key,d,stage);
+  const monthly=(list,level)=>level===0?0:Math.round(scale*level/100+sum(list.map(c=>{const p=projectDef(c.id);return constructionQuote(s,p).total/Math.max(3,p.months)})));
+  return {key,stage,need:monthly(base,100),estimate:monthly(selected,stage),program:Math.round(scale*stage/100),candidates:selected};
+ });
+ const projects=items.flatMap(item=>item.candidates.map(c=>{
+  const p=projectDef(c.id),cost=constructionQuote(s,p).total,running=p.upkeep+p.jobs*1450;
+  const essential=!['park','research'].includes(c.kind),urgent=essential&&c.coverage<.90,approval=cost>Math.max(1500000,Math.max(0,surplus)*1.5)||cost>1500000&&cost>available*.5;
+  let reason='';
+  if(s.crisis||s.arrears>1)reason='Haushaltssanierung';
+  else if(cost>available)reason='Geschützte Staatskasse';
+  const runningRisk=surplus-pendingOperating-running<0;
+  // Urgent basic supply can be restored using existing liquid assets, even
+  // if the shortage itself depresses current income. Keep an extra two
+  // months of the expected deficit in cash, in addition to the general floor.
+  const emergencyAffordable=urgent&&available>=cost+2*Math.max(0,pendingOperating+running-surplus);
+  return {...c,area:item.key,cost,running,urgent,approval:approval||(runningRisk&&!emergencyAffordable),runningRisk,reason,score:c.priority*(essential?1:.35)+(urgent?2:0)};
+ })).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+ const programs=sum(items.map(x=>x.program)),fundablePrograms=Math.min(programs,Math.max(0,surplus-pendingOperating));
+ return {items,projects,available,surplus,estimate:sum(items.map(x=>x.estimate)),programs,fundablePrograms,pendingOperating};
+}
+function adaptiveMonth(a,period,cash){
+ if(!a.monthly||a.monthly.period!==period)a.monthly={period,days:0,income:0,expense:0,programs:0,builds:0,saved:0,repaid:0,openingCash:cash,closingCash:cash};
+ return a.monthly;
+}
+function adaptiveBuild(w,id,manual=false){
+ const s=w.states[0],b=s.budget,a=b.adaptive;
+ if(!a)return 'Haushaltsstrategie fehlt.';
+ const q=adaptiveRecommendations(w).projects.find(x=>x.id===id);
+ if(!q)return 'Der Ausbau wird aktuell nicht benötigt.';
+ if(q.reason)return q.reason;
+ if(q.approval&&!manual)return 'Genehmigung erforderlich.';
+ const limit=Math.min(24,Math.max(6,Math.ceil(s.pop/7000)+4));
+ if(s.projects.length>=limit)return 'Bauverwaltung ausgelastet.';
+ const m=adaptiveMonth(a,manual?w.month:w.month-(w.day===0?1:0),s.treasury);
+ const error=build(w,s,id);if(error)return error;
+ s.projects.at(-1).budgetArea=q.area;b.spent[q.area]+=q.cost;b.total[q.area]+=q.cost;
+ m.builds+=q.cost;m.closingCash=s.treasury;
+ return null;
+}
+function adaptiveApply(w,s){
+ const b=s.budget,a=b.adaptive,levels=b.levels??=budgetZero();
+ const period=w.month-(w.day===0?1:0);
+ const m=adaptiveMonth(a,period,s.treasury),day=s.lastDayFinance;
+ m.days++;m.income+=day.income-(day.rows.find(r=>r.name==='Anlagezinsen')?.value||0);m.expense+=day.expense;
+ for(const k of investKeys)levels[k]*=Math.exp(-1/90);
+ if(!s.crisis&&s.arrears<=1){
+  // Start the most pressing affordable project first, directly from treasury.
+  // Never create a loan or accumulate department-specific cash.
+  if(w.day%5===1){
+   for(let i=0;i<2;i++){
+    const list=adaptiveRecommendations(w).projects;
+    const q=list.find(x=>!x.reason&&!x.approval&&(x.urgent||!list.some(y=>y.urgent)));
+    if(!q||adaptiveBuild(w,q.id))break;
+   }
+  }
+  const plan=adaptiveRecommendations(w);
+  // Running development programmes have priority only after obligations and
+  // needed construction. Share the actual daily surplus proportionately.
+  const realNet=Math.max(0,day.balance-(day.rows.find(r=>r.name==='Anlagezinsen')?.value||0));
+  const programmeDay=Math.min(realNet,Math.max(0,plan.surplus-plan.pendingOperating)/DAYS,budgetFree(s),plan.programs/DAYS);
+  if(programmeDay>0&&plan.programs>0)for(const item of plan.items){
+   const k=item.key,scale=s.pop*40,amount=Math.floor(Math.min(programmeDay*item.program/plan.programs,Math.max(0,(1-levels[k])*scale*3),budgetFree(s)));
+   if(amount<=0)continue;
+   s.treasury-=amount;levels[k]+=amount/(scale*3);b.spent[k]+=amount;b.total[k]+=amount;m.programs+=amount;
+  }
+  // Optional savings/repayment uses only the remaining day's own cash surplus.
+  const extra=Math.floor(Math.min(Math.max(0,realNet-programmeDay)*.25,budgetFree(s)));
+  if(extra>0&&a.surplusMode==='repay'&&debt(s)>=1){
+   const amount=Math.min(extra,Math.floor(debt(s)));
+   if(amount>0&&repay(s,amount)===null){b.spent.repay+=amount;b.total.repay+=amount;m.repaid+=amount;}
+  }else if(extra>0&&a.surplusMode==='save'&&deposit(s,extra)===null){b.spent.reserve+=extra;b.total.reserve+=extra;m.saved+=extra;}
+ }
+ m.closingCash=s.treasury;
+ if(w.day===0){
+  a.report={...m};a.yearMonths??=[];a.yearMonths.push({...m});
+  if(w.month%12===0){a.yearReport={year:w.month/12,months:a.yearMonths.length,openingCash:a.yearMonths[0].openingCash,closingCash:m.closingCash,...Object.fromEntries(['income','expense','programs','builds','saved','repaid'].map(k=>[k,sum(a.yearMonths.map(x=>x[k]))]))};a.yearMonths=[];}
+  adaptiveMonth(a,w.month,s.treasury);
+ }
+}
+function projectAdaptive(w,stages,surplusMode='cash',days=180){
+ const run=change=>{
+  const copy=JSON.parse(JSON.stringify(w));enableAdaptive(copy);
+  if(change&&!setAdaptive(copy,stages,surplusMode))return null;
+  const start=budgetSnapshot(copy);
+  for(let i=0;i<days;i++)advanceDay(copy);
+  const end=budgetSnapshot(copy);
+  return {...end,invested:sum(investKeys.map(k=>(end.spent[k]||0)-(start.spent[k]||0)))};
+ };
+ const changed=run(true);return changed?{days,base:run(false),changed}:null;
+}
 function budgetApply(w,s){
  const b=s.budget;if(!b)return;
+ if(b.adaptive){adaptiveApply(w,s);return;}
  reconcileBudget(s);
  programs(w,s);
  if(s.crisis||s.arrears>1)return;
@@ -801,6 +920,7 @@ function ai(w,s){
 
 }
 function advanceDay(w){
+ const player=w.states[0];if(player.budget?.adaptive)adaptiveMonth(player.budget.adaptive,w.month,player.treasury);
  const newMonth=(w.day||0)===0;
  w.day=(w.day||0)+1;const monthEnd=w.day===DAYS;
  if(monthEnd&&w.month%3===2&&w.states[0].budget)award(w);
@@ -976,7 +1096,7 @@ function adviceCandidates(w,key,baseline){
  }
  deficits.sort((a,b)=>b.priority-a.priority);
  if(s.budget){
-  if(s.budget.amounts)return list;
+  if(s.budget.amounts||s.budget.adaptive)return list;
   const seen=new Set(),proposals=[];
   // The actual alternative is a reallocation, not a secretly funded project.
   for(const deficit of deficits){
@@ -1015,6 +1135,6 @@ function evaluateAdvice(w,key,baseline=projectForecast(w)){
  return {baseline,verified:verified.sort((a,b)=>b.score-a.score).slice(0,3),capacity:capacity.sort((a,b)=>b.gain-a.gain).slice(0,1)};
 }
 function validate(w){return !!w&&w.version===VERSION&&Array.isArray(w.states)&&w.states.length===9&&w.states.every((s,i)=>s.id===i&&validName(s.name)&&validName(s.capital)&&s.stats&&s.policies&&s.stock&&s.reserve&&s.projects&&s.history&&s.relations&&Number.isFinite(s.treasury))&&Number.isInteger(w.month)&&w.month>=0&&(w.day===undefined||(Number.isInteger(w.day)&&w.day>=0&&w.day<DAYS))}
-return {monthlyPlan,ledger,setMonthly,tender,VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,tradeBetween,foreignProfile,partnershipPotential,projectPartnership,BUDGET_AREAS,DEFAULT_BUDGET,budgetRemaining,budgetEdit,budgetValid,enableBudget,budgetRebalance,setBudget,budgetFloor,budgetFunds,budgetFree,budgetMonthly,reconcileBudget,budgetCandidates,budgetAreaFor,projectBudget,demand,financeRows,clamp,round};
+return {FUNDING_STAGES,enableAdaptive,setAdaptive,adaptiveRecommendations,adaptiveBuild,projectAdaptive,operatingCash,monthlyPlan,ledger,setMonthly,tender,VERSION,GOODS,G,PROJECTS,P,ISLANDS,DIFFICULTY,POLICIES,PALETTE,FLAG_PATTERNS,FLAG_SYMBOLS,DEFAULT_FLAG,createWorld,tick,advanceDay,DAYS,derive,laborPlan,serviceJobs,validate,validName,safeFlag,flagAllowed,cap,available,usedSites,island,debt,creditLimit,loanRate,borrow,repay,deposit,setPolicy,setStrategy,strategyValue,projectForecast,compareForecast,adviceCandidates,adviceScore,evaluateAdvice,setOrder,build,cancelProject,retire,projectDef,constructionQuote,projectNeedsMaterial,projectCanAdvance,pendingMaterial,agreement,tradeBetween,foreignProfile,partnershipPotential,projectPartnership,BUDGET_AREAS,DEFAULT_BUDGET,budgetRemaining,budgetEdit,budgetValid,enableBudget,budgetRebalance,setBudget,budgetFloor,budgetFunds,budgetFree,budgetMonthly,reconcileBudget,budgetCandidates,budgetAreaFor,projectBudget,demand,financeRows,clamp,round};
 });
 
