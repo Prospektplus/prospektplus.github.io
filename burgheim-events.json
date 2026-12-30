@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T07:55:08+01:00",
+  "updated": "2026-12-30T07:31:23+01:00",
   "source": "https://www.heimat-info.de/gemeinden/burgheim/veranstaltungen",
   "events": [
     {
@@ -25,6 +25,14 @@
       "place": "Feuerwehrhaus Illdorf",
       "organizer": "SKV Illdorf",
       "url": "https://www.heimat-info.de/veranstaltungen/5cecd704-7d87-453a-86fe-2cf48fbd3d3e"
+    },
+    {
+      "date": "2027-05-22",
+      "time": "17:00",
+      "title": "Floriansfest 2027",
+      "place": "Feuerwehrgerätehaus Burgheim",
+      "organizer": "Freiwillige Feuerwehr Burgheim e.V.",
+      "url": "https://www.heimat-info.de/veranstaltungen/aa81443d-a967-4515-b7d2-4d86ba53afab"
     },
     {
       "date": "2027-05-30",
