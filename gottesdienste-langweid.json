@@ -1,25 +1,7 @@
 {
-  "updated": "29.12.2026 07:16",
+  "updated": "30.12.2026 06:43",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-1995045@www2.bistum-augsburg.de",
-      "start": "2026-12-29T06:00",
-      "title": "Morgengebet / Laudes",
-      "place": "St. Vitus"
-    },
-    {
-      "id": "dfappointment-1995040@www2.bistum-augsburg.de",
-      "start": "2026-12-29T17:30",
-      "title": "Rosenkranz",
-      "place": "St. Vitus"
-    },
-    {
-      "id": "dfappointment-1995046@www2.bistum-augsburg.de",
-      "start": "2026-12-29T18:00",
-      "title": "Heilige Messe",
-      "place": "St. Vitus"
-    },
     {
       "id": "dfappointment-1995047@www2.bistum-augsburg.de",
       "start": "2026-12-31T16:00",
