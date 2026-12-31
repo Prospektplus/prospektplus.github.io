@@ -1,14 +1,7 @@
 {
-  "updated": "30.12.2026 06:48",
+  "updated": "31.12.2026 06:49",
   "live": true,
   "events": [
-    {
-      "id": "moritz-2026-12-30T12:15",
-      "start": "2026-12-30T12:15",
-      "title": "Mittagsmesse",
-      "place": "St. Moritz",
-      "denomination": "Katholisch"
-    },
     {
       "id": "moritz-2026-12-31T12:15",
       "start": "2026-12-31T12:15",
