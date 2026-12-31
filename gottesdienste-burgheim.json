@@ -1,19 +1,7 @@
 {
-  "updated": "30.12.2026 06:41",
+  "updated": "31.12.2026 06:41",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-2018808@www2.bistum-augsburg.de",
-      "start": "2026-12-30T08:00",
-      "title": "Heilige Messe",
-      "place": "St. Cosmas und Damian"
-    },
-    {
-      "id": "dfappointment-2018637@www2.bistum-augsburg.de",
-      "start": "2026-12-30T18:30",
-      "title": "Abendmesse",
-      "place": "St. Johannes Baptist"
-    },
     {
       "id": "dfappointment-2018809@www2.bistum-augsburg.de",
       "start": "2026-12-31T16:30",
