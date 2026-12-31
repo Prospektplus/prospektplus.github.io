@@ -20,6 +20,12 @@
         "end": "2027-01-02",
         "url": "https://www.kaufda.de/contentViewer/static/7dca01d2-f176-4ed4-9fdf-a918e6dda6cc?page=1",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://wochenprospekt.netto-online.de/hz01_deby_grpd6c9f4b0e301b027688c/page/1?storeid=4038",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -150,8 +156,8 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://wochenprospekt.netto-online.de/hz01_desy/page/1?storeid=4473",
-        "name": "Regionalprospekt"
+        "url": "https://wochenprospekt.netto-online.de/hz01_desy_grpc81d96aedbd9e460befe/page/1?storeid=4473",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -196,8 +202,8 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://wochenprospekt.netto-online.de/hz01_desy/page/1?storeid=4079",
-        "name": "Regionalprospekt"
+        "url": "https://wochenprospekt.netto-online.de/hz01_desy_grpc81d96aedbd9e460befe/page/1?storeid=4079",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -242,8 +248,8 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://wochenprospekt.netto-online.de/hz01_deby/page/1?storeid=3255",
-        "name": "Regionalprospekt"
+        "url": "https://wochenprospekt.netto-online.de/hz01_deby_grpd6c9f4b0e301b027688c/page/1?storeid=3255",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -288,8 +294,8 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://wochenprospekt.netto-online.de/hz01_desy/page/1?storeid=4473",
-        "name": "Regionalprospekt"
+        "url": "https://wochenprospekt.netto-online.de/hz01_desy_grpc81d96aedbd9e460befe/page/1?storeid=4473",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -334,8 +340,8 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://wochenprospekt.netto-online.de/hz01_desy/page/1?storeid=4473",
-        "name": "Regionalprospekt"
+        "url": "https://wochenprospekt.netto-online.de/hz01_desy_grpc81d96aedbd9e460befe/page/1?storeid=4473",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -380,8 +386,8 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://wochenprospekt.netto-online.de/hz01_desy/page/1?storeid=4473",
-        "name": "Regionalprospekt"
+        "url": "https://wochenprospekt.netto-online.de/hz01_desy_grpc81d96aedbd9e460befe/page/1?storeid=4473",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
@@ -518,8 +524,8 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://wochenprospekt.netto-online.de/hz01_desy/page/1?storeid=8387",
-        "name": "Regionalprospekt"
+        "url": "https://wochenprospekt.netto-online.de/hz01_desy_grpc81d96aedbd9e460befe/page/1?storeid=8387",
+        "name": "Wochenprospekt"
       }
     ],
     "REWE": [
