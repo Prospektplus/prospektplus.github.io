@@ -1,13 +1,7 @@
 {
-  "updated": "31.12.2026 06:43",
+  "updated": "01.01.2027 06:48",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-1995047@www2.bistum-augsburg.de",
-      "start": "2026-12-31T16:00",
-      "title": "Jahresschlussandacht",
-      "place": "St. Vitus"
-    },
     {
       "id": "dfappointment-1995048@www2.bistum-augsburg.de",
       "start": "2027-01-01T18:00",
