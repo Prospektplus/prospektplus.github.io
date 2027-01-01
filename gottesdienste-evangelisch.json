@@ -1,15 +1,8 @@
 {
-  "updated": "31.12.2026 06:42",
+  "updated": "01.01.2027 06:47",
   "live": true,
   "regions": {
     "86368": [
-      {
-        "id": "ev-8363243",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8363245",
         "start": "2027-01-03T10:00",
@@ -34,6 +27,13 @@
       {
         "id": "ev-8363258",
         "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363260",
+        "start": "2027-01-31T10:00",
         "title": "Gottesdienst",
         "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
@@ -74,16 +74,16 @@
         "title": "Gottesdienst mit Abendmahl",
         "place": "St. Anna Kirche",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8067222",
+        "start": "2027-01-31T10:00",
+        "title": "Gottesdienst",
+        "place": "St. Anna Kirche",
+        "denomination": "Evangelisch"
       }
     ],
     "86153": [
-      {
-        "id": "ev-7878479",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst",
-        "place": "Heilig Kreuz Kirche",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8089439",
         "start": "2027-01-10T10:00",
@@ -104,6 +104,13 @@
         "title": "Gottesdienst",
         "place": "Heilig Kreuz Kirche",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8089560",
+        "start": "2027-01-31T10:00",
+        "title": "Gottesdienst",
+        "place": "Heilig Kreuz Kirche",
+        "denomination": "Evangelisch"
       }
     ],
     "86152-jakobervorstadt": [
@@ -116,13 +123,6 @@
       }
     ],
     "86199": [
-      {
-        "id": "ev-7983748",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst mit Abendmahl",
-        "place": "Dreifaltigkeitskirche",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-7983336",
         "start": "2027-01-03T10:00",
@@ -164,16 +164,16 @@
         "title": "Abendgottesdienst",
         "place": "Dreifaltigkeitskirche",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8265395",
+        "start": "2027-01-31T10:00",
+        "title": "Gottesdienst",
+        "place": "Dreifaltigkeitskirche",
+        "denomination": "Evangelisch"
       }
     ],
     "86156": [
-      {
-        "id": "ev-8348665",
-        "start": "2026-12-31T17:00",
-        "title": "Jahresschlussgottesdienst",
-        "place": "Erlöserkirche",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-7893398",
         "start": "2027-01-03T10:00",
@@ -201,16 +201,16 @@
         "title": "Gottesdienst",
         "place": "Erlöserkirche",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-7893402",
+        "start": "2027-01-31T10:00",
+        "title": "Gottesdienst",
+        "place": "Erlöserkirche",
+        "denomination": "Evangelisch"
       }
     ],
     "86167": [
-      {
-        "id": "ev-8071561",
-        "start": "2026-12-31T17:30",
-        "title": "Jahresschlussgottesdienst",
-        "place": "St. Petrus",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8274614",
         "start": "2027-01-01T17:00",
@@ -238,16 +238,16 @@
         "title": "Gottesdienst",
         "place": "St. Petrus",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8315490",
+        "start": "2027-01-31T10:00",
+        "title": "Familiengottesdienst",
+        "place": "St. Petrus",
+        "denomination": "Evangelisch"
       }
     ],
     "86462": [
-      {
-        "id": "ev-8363243",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8363245",
         "start": "2027-01-03T10:00",
@@ -272,6 +272,13 @@
       {
         "id": "ev-8363258",
         "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363260",
+        "start": "2027-01-31T10:00",
         "title": "Gottesdienst",
         "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
@@ -279,13 +286,6 @@
     ],
     "86456": [
       {
-        "id": "ev-8363243",
-        "start": "2026-12-31T17:00",
-        "title": "Gottesdienst",
-        "place": "Bekenntniskirche Gersthofen",
-        "denomination": "Evangelisch"
-      },
-      {
         "id": "ev-8363245",
         "start": "2027-01-03T10:00",
         "title": "Gottesdienst mit Abendmahl",
@@ -312,16 +312,16 @@
         "title": "Gottesdienst",
         "place": "Bekenntniskirche Gersthofen",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8363260",
+        "start": "2027-01-31T10:00",
+        "title": "Gottesdienst",
+        "place": "Bekenntniskirche Gersthofen",
+        "denomination": "Evangelisch"
       }
     ],
     "86356": [
-      {
-        "id": "ev-8310180",
-        "start": "2026-12-31T17:00",
-        "title": "Jahresschlussgottesdienst",
-        "place": "Philippuskirche",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8341568",
         "start": "2027-01-06T10:00",
@@ -346,6 +346,13 @@
       {
         "id": "ev-8228692",
         "start": "2027-01-24T10:00",
+        "title": "Gottesdienst",
+        "place": "Philippuskirche",
+        "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8341705",
+        "start": "2027-01-31T10:00",
         "title": "Gottesdienst",
         "place": "Philippuskirche",
         "denomination": "Evangelisch"
@@ -386,16 +393,16 @@
         "title": "Gottesdienst",
         "place": "Emmauskirche",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8130793",
+        "start": "2027-01-31T10:00",
+        "title": "Gottesdienst",
+        "place": "Emmauskirche",
+        "denomination": "Evangelisch"
       }
     ],
     "86316": [
-      {
-        "id": "ev-8304640",
-        "start": "2026-12-31T15:30",
-        "title": "Jugendgottesdienst",
-        "place": "Der Gute Hirte",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8304642",
         "start": "2027-01-03T10:00",
@@ -430,16 +437,16 @@
         "title": "Gottesdienst",
         "place": "Der Gute Hirte",
         "denomination": "Evangelisch"
+      },
+      {
+        "id": "ev-8304653",
+        "start": "2027-01-31T10:00",
+        "title": "Gottesdienst",
+        "place": "Der Gute Hirte",
+        "denomination": "Evangelisch"
       }
     ],
     "86666": [
-      {
-        "id": "ev-8334218",
-        "start": "2026-12-31T17:00",
-        "title": "Jahresschlussgottesdienst",
-        "place": "St. Michaelskirche Rain",
-        "denomination": "Evangelisch"
-      },
       {
         "id": "ev-8334221",
         "start": "2027-01-03T09:00",
