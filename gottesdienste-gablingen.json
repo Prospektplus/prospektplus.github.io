@@ -1,13 +1,7 @@
 {
-  "updated": "31.12.2026 06:56",
+  "updated": "01.01.2027 06:59",
   "live": true,
   "events": [
-    {
-      "id": "dfappointment-1995009@www2.bistum-augsburg.de",
-      "start": "2026-12-31T16:00",
-      "title": "Jahresschlussandacht",
-      "place": "St. Martin Gablingen"
-    },
     {
       "id": "dfappointment-1995010@www2.bistum-augsburg.de",
       "start": "2027-01-01T10:00",
