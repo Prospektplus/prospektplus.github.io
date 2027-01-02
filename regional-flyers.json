@@ -34,6 +34,12 @@
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_440609_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_440609_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -64,7 +70,7 @@
       {
         "start": "2026-12-30",
         "end": "2027-01-02",
-        "url": "https://www.kaufda.de/contentViewer/static/05230eae-0d55-4da7-b2ee-2cef73fa5f37?page=1",
+        "url": "https://www.kaufda.de/contentViewer/static/80edc423-9399-4dea-9586-518a217daa24?page=1",
         "name": "Wochenprospekt"
       }
     ],
@@ -78,7 +84,7 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_865778/?feature=download&publitas_embed=maximized",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_865778_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       }
     ],
@@ -97,6 +103,12 @@
         "start": "2026-12-27",
         "end": "2027-01-02",
         "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D53-P/ar/6010",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-03",
+        "end": "2027-01-09",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D01-P/ar/6010",
         "name": "Wochenprospekt"
       }
     ],
@@ -170,7 +182,7 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_440876/?feature=download&publitas_embed=maximized",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_440876_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       }
     ],
@@ -189,6 +201,12 @@
         "start": "2026-12-27",
         "end": "2027-01-02",
         "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D53-P/ar/6010",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-03",
+        "end": "2027-01-09",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D01-P/ar/6010",
         "name": "Wochenprospekt"
       }
     ],
@@ -216,7 +234,7 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_440876/?feature=download&publitas_embed=maximized",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_440876_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       }
     ],
@@ -268,7 +286,7 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_461903/?feature=download&publitas_embed=maximized",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_461903_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       }
     ],
@@ -316,6 +334,12 @@
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_461740_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_461740_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -362,6 +386,12 @@
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_461740_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_461740_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -379,6 +409,12 @@
         "start": "2026-12-27",
         "end": "2027-01-02",
         "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D53-P/ar/6010",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-03",
+        "end": "2027-01-09",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6010_D01-P/ar/6010",
         "name": "Wochenprospekt"
       }
     ],
@@ -401,6 +437,12 @@
         "start": "2026-12-28",
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_461740_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_461740_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       }
     ],
@@ -448,6 +490,12 @@
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_431080_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_431080_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -494,6 +542,12 @@
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_562341_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_562341_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -511,6 +565,12 @@
         "start": "2026-12-27",
         "end": "2027-01-02",
         "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D53-P/ar/6150",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-03",
+        "end": "2027-01-09",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D01-P/ar/6150",
         "name": "Wochenprospekt"
       }
     ],
@@ -534,6 +594,12 @@
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_865730_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_865730_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -551,6 +617,12 @@
         "start": "2026-12-27",
         "end": "2027-01-02",
         "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D53-P/ar/6150",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-03",
+        "end": "2027-01-09",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D01-P/ar/6150",
         "name": "Wochenprospekt"
       }
     ],
@@ -573,6 +645,12 @@
         "start": "2026-12-28",
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_461642_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_461642_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       }
     ],
@@ -592,6 +670,12 @@
         "end": "2027-01-02",
         "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D53-P/ar/6150",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-03",
+        "end": "2027-01-09",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_6150_D01-P/ar/6150",
+        "name": "Wochenprospekt"
       }
     ],
     "Netto": [
@@ -614,6 +698,12 @@
         "end": "2027-01-02",
         "url": "https://view.publitas.com/rewe-markt/rewe_2026_wk53_461642_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-04",
+        "end": "2027-01-09",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_461642_v1/?feature=download&publitas_embed=maximized",
+        "name": "Wochenprospekt"
       }
     ],
     "EDEKA": [
@@ -631,6 +721,12 @@
         "start": "2026-12-27",
         "end": "2027-01-02",
         "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5030_D53-P/ar/5030",
+        "name": "Wochenprospekt"
+      },
+      {
+        "start": "2027-01-03",
+        "end": "2027-01-09",
+        "url": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5030_D01-P/ar/5030",
         "name": "Wochenprospekt"
       }
     ],
@@ -658,7 +754,7 @@
       {
         "start": "2027-01-04",
         "end": "2027-01-09",
-        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_440810/?feature=download&publitas_embed=maximized",
+        "url": "https://view.publitas.com/rewe-markt/rewe_2027_wk1_440810_v1/?feature=download&publitas_embed=maximized",
         "name": "Wochenprospekt"
       }
     ],
