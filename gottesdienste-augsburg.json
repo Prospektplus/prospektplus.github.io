@@ -1,29 +1,8 @@
 {
-  "updated": "01.01.2027 07:09",
+  "updated": "02.01.2027 06:55",
   "live": true,
   "failed": [],
   "events": [
-    {
-      "id": "dfappointment-2025912@bistum-augsburg-portal.de",
-      "start": "2027-01-01T09:00",
-      "title": "Festgottesdienst",
-      "place": "St. Georg",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025913@bistum-augsburg-portal.de",
-      "start": "2027-01-01T10:00",
-      "title": "Festgottesdienst",
-      "place": "St. Georg",
-      "denomination": "Katholisch"
-    },
-    {
-      "id": "dfappointment-2025944@bistum-augsburg-portal.de",
-      "start": "2027-01-01T11:00",
-      "title": "Festgottesdienst",
-      "place": "St. Maximilian",
-      "denomination": "Katholisch"
-    },
     {
       "id": "dfappointment-2027041@bistum-augsburg-portal.de",
       "start": "2027-01-02T18:00",
@@ -244,36 +223,8 @@
   ],
   "sources": {
     "13672": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-2000699@www2.bistum-augsburg.de",
-          "start": "2027-01-01T07:45",
-          "title": "Anbetung",
-          "place": "St. Elisabeth",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2000513@www2.bistum-augsburg.de",
-          "start": "2027-01-01T09:30",
-          "title": "Pfarrgottesdienst",
-          "place": "St. Elisabeth",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2000514@www2.bistum-augsburg.de",
-          "start": "2027-01-01T16:30",
-          "title": "Rosenkranz",
-          "place": "St. Elisabeth",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2000516@www2.bistum-augsburg.de",
-          "start": "2027-01-01T18:00",
-          "title": "Heilige Messe",
-          "place": "St. Elisabeth",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2013284@www2.bistum-augsburg.de",
           "start": "2027-01-02T17:20",
@@ -781,15 +732,8 @@
       ]
     },
     "13673": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-1995650@www2.bistum-augsburg.de",
-          "start": "2027-01-01T10:30",
-          "title": "Festgottesdienst",
-          "place": "Zum Hlgst. Erlöser",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2005288@www2.bistum-augsburg.de",
           "start": "2027-01-02T18:30",
@@ -1038,7 +982,7 @@
       ]
     },
     "13681": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
         {
           "id": "dfappointment-2007934@www2.bistum-augsburg.de",
@@ -1218,22 +1162,8 @@
       ]
     },
     "13690": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-1993306@www2.bistum-augsburg.de",
-          "start": "2027-01-01T09:30",
-          "title": "Pfarrgottesdienst",
-          "place": "St. Pankratius",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-1993307@www2.bistum-augsburg.de",
-          "start": "2027-01-01T18:00",
-          "title": "Festgottesdienst",
-          "place": "St. Pankratius",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2012575@www2.bistum-augsburg.de",
           "start": "2027-01-02T08:00",
@@ -1629,15 +1559,8 @@
       ]
     },
     "13698": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-1993375@www2.bistum-augsburg.de",
-          "start": "2027-01-01T10:30",
-          "title": "Heilige Messe",
-          "place": "Unsere Liebe Frau",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2012617@www2.bistum-augsburg.de",
           "start": "2027-01-03T09:55",
@@ -1851,22 +1774,8 @@
       ]
     },
     "13707": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-2020294@www2.bistum-augsburg.de",
-          "start": "2027-01-01T09:00",
-          "title": "Gottesdienst",
-          "place": "St. Georg und Michael",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2020296@www2.bistum-augsburg.de",
-          "start": "2027-01-01T10:00",
-          "title": "Festgottesdienst",
-          "place": "St. Georg und Michael",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2019259@www2.bistum-augsburg.de",
           "start": "2027-01-02T17:15",
@@ -2122,22 +2031,8 @@
       ]
     },
     "13953": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-2039714@www2.bistum-augsburg.de",
-          "start": "2027-01-01T11:30",
-          "title": "Heilige Messe",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2039715@www2.bistum-augsburg.de",
-          "start": "2027-01-01T18:30",
-          "title": "Heilige Messe",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2039702@www2.bistum-augsburg.de",
           "start": "2027-01-03T10:00",
@@ -2477,15 +2372,8 @@
       ]
     },
     "13978": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-1994276@www2.bistum-augsburg.de",
-          "start": "2027-01-01T18:00",
-          "title": "Festgottesdienst",
-          "place": "St. Jakobus maj.",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2002946@www2.bistum-augsburg.de",
           "start": "2027-01-02T09:00",
@@ -2881,15 +2769,8 @@
       ]
     },
     "14663": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-2023178@www2.bistum-augsburg.de",
-          "start": "2027-01-01T18:00",
-          "title": "Kirchlicher Termin",
-          "place": "Mariä Himmelfahrt",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2019251@www2.bistum-augsburg.de",
           "start": "2027-01-06T09:30",
@@ -2949,7 +2830,7 @@
       ]
     },
     "120791": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
         {
           "id": "dfappointment-2018992@www2.bistum-augsburg.de",
@@ -3045,7 +2926,7 @@
       ]
     },
     "120792": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
         {
           "id": "dfappointment-2019263@www2.bistum-augsburg.de",
@@ -3078,15 +2959,8 @@
       ]
     },
     "max": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-2025944@bistum-augsburg-portal.de",
-          "start": "2027-01-01T11:00",
-          "title": "Festgottesdienst",
-          "place": "St. Maximilian",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2025892@bistum-augsburg-portal.de",
           "start": "2027-01-03T08:30",
@@ -3181,22 +3055,8 @@
       ]
     },
     "georg": {
-      "updated": "01.01.2027 07:09",
+      "updated": "02.01.2027 06:55",
       "events": [
-        {
-          "id": "dfappointment-2025912@bistum-augsburg-portal.de",
-          "start": "2027-01-01T09:00",
-          "title": "Festgottesdienst",
-          "place": "St. Georg",
-          "denomination": "Katholisch"
-        },
-        {
-          "id": "dfappointment-2025913@bistum-augsburg-portal.de",
-          "start": "2027-01-01T10:00",
-          "title": "Festgottesdienst",
-          "place": "St. Georg",
-          "denomination": "Katholisch"
-        },
         {
           "id": "dfappointment-2027041@bistum-augsburg-portal.de",
           "start": "2027-01-02T18:00",
