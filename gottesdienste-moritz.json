@@ -1,14 +1,7 @@
 {
-  "updated": "01.01.2027 06:53",
+  "updated": "02.01.2027 06:38",
   "live": true,
   "events": [
-    {
-      "id": "moritz-2027-01-01T18:00",
-      "start": "2027-01-01T18:00",
-      "title": "Festgottesdienst",
-      "place": "St. Moritz",
-      "denomination": "Katholisch"
-    },
     {
       "id": "moritz-2027-01-02T18:00",
       "start": "2027-01-02T18:00",
